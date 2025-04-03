@@ -1,0 +1,999 @@
+{
+  "header": {
+    "buttons": {
+      "home": "Início",
+      "explore": "Explorar",
+      "create": "Criar",
+      "register": "Registrar",
+      "login": "Entrar",
+      "logout": "Sair",
+      "avatar": "Seu perfil",
+      "arrow-down": "Contas e mais opções"
+    },
+    "modal": {
+      "currently-in": "Atualmente em",
+      "options": "Opções",
+      "settings": "Configurações",
+      "clone-info": "Informações do clone",
+      "logout": "Sair",
+      "version": "Versão"
+    },
+    "search-input": {
+      "placeholder": "Buscar",
+      "modal": {
+        "recent": "Buscas recentes",
+        "ideas-for-you": "Ideias para você",
+        "popular": "Popular no Pinterest"
+      }
+    }
+  },
+  "data-devs": {
+    "text": "Criado por",
+    "tooltip": "Mais"
+  },
+  "pin": {
+    "for-you": "Para você",
+    "no-comments": "O que você acha?",
+    "save-btn": "Salvar",
+    "saved-btn": "Salvo",
+    "more-options": {
+      "download": "Baixar imagem",
+      "report": "Denunciar pin",
+      "tooltip": "Mais opções"
+    },
+    "like": "Reagir"
+  },
+  "share": {
+    "text": "Compartilhar",
+    "copy": "Copiar link",
+    "copied": "Link copiado"
+  },
+  "comment": {
+    "like": "Amei",
+    "more-options": {
+      "report": "Denunciar",
+      "delete": "Excluir"
+    },
+    "show-more": "Ver mais",
+    "show-less": "Mostrar menos",
+    "reply": "Responder",
+    "input-placeholder": "Adicionar um comentário"
+  },
+  "user": {
+    "account-type": {
+      "Personal": "Pessoal",
+      "Business": "Negócio"
+    },
+    "buttons": {
+      "follow": "Seguir",
+      "following": "Seguindo",
+      "share": "Compartilhar",
+      "edit": "Editar perfil",
+      "created": "Criados",
+      "saved": "Salvos",
+      "message": "Mensagem",
+      "its-you": "É você!"
+    },
+    "profile-options": {
+      "text": "Opções de perfil",
+      "block": "Bloquear",
+      "report": "Denunciar"
+    },
+    "private": "Esta conta é privada",
+    "create-pin-or-board-modal": {
+      "title": "Criar",
+      "pin": "Pin",
+      "board": "Quadro"
+    }
+  },
+  "explore": {
+    "title": "Continue se inspirando",
+    "footer": {
+      "title": "Isso é tudo por hoje!",
+      "subtitle": "Volte amanhã para encontrar mais inspiração",
+      "button": "Ir para o feed inicial"
+    }
+  },
+  "aside-settings": {
+    "edit-profile": "Editar Perfil",
+    "account-management": "Gerenciamento de conta",
+    "privacy": "Privacidade e dados",
+    "security": "Segurança"
+  },
+  "footer-settings": {
+    "reset": "Redefinir",
+    "save": "Salvar"
+  },
+  "edit-profile": {
+    "title": "Editar Perfil",
+    "description": "Mantenha seus dados pessoais privados. Qualquer pessoa que possa ver seu perfil poderá ver as informações que você adicionar aqui.",
+    "avatar": {
+      "label": "Foto",
+      "change": "Alterar",
+      "delete-tooltip": "Excluir avatar"
+    },
+    "name": {
+      "label": "Nome"
+    },
+    "surname": {
+      "label": "Sobrenome(s)"
+    },
+    "about": {
+      "label": "Sobre",
+      "placeholder": "Conte sua história"
+    },
+    "website": {
+      "label": "Site",
+      "description": "Adicione seu site ou site de contato para que as pessoas possam conhecê-lo melhor e seguir suas atualizações. Compartilhar sua presença online permitirá que outros aprendam mais sobre você."
+    },
+    "username": {
+      "label": "Nome de usuário"
+    }
+  },
+  "account-management": {
+    "title": "Gerenciamento de Conta",
+    "description": "Modifique suas informações pessoais ou tipo de conta.",
+    "your-account": {
+      "title": "Sua Conta",
+      "label": {
+        "email-address": "Endereço de e-mail",
+        "private": "Privado"
+      }
+    },
+    "password": {
+      "title": "Senha",
+      "description": "Alterar a senha no Pinterest significa atualizar a chave que você usa para acessar sua conta.",
+      "change-password": "Alterar senha",
+      "change-password-modal": {
+        "title": "Change password",
+        "save": "Save",
+        "cancel": "Cancel",
+        "current-password": "Current password",
+        "new-password": "New password"
+      }
+    },
+    "business-account": {
+      "title": "Converter para uma conta comercial",
+      "description": "Com uma conta comercial, você terá acesso a ferramentas como anúncios e análises para expandir seu negócio no Pinterest.",
+      "convert-account": "Converter conta"
+    },
+    "personal-info": {
+      "title": "Informações Pessoais",
+      "label": "Data de nascimento",
+      "gender": {
+        "label": "Gênero",
+        "Female": "Feminino",
+        "Male": "Masculino",
+        "Nonbinary": "Não binário"
+      },
+      "country": "País/região",
+      "lang": "Idioma"
+    },
+    "eliminate-account": {
+      "title": "Desativação e exclusão",
+      "subtitle": "Excluir dados e sua conta",
+      "description": "Exclua permanentemente seus dados e tudo associado à sua conta",
+      "delete-account": {
+        "button": "Excluir conta",
+        "modal": {
+          "title": "Tem certeza de que deseja excluir sua conta?",
+          "description": "Excluir sua conta é uma ação irreversível que excluirá todos os seus dados e configurações associados ao seu perfil.",
+          "confirm": "Confirmar",
+          "cancel": "Cancelar"
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "Visibilidade do perfil",
+    "description": "Gerencie como seu perfil pode ser visualizado dentro e fora do Pinterest.",
+    "private": {
+      "title": "Perfil privado",
+      "description": "Quando seu perfil é privado, apenas as pessoas que você aprovar podem ver seu perfil, Pins, quadros, seguidores e listas de seguidos. Saiba mais."
+    }
+  },
+  "security": {
+    "title": "Segurança",
+    "description": "Ative a autenticação de dois fatores e controle a lista de dispositivos conectados como medidas de segurança adicionais para manter seus Pins, quadros e conta seguros.",
+    "two-factor-authentication": {
+      "title": "Autenticação de dois fatores",
+      "description": "Isso tornará sua conta ainda mais segura. Junto com sua senha, você precisará inserir o código secreto que enviamos por mensagem de texto para seu telefone toda vez que fizer login.",
+      "require-code": "Exigir código ao fazer login"
+    }
+  },
+  "loading": "Estamos adicionando novas ideias ao seu feed inicial!",
+  "create-pin": {
+    "title-create": "Criar pin",
+    "title-edit": "Editar pin",
+    "aside": {
+      "posts": "Publicações",
+      "create": "Criar novo"
+    },
+    "prev-pins": {
+      "options": {
+        "edit": "Editar",
+        "delete": "Excluir"
+      }
+    },
+    "delete-modal": {
+      "title": "Você quer excluir a publicação?",
+      "description": "Todas as interações associadas, como comentários, curtidas ou compartilhamentos, serão perdidas.",
+      "cancel": "Cancelar",
+      "delete": "Excluir"
+    },
+    "form": {
+      "publish": "Publicar",
+      "saving": "Salvando",
+      "creating": "Criando pin",
+      "image": {
+        "reset": "Redefinir",
+        "explanation": "Escolha um arquivo ou arraste e solte aqui",
+        "recommendation": "Recomendamos usar arquivos .jpg de alta qualidade com tamanho inferior a 20mb"
+      },
+      "alt-text": {
+        "label": "Texto alternativo",
+        "placeholder": "Adicionar texto alternativo"
+      },
+      "title": {
+        "label": "Título",
+        "placeholder": "Adicionar um título"
+      },
+      "description": {
+        "label": "Descrição",
+        "placeholder": "Adicionar descrição detalhada"
+      },
+      "link": {
+        "label": "Link",
+        "placeholder": "Adicionar um link"
+      },
+      "categories": {
+        "label": "Etiqueta de categoria",
+        "placeholder": "Buscar etiqueta",
+        "message": "Não se preocupe. Outros usuários não verão suas tags.",
+        "results": "Tags correspondentes"
+      },
+      "more-options": {
+        "title": "Mais opções",
+        "label": "Conteúdo adulto",
+        "description": "O conteúdo adulto inclui materiais, como imagens, vídeos ou textos, projetados especificamente para o público adulto."
+      }
+    }
+  },
+  "filters": {
+    "main-button": "Filtros",
+    "boards": "Quadros",
+    "pins": "Todos os pins",
+    "users": "Perfis",
+    "apply": "Aplicar",
+    "reset": "Redefinir"
+  },
+  "categories": {
+    "Sports": "Esportes",
+    "Health": "Saúde",
+    "Technology": "Tecnologia",
+    "Entertainment": "Entretenimento",
+    "Food": "Comida",
+    "Desserts": "Sobremesas",
+    "Haircuts": "Cortes de cabelo",
+    "Vehicles": "Veículos",
+    "Beauty": "Beleza",
+    "Fashion": "Moda",
+    "Travel": "Viagem",
+    "Tattoos": "Tatuagens",
+    "Art": "Arte",
+    "Design": "Design",
+    "Quotes": "Frases",
+    "Home Decoration": "Decoração de Casa",
+    "Animals": "Animais",
+    "Nature": "Natureza",
+    "Funny": "Engraçado",
+    "Love": "Amor",
+    "Wallpapers": "Papéis de parede",
+    "Anime": "Anime",
+    "Drinks": "Bebidas"
+  },
+  "auth": {
+    "login": {
+      "button": "Entrar",
+      "title": "Faça login para ver mais",
+      "email_address": {
+        "label": "Endereço de e-mail",
+        "placeholder": "E-mail"
+      },
+      "password": {
+        "label": "Senha",
+        "placeholder": "Senha",
+        "forgot": "Esqueceu sua senha?"
+      },
+      "about": "Este site é um clone do Pinterest sem fins lucrativos, desenvolvido por",
+      "go-to-register": "Ainda não está no Pinterest? Inscreva-se"
+    },
+    "register": {
+      "page-session": {
+        "title": "Acesso gratuito e ilimitado às melhores ideias do mundo",
+        "subtitle": "Inscreva-se para ver mais",
+        "email_address": {
+          "label": "Endereço de e-mail",
+          "placeholder": "E-mail"
+        },
+        "password": {
+          "label": "Senha",
+          "placeholder": "Senha"
+        },
+        "birthdate": "Data de nascimento",
+        "or": "Ou",
+        "about": "Este site é um clone do Pinterest sem fins lucrativos, desenvolvido por",
+        "go-to-login": "Já é membro? Entrar",
+        "button": "Continuar"
+      },
+      "page-gender": {
+        "title": "Qual é o seu gênero?",
+        "subtitle": "Isso nos ajuda a encontrar conteúdo mais relevante para você. Não mostraremos isso no seu perfil.",
+        "gender": {
+          "female": "Feminino",
+          "male": "Masculino",
+          "non-binary": "Não binário"
+        },
+        "button": "Próximo"
+      },
+      "page-lang": {
+        "title": "Qual é o seu idioma e onde você mora?",
+        "subtitle": "Isso nos ajuda a encontrar conteúdo mais relevante para você. Não mostraremos isso no seu perfil.",
+        "button": "Próximo"
+      },
+      "page-avatar": {
+        "title": "Foto do avatar",
+        "label": "Nome de usuário",
+        "button": "Concluir"
+      }
+    }
+  },
+  "boards-list": {
+    "profile": "Perfil",
+    "all-boards": "Todos os quadros",
+    "results": "Resultados",
+    "create-board": "Criar quadro",
+    "save": "Salvar",
+    "empty": "Nenhum quadro disponível",
+    "empty-typing": "Crie um quadro primeiro"
+  },
+  "countries": {
+    "Afghanistan": "Afeganistão",
+    "Albania": "Albânia",
+    "Algeria": "Argélia",
+    "American Samoa": "Samoa Americana",
+    "Andorra": "Andorra",
+    "Angola": "Angola",
+    "Anguilla": "Anguila",
+    "Antarctica": "Antártica",
+    "Antigua and Barbuda": "Antígua e Barbuda",
+    "Argentina": "Argentina",
+    "Armenia": "Armênia",
+    "Aruba": "Aruba",
+    "Australia": "Austrália",
+    "Austria": "Áustria",
+    "Azerbaijan": "Azerbaijão",
+    "Bahamas": "Bahamas",
+    "Bahrain": "Bahrein",
+    "Bangladesh": "Bangladesh",
+    "Barbados": "Barbados",
+    "Belarus": "Bielorrússia",
+    "Belgium": "Bélgica",
+    "Belize": "Belize",
+    "Benin": "Benim",
+    "Bermuda": "Bermudas",
+    "Bhutan": "Butão",
+    "Bolivia": "Bolívia",
+    "Bosnia and Herzegovina": "Bósnia e Herzegovina",
+    "Botswana": "Botsuana",
+    "Bouvet Island": "Ilha Bouvet",
+    "Brazil": "Brasil",
+    "British Indian Ocean Territory": "Território Britânico do Oceano Índico",
+    "Brunei Darussalam": "Brunei",
+    "Bulgaria": "Bulgária",
+    "Burkina Faso": "Burkina Faso",
+    "Burundi": "Burundi",
+    "Cambodia": "Camboja",
+    "Cameroon": "Camarões",
+    "Canada": "Canadá",
+    "Cape Verde": "Cabo Verde",
+    "Cayman Islands": "Ilhas Cayman",
+    "Central African Republic": "República Centro-Africana",
+    "Chad": "Chade",
+    "Chile": "Chile",
+    "China": "China",
+    "Christmas Island": "Ilha do Natal",
+    "Cocos (Keeling) Islands": "Ilhas Cocos (Keeling)",
+    "Colombia": "Colômbia",
+    "Comoros": "Comores",
+    "Congo": "Congo",
+    "Congo, Democratic Republic of the": "República Democrática do Congo",
+    "Cook Islands": "Ilhas Cook",
+    "Costa Rica": "Costa Rica",
+    "Croatia": "Croácia",
+    "Cuba": "Cuba",
+    "Cyprus": "Chipre",
+    "Czech Republic": "República Tcheca",
+    "Denmark": "Dinamarca",
+    "Djibouti": "Djibouti",
+    "Dominica": "Dominica",
+    "Dominican Republic": "República Dominicana",
+    "Ecuador": "Equador",
+    "Egypt": "Egito",
+    "El Salvador": "El Salvador",
+    "Equatorial Guinea": "Guiné Equatorial",
+    "Eritrea": "Eritreia",
+    "Estonia": "Estônia",
+    "Eswatini": "Eswatini",
+    "Ethiopia": "Etiópia",
+    "Falkland Islands": "Ilhas Malvinas",
+    "Faroe Islands": "Ilhas Faroe",
+    "Fiji": "Fiji",
+    "Finland": "Finlândia",
+    "France": "França",
+    "French Guiana": "Guiana Francesa",
+    "French Polynesia": "Polinésia Francesa",
+    "Gabon": "Gabão",
+    "Gambia": "Gâmbia",
+    "Georgia": "Geórgia",
+    "Germany": "Alemanha",
+    "Ghana": "Gana",
+    "Gibraltar": "Gibraltar",
+    "Greece": "Grécia",
+    "Greenland": "Groenlândia",
+    "Grenada": "Granada",
+    "Guadeloupe": "Guadalupe",
+    "Guam": "Guam",
+    "Guatemala": "Guatemala",
+    "Guernsey": "Guernsey",
+    "Guinea": "Guiné",
+    "Guinea-Bissau": "Guiné-Bissau",
+    "Guyana": "Guiana",
+    "Haiti": "Haiti",
+    "Honduras": "Honduras",
+    "Hong Kong": "Hong Kong",
+    "Hungary": "Hungria",
+    "Iceland": "Islândia",
+    "India": "Índia",
+    "Indonesia": "Indonésia",
+    "Iran": "Irã",
+    "Iraq": "Iraque",
+    "Ireland": "Irlanda",
+    "Isle of Man": "Ilha de Man",
+    "Israel": "Israel",
+    "Italy": "Itália",
+    "Jamaica": "Jamaica",
+    "Japan": "Japão",
+    "Jersey": "Jersey",
+    "Jordan": "Jordânia",
+    "Kazakhstan": "Cazaquistão",
+    "Kenya": "Quênia",
+    "Kiribati": "Kiribati",
+    "Kuwait": "Kuwait",
+    "Kyrgyzstan": "Quirguistão",
+    "Laos": "Laos",
+    "Latvia": "Letônia",
+    "Lebanon": "Líbano",
+    "Lesotho": "Lesoto",
+    "Liberia": "Libéria",
+    "Libya": "Líbia",
+    "Liechtenstein": "Liechtenstein",
+    "Lithuania": "Lituânia",
+    "Luxembourg": "Luxemburgo",
+    "Macao": "Macau",
+    "Madagascar": "Madagascar",
+    "Malawi": "Malawi",
+    "Malaysia": "Malásia",
+    "Maldives": "Maldivas",
+    "Mali": "Mali",
+    "Malta": "Malta",
+    "Marshall Islands": "Ilhas Marshall",
+    "Martinique": "Martinica",
+    "Mauritania": "Mauritânia",
+    "Mauritius": "Maurício",
+    "Mexico": "México",
+    "Micronesia, Federated States of": "Micronésia",
+    "Moldova": "Moldávia",
+    "Monaco": "Mônaco",
+    "Mongolia": "Mongólia",
+    "Montenegro": "Montenegro",
+    "Montserrat": "Montserrat",
+    "Morocco": "Marrocos",
+    "Mozambique": "Moçambique",
+    "Myanmar": "Mianmar",
+    "Namibia": "Namíbia",
+    "Nauru": "Nauru",
+    "Nepal": "Nepal",
+    "Netherlands": "Países Baixos",
+    "New Caledonia": "Nova Caledônia",
+    "New Zealand": "Nova Zelândia",
+    "Nicaragua": "Nicarágua",
+    "Niger": "Níger",
+    "Nigeria": "Nigéria",
+    "Niue": "Niue",
+    "Norfolk Island": "Ilha Norfolk",
+    "North Korea": "Coreia do Norte",
+    "North Macedonia": "Macedônia do Norte",
+    "Norway": "Noruega",
+    "Oman": "Omã",
+    "Pakistan": "Paquistão",
+    "Palau": "Palau",
+    "Palestinian Territories": "Territórios Palestinos",
+    "Panama": "Panamá",
+    "Papua New Guinea": "Papua-Nova Guiné",
+    "Paraguay": "Paraguai",
+    "Peru": "Peru",
+    "Philippines": "Filipinas",
+    "Poland": "Polônia",
+    "Portugal": "Portugal",
+    "Puerto Rico": "Porto Rico",
+    "Qatar": "Catar",
+    "Romania": "Romênia",
+    "Russia": "Rússia",
+    "Rwanda": "Ruanda",
+    "Saint Kitts and Nevis": "São Cristóvão e Nevis",
+    "Saint Lucia": "Santa Lúcia",
+    "Samoa": "Samoa",
+    "San Marino": "San Marino",
+    "Saudi Arabia": "Arábia Saudita",
+    "Senegal": "Senegal",
+    "Serbia": "Sérvia",
+    "Seychelles": "Seicheles",
+    "Singapore": "Singapura",
+    "Slovakia": "Eslováquia",
+    "Slovenia": "Eslovênia",
+    "South Africa": "África do Sul",
+    "South Korea": "Coreia do Sul",
+    "Spain": "Espanha",
+    "Sri Lanka": "Sri Lanka",
+    "Sudan": "Sudão",
+    "Sweden": "Suécia",
+    "Switzerland": "Suíça",
+    "Syria": "Síria",
+    "Taiwan": "Taiwan",
+    "Tajikistan": "Tajiquistão",
+    "Tanzania": "Tanzânia",
+    "Thailand": "Tailândia",
+    "Togo": "Togo",
+    "Tonga": "Tonga",
+    "Trinidad and Tobago": "Trinidad e Tobago",
+    "Tunisia": "Tunísia",
+    "Turkey": "Turquia",
+    "Uganda": "Uganda",
+    "Ukraine": "Ucrânia",
+    "United Arab Emirates": "Emirados Árabes Unidos",
+    "United Kingdom": "Reino Unido",
+    "United States": "Estados Unidos",
+    "Uruguay": "Uruguai",
+    "Uzbekistan": "Uzbequistão",
+    "Vanuatu": "Vanuatu",
+    "Venezuela": "Venezuela",
+    "Vietnam": "Vietnã",
+    "Yemen": "Iêmen",
+    "Zambia": "Zâmbia",
+    "Zimbabwe": "Zimbábue"
+  },
+  "languages": {
+    "Spanish": "Espanhol",
+    "English": "Inglês",
+    "Portuguese": "Português (br)"
+  },
+  "explore-categories": {
+    "Sports": "Descubra o que há de mais recente nos esportes.",
+    "Health": "Explore os avanços mais recentes em saúde.",
+    "Technology": "Mantenha-se atualizado com as inovações tecnológicas.",
+    "Entertainment": "Fique por dentro das últimas notícias do entretenimento.",
+    "Food": "Encontre receitas deliciosas e dicas culinárias.",
+    "Desserts": "Descubra sobremesas irresistíveis para todas as ocasiões.",
+    "Haircuts": "Inspire-se com os cortes de cabelo mais modernos.",
+    "Vehicles": "Mergulhe no mundo dos automóveis.",
+    "Beauty": "Descubra dicas e produtos de beleza.",
+    "Fashion": "Mantenha-se na moda com as últimas tendências.",
+    "Travel": "Encontre destinos incríveis para suas próximas férias.",
+    "Tattoos": "Inspire-se com designs de tatuagens únicos.",
+    "Art": "Explore obras de arte e técnicas criativas.",
+    "Design": "Descubra ideias inovadoras em design.",
+    "Quotes": "Encontre frases inspiradoras e motivacionais.",
+    "Home Decoration": "Inspire-se com ideias para decorar sua casa.",
+    "Animals": "Descubra o maravilhoso mundo dos animais.",
+    "Nature": "Explore a beleza da natureza.",
+    "Funny": "Ria com os conteúdos mais engraçados.",
+    "Love": "Encontre inspiração sobre amor e relacionamentos.",
+    "Wallpapers": "Descubra papéis de parede impressionantes.",
+    "Anime": "Explore o fascinante mundo do anime.",
+    "Drinks": "Descubra receitas de bebidas refrescantes e coquetéis requintados."
+  },
+  "search": {
+    "empty": {
+      "pin": {
+        "pt1": "Desculpe, não encontramos nenhum pin relacionado a",
+        "pt2": ". Tente outra busca."
+      },
+      "board": {
+        "pt1": "Desculpe, não encontramos nenhum quadro relacionado a",
+        "pt2": ". Tente outra busca."
+      },
+      "user": {
+        "pt1": "Desculpe, não encontramos nenhum usuário relacionado a",
+        "pt2": ". Tente outra busca."
+      }
+    }
+  },
+  "followers-&-following-list": {
+    "its_you": "É você!"
+  },
+  "report": {
+    "buttons": {
+      "confirm": "Confirmar",
+      "cancel": "Cancelar"
+    },
+    "message": {
+      "pt1": "Você tem certeza de que deseja denunciar este ",
+      "pt2": "? Um administrador irá analisá-lo.",
+      "type": {
+        "pin": "pin",
+        "board": "quadro",
+        "user": "usuário",
+        "comment": "comentário"
+      }
+    }
+  },
+  "board": {
+    "create": {
+      "title": "Criar quadro",
+      "name": {
+        "label": "Nome",
+        "placeholder": "Nome do quadro"
+      },
+      "description": {
+        "label": "Descrição",
+        "placeholder": "Descrição do quadro"
+      },
+      "buttons": {
+        "cancel": "Cancelar",
+        "create": "Criar"
+      }
+    },
+    "edit": {
+      "title": "Editar quadro",
+      "name": {
+        "label": "Nome",
+        "placeholder": "Nome do quadro"
+      },
+      "description": {
+        "label": "Descrição",
+        "placeholder": "Descrição do quadro"
+      },
+      "buttons": {
+        "cancel": "Cancelar",
+        "save": "Salvar"
+      },
+      "covers-modal": {
+        "title": "Alterar a capa do quadro",
+        "button": "Feito",
+        "cover-explanation": {
+          "title": "Capa do Quadro",
+          "description": "Selecione um pin para defini-lo como a capa do quadro. Você pode alterá-lo mais tarde, mas não removê-lo."
+        }
+      }
+    },
+    "view": {
+      "by": "por",
+      "more-options": {
+        "its-yours": {
+          "title": "Opções do quadro",
+          "edit": "Editar",
+          "delete": "Excluir"
+        }
+      }
+    }
+  },
+  "info-clon": {
+    "title": "Informações sobre o Clone",
+    "description": "Este clone do Pinterest foi desenvolvido como um projeto de aprendizado e estudo sem fins lucrativos. Ele permite que você descubra, salve e compartilhe imagens inspiradoras. Explore uma variedade de quadros criados por outros usuários ou envie suas próprias ideias.",
+    "main-features": {
+      "title": "Principais Características",
+      "search": {
+        "title": "Descoberta e Busca",
+        "description": "Encontre imagens, quadros e usuários através de um sistema de busca avançado com opções de filtragem.",
+        "list": [
+          "Busca inteligente baseada em palavras-chave e categorias.",
+          "Filtros avançados para buscar por usuários, quadros e pins.",
+          "Exploração de perfis para descobrir conteúdo personalizado."
+        ]
+      },
+      "boards-&-pins": {
+        "title": "Pins e Quadros",
+        "description": "Salve imagens em quadros personalizados e organize-os do seu jeito.",
+        "list": [
+          "Criação de quadros com nomes e descrições personalizadas.",
+          "Salvar pins em quadros de maneira fácil.",
+          "Editar e realocar pins dentro de quadros."
+        ]
+      },
+      "creation-&-customization": {
+        "title": "Criação e Personalização de Pins",
+        "description": "Personalize os pins com imagens, descrições e links externos.",
+        "list": [
+          "Envie imagens do seu dispositivo ou vincule-as da web.",
+          "Adicione descrições personalizadas a cada pin.",
+          "Edite ou exclua pins conforme necessário."
+        ]
+      },
+      "social-interaction": {
+        "title": "Interação Social",
+        "description": "Conecte-se com a comunidade através de comentários, curtidas e compartilhamento de conteúdo.",
+        "list": [
+          "Curta pins e comentários de outros usuários.",
+          "Deixe comentários em pins para interagir com a comunidade.",
+          "Compartilhe pins nas redes sociais ou via links."
+        ]
+      },
+      "privacy-&-safety": {
+        "title": "Privacidade e Segurança",
+        "description": "Protegemos suas informações e garantimos que você possa gerenciar a visibilidade de seus quadros e pins. Você pode torná-los privados ou públicos de acordo com suas preferências.",
+        "list": [
+          "Configurações de privacidade para quadros e pins.",
+          "Opção para ocultar quadros de outros usuários.",
+          "Controle total sobre permissões de edição e visibilidade."
+        ]
+      },
+      "translation-system": {
+        "title": "Sistema de Traduções",
+        "description": "A plataforma suporta vários idiomas, permitindo que os usuários naveguem em seu idioma preferido.",
+        "list": [
+          "Disponível em Espanhol, Inglês e Português.",
+          "Interface totalmente traduzida.",
+          "Seleção automática de idioma com base nas configurações do navegador."
+        ]
+      },
+      "responsive": {
+        "title": "Design 100% Responsivo",
+        "description": "O aplicativo foi projetado para oferecer uma experiência fluida e otimizada em qualquer dispositivo.",
+        "list": [
+          "Adaptado para celulares, tablets e telas de desktop.",
+          "Interface flexível que se ajusta a diferentes tamanhos de tela.",
+          "Experiência do usuário otimizada para navegação móvel."
+        ]
+      }
+    },
+    "frequent": "Perguntas Frequentes",
+    "faqs": [
+      {
+        "question": "É necessário se registrar?",
+        "answer": "Sim, para salvar imagens e criar quadros, você precisa de uma conta gratuita."
+      },
+      {
+        "question": "Posso enviar minhas próprias imagens?",
+        "answer": "Sim, você pode enviar imagens e organizá-las em quadros de acordo com seus interesses."
+      },
+      {
+        "question": "O uso é gratuito?",
+        "answer": "Sim, todos os recursos do clone estão disponíveis gratuitamente."
+      },
+      {
+        "question": "Como edito meu perfil?",
+        "answer": "Você pode editar seu perfil na seção de configurações, onde pode alterar sua foto, nome e descrição."
+      },
+      {
+        "question": "Os pins podem ser baixados?",
+        "answer": "Sim, cada pin tem uma opção para baixar a imagem para o seu dispositivo."
+      },
+      {
+        "question": "Como denuncio conteúdo impróprio?",
+        "answer": "Você pode denunciar qualquer pin ou comentário pressionando o botão de denúncia dentro dele."
+      },
+      {
+        "question": "Meus dados estão seguros?",
+        "answer": "Sim, seus dados são criptografados antes de serem armazenados no banco de dados."
+      }
+    ]
+  },
+  "technologies": {
+    "development-technologies-&-processes": {
+      "title": "Tecnologias e Processos de Desenvolvimento",
+      "description": "Desenvolvemos o projeto com foco nas melhores práticas de desenvolvimento, priorizando a modularidade. Diferentes padrões e princípios de design foram implementados tanto no frontend quanto no backend para garantir um código limpo e estruturado."
+    },
+    "img": {
+      "title": "Design no Figma",
+      "subtitle": "Abaixo estão algumas imagens do design inicial criado no Figma antes da implementação. Essas capturas refletem a análise prévia do Pinterest para determinar como desenvolver a UI e quais funcionalidades ela teria.",
+      "footer": "Imagens extraídas do design original no Figma, usadas como referência para a implementação do clone."
+    },
+    "code-management-&-collaboration": {
+      "title": "Gerenciamento de Código e Colaboração",
+      "description": "Para garantir um fluxo de trabalho eficiente e estruturado, utilizamos ferramentas de controle de versão e gerenciamento de repositórios.",
+      "technologies": {
+        "title": "Tecnologias Utilizadas",
+        "list": [
+          "Git para controle de versão, facilitando o trabalho colaborativo e o gerenciamento de alterações no código.",
+          "GitHub como plataforma de hospedagem de repositórios, permitindo o gerenciamento de branches para o desenvolvimento do clone e o acompanhamento do progresso do projeto."
+        ]
+      },
+      "frontend": {
+        "title": "Frontend",
+        "description": "Para a construção da interface do usuário, foram utilizadas tecnologias modernas focadas em eficiência e desempenho. Princípios de programação funcional e uma arquitetura escalável em camadas foram aplicados.",
+        "technologies": {
+          "title": "Tecnologias Utilizadas",
+          "list": [
+            "TypeScript para tipagem estática e robustez do código.",
+            "React.js como biblioteca principal para construção de componentes reutilizáveis.",
+            "Next.js para otimização de desempenho com Server-Side Rendering (SSR) e Static Site Generation (SSG).",
+            "Tailwind CSS para estilização rápida e design responsivo.",
+            "Zustand para gerenciamento de estado leve e eficiente.",
+            "Zod para validação de dados com abordagem tipada.",
+            "React Hook Form para gerenciamento otimizado de formulários.",
+            "Axios para consumo eficiente de APIs."
+          ]
+        }
+      },
+      "backend": {
+        "title": "Backend",
+        "description": "Para a lógica do servidor e persistência de dados, foram escolhidas tecnologias confiáveis com foco estruturado na arquitetura MVC.",
+        "technologies": {
+          "title": "Tecnologias Utilizadas",
+          "list": [
+            "JavaScript como linguagem principal do backend.",
+            "Express.js como framework leve e rápido para criação de APIs REST.",
+            "PostgreSQL como banco de dados relacional para armazenamento estruturado e eficiente."
+          ]
+        },
+        "img": "Imagem de um painel organizacional no Notion para o desenvolvimento de um projeto."
+      }
+    }
+  },
+  "about-us": {
+    "title": "Sobre Nós",
+    "description": [
+      "Somos uma equipe de",
+      "desenvolvedores trainees em formação de 18 e 20 anos",
+      ", apaixonados por tecnologia e comprometidos em oferecer",
+      " experiências de usuário excepcionais",
+      "Para realizar este clone do Pinterest, combinamos nossas habilidades e adquirimos novos conhecimentos em várias áreas, aplicando",
+      " boas práticas de desenvolvimento "
+    ],
+    "our-philosophy": {
+      "title": "Nossa Filosofia",
+      "description": [
+        "Acreditamos no poder do ",
+        "aprendizado contínuo",
+        " e da colaboração para construir soluções tecnológicas inovadoras. Buscamos melhorar nossas habilidades todos os dias e aplicar as melhores práticas de desenvolvimento, priorizando qualidade, acessibilidade e eficiência em cada projeto."
+      ]
+    },
+    "santino": {
+      "title": "Lucas Santino Steckler",
+      "subtitle": "Desenvolvedor Frontend",
+      "quot": "Desenvolver o frontend deste projeto foi um desafio incrível. Aprender a estruturar a UI com eficiência, aplicar uma nova arquitetura e otimizar a experiência do usuário. Foi uma grande oportunidade para reforçar meus conhecimentos em React, Next.js e Tailwind CSS."
+    },
+    "agustin": {
+      "title": "Agustín Franco Gil",
+      "subtitle": "Desenvolvedor Backend/Frontend",
+      "quot": "Este projeto foi muito importante para mim porque me permitiu colocar em prática tudo o que aprendi em Backend, Frontend e Figma. Sinto que foi um passo arriscado, mas todo o esforço valeu a pena, pois me ajudou a perceber do que sou capaz."
+    },
+    "whats-next": {
+      "title": "O que vem a seguir?",
+      "description": "Uma etapa de nossas vidas está encerrada, então temos que seguir em frente com novos projetos que nos desafiem. Este clone será atualizado periodicamente com o objetivo de adicionar funcionalidades que o aproximem cada vez mais do produto original. Mas nosso foco principal será o desenvolvimento do nosso primeiro aplicativo móvel e outros projetos emergentes, que serão mais ambiciosos e únicos."
+    }
+  },
+  "required": "Obrigatório",
+  "clone-information-aside": {
+    "info-clon": "Informações sobre o clone",
+    "technologies": "Tecnologias e processo de desenvolvimento",
+    "about-us": "Sobre nós"
+  },
+  "adult": {
+    "pin-preview": "Conteúdo sensível",
+    "modal": {
+      "title": "Esta publicação contém conteúdo explícito",
+      "description": "Esta publicação está marcada como conteúdo adulto. O acesso é de sua responsabilidade. Pode conter nudez, portanto, recomendamos cautela.",
+      "buttons": {
+        "continue": "Continuar",
+        "cancel": "Cancelar"
+      }
+    }
+  },
+
+  "errors": {
+    "login": {
+      "email": {
+        "invalid": "Por favor, insira um endereço de e-mail válido.",
+        "empty": "Endereço de e-mail é obrigatório.",
+        "min": "O endereço de e-mail deve ter pelo menos 12 caracteres.",
+        "max": "O endereço de e-mail pode ter até 320 caracteres."
+      },
+      "password": {
+        "empty": "Senha é obrigatória.",
+        "min": "A senha deve ter pelo menos 8 caracteres.",
+        "max": "A senha pode ter até 128 caracteres.",
+        "invalid": "A senha deve conter pelo menos uma letra minúscula, uma letra maiúscula, um dígito e um caractere especial."
+      }
+    },
+    "register": {
+      "email": {
+        "invalid": "Por favor, insira um endereço de e-mail válido.",
+        "empty": "Endereço de e-mail é obrigatório.",
+        "min": "O endereço de e-mail deve ter pelo menos 12 caracteres.",
+        "max": "O endereço de e-mail pode ter até 320 caracteres."
+      },
+      "password": {
+        "empty": "Senha é obrigatória.",
+        "min": "A senha deve ter pelo menos 8 caracteres.",
+        "max": "A senha pode ter até 128 caracteres.",
+        "invalid": "A senha deve conter pelo menos uma letra minúscula, uma letra maiúscula, um dígito e um caractere especial."
+      },
+      "date": {
+        "invalid": "Você esqueceu algo! Não se esqueça de adicionar sua data de nascimento."
+      }
+    },
+    "username": {
+      "username": {
+        "empty": "Nome de usuário é obrigatório.",
+        "min": "O nome de usuário deve ter pelo menos 8 caracteres.",
+        "max": "O nome de usuário pode ter até 24 caracteres.",
+        "invalid": "O nome de usuário deve conter caracteres alfanuméricos e também pode incluir caracteres especiais como . (ponto) ou _ (sublinhado)."
+      }
+    },
+    "recover_password": {
+      "password": {
+        "empty": "Senha é obrigatória.",
+        "min": "A senha deve ter pelo menos 8 caracteres.",
+        "max": "A senha pode ter até 128 caracteres.",
+        "invalid": "A senha deve conter pelo menos uma letra minúscula, uma letra maiúscula, um dígito e um caractere especial."
+      }
+    },
+    "user_settings": {
+      "name": {
+        "max": "O nome não pode ter mais de 30 caracteres.",
+        "invalid": "O nome deve conter apenas letras e, opcionalmente, um espaço seguido de mais letras."
+      },
+      "surname": {
+        "max": "O sobrenome não pode ter mais de 30 caracteres.",
+        "invalid": "O sobrenome deve conter apenas letras."
+      },
+      "about_you": {
+        "max": "O conteúdo não pode ter mais de 500 caracteres."
+      },
+      "website": {
+        "invalid": "O link deve ser uma URL válida."
+      },
+      "username": {
+        "max": "O nome de usuário pode ter até 24 caracteres.",
+        "invalid": "O nome de usuário deve conter caracteres alfanuméricos e também pode incluir caracteres especiais como . (ponto) ou _ (sublinhado)."
+      }
+    },
+    "change_password": {
+      "oldPassword": {
+        "empty": "Senha é obrigatória.",
+        "min": "A senha deve ter pelo menos 8 caracteres.",
+        "max": "A senha pode ter até 128 caracteres.",
+        "invalid": "A senha deve conter pelo menos uma letra minúscula, uma letra maiúscula, um dígito e um caractere especial."
+      },
+      "newPassword": {
+        "empty": "Senha é obrigatória.",
+        "min": "A senha deve ter pelo menos 8 caracteres.",
+        "max": "A senha pode ter até 128 caracteres.",
+        "invalid": "A senha deve conter pelo menos uma letra minúscula, uma letra maiúscula, um dígito e um caractere especial."
+      }
+    },
+    "create_pin": {
+      "title": {
+        "max": "O título é muito longo. Apenas os primeiros 100 caracteres serão exibidos."
+      },
+      "description": {
+        "max": "A descrição não pode exceder 700 caracteres."
+      },
+      "url": {
+        "invalid": "O link deve ser uma URL válida."
+      },
+      "alt_text": {
+        "empty": "Texto alternativo é obrigatório.",
+        "max": "O texto alternativo é muito longo. Apenas os primeiros 100 caracteres serão exibidos.",
+        "invalid": "O texto alternativo contém caracteres inválidos."
+      }
+    },
+    "create_comment": {
+      "comment": {
+        "max": "O comentário não pode exceder 500 caracteres."
+      }
+    }
+  }
+}

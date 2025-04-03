@@ -1,0 +1,1030 @@
+{
+  "header": {
+    "buttons": {
+      "home": "Home",
+      "explore": "Explore",
+      "create": "Create",
+      "register": "Register",
+      "login": "Login",
+      "logout": "Logout",
+      "avatar": "Your profile",
+      "arrow-down": "Accounts and more options"
+    },
+    "modal": {
+      "currently-in": "Currently in",
+      "options": "Options",
+      "settings": "Settings",
+      "clone-info": "Clone information",
+      "logout": "Logout",
+      "version": "Version"
+    },
+    "search-input": {
+      "placeholder": "Search",
+      "modal": {
+        "recent": "Recent searches",
+        "ideas-for-you": "Ideas for you",
+        "popular": "Popular on Pinterest"
+      }
+    }
+  },
+  "data-devs": {
+    "text": "Created by",
+    "tooltip": "More"
+  },
+  "pin": {
+    "for-you": "For you",
+    "no-comments": "What do you think?",
+    "save-btn": "Save",
+    "saved-btn": "Saved",
+    "more-options": {
+      "download": "Download image",
+      "report": "Report pin",
+      "tooltip": "More options"
+    },
+    "like": "React"
+  },
+  "share": {
+    "text": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied"
+  },
+  "comment": {
+    "like": "Love",
+    "more-options": {
+      "report": "Report",
+      "delete": "Delete"
+    },
+    "show-more": "Show more",
+    "show-less": "Show less",
+    "reply": "Reply",
+    "input-placeholder": "Add a comment"
+  },
+  "user": {
+    "account-type": {
+      "Personal": "Personal",
+      "Business": "Business"
+    },
+    "buttons": {
+      "follow": "Follow",
+      "following": "Following",
+      "share": "Share",
+      "edit": "Edit profile",
+      "created": "Created",
+      "saved": "Saved",
+      "message": "Message",
+      "its-you": "It's you!"
+    },
+    "profile-options": {
+      "text": "Profile options",
+      "block": "Block",
+      "report": "Report"
+    },
+    "private": "This account is private",
+    "create-pin-or-board-modal": {
+      "title": "Create",
+      "pin": "Pin",
+      "board": "Board"
+    }
+  },
+  "explore": {
+    "title": "Keep getting inspired",
+    "footer": {
+      "title": "That's all for today!",
+      "subtitle": "Come back tomorrow to find more inspiration",
+      "button": "Go to home feed"
+    }
+  },
+  "aside-settings": {
+    "edit-profile": "Edit Profile",
+    "account-management": "Account management",
+    "privacy": "Privacy and data",
+    "security": "Security"
+  },
+  "footer-settings": {
+    "reset": "Reset",
+    "save": "Save"
+  },
+  "edit-profile": {
+    "title": "Edit Profile",
+    "description": "Keep your personal data private. Anyone who can see your profile will be able to see the information you add here.",
+    "avatar": {
+      "label": "Photo",
+      "change": "Change",
+      "delete-tooltip": "Delete avatar"
+    },
+    "name": {
+      "label": "Name"
+    },
+    "surname": {
+      "label": "Surname(s)"
+    },
+    "about": {
+      "label": "About",
+      "placeholder": "Tell your story"
+    },
+    "website": {
+      "label": "Website",
+      "description": "Add your website or contact site so people can get to know you better and follow your updates. Sharing your online presence will allow others to learn more about you."
+    },
+    "username": {
+      "label": "Username"
+    }
+  },
+  "account-management": {
+    "title": "Account Management",
+    "description": "Modify your personal information or account type.",
+    "your-account": {
+      "title": "Your Account",
+      "label": {
+        "email-address": "Email address",
+        "private": "Private"
+      }
+    },
+    "password": {
+      "title": "Password",
+      "description": "Changing the password on Pinterest means updating the key you use to access your account.",
+      "change-password": "Change password",
+      "change-password-modal": {
+        "title": "Change password",
+        "save": "Save",
+        "cancel": "Cancel",
+        "current-password": "Current password",
+        "new-password": "New password"
+      }
+    },
+    "business-account": {
+      "title": "Convert to a business account",
+      "description": "With a business account, you'll have access to tools like ads and analytics to grow your business on Pinterest.",
+      "convert-account": "Convert account"
+    },
+    "personal-info": {
+      "title": "Personal Information",
+      "label": "Birthdate",
+      "gender": {
+        "label": "Gender",
+        "Female": "Female",
+        "Male": "Male",
+        "Nonbinary": "Non-binary"
+      },
+      "country": "Country/region",
+      "lang": "Language"
+    },
+    "eliminate-account": {
+      "title": "Deactivation and deletion",
+      "subtitle": "Delete data and your account",
+      "description": "Permanently delete your data and everything associated with your account",
+      "delete-account": {
+        "button": "Delete account",
+        "modal": {
+          "title": "Are you sure you want to delete your account?",
+          "description": "Deleting your account is an irreversible action that will delete all your data and settings associated with your profile.",
+          "confirm": "Confirm",
+          "cancel": "Cancel"
+        }
+      }
+    }
+  },
+  "privacy": {
+    "title": "Profile visibility",
+    "description": "Manage how your profile can be viewed inside and outside of Pinterest.",
+    "private": {
+      "title": "Private profile",
+      "description": "When your profile is private, only people you approve can see your profile, Pins, boards, followers, and following lists. Learn more."
+    }
+  },
+  "security": {
+    "title": "Security",
+    "description": "Enable two-factor authentication and control the list of connected devices as additional security measures to keep your Pins, boards, and account safe.",
+    "two-factor-authentication": {
+      "title": "Two-factor authentication",
+      "description": "This will make your account even more secure. Along with your password, you will need to enter the secret code we send via text message to your phone each time you log in.",
+      "require-code": "Require code at login"
+    }
+  },
+  "loading": "We are adding new ideas to your home feed!",
+  "create-pin": {
+    "title-create": "Create pin",
+    "title-edit": "Edit pin",
+    "aside": {
+      "posts": "Posts",
+      "create": "Create new"
+    },
+    "prev-pins": {
+      "options": {
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "delete-modal": {
+      "title": "Do you want to delete the post?",
+      "description": "All associated interactions, such as comments, likes, or shares, will be lost.",
+      "cancel": "Cancel",
+      "delete": "Delete"
+    },
+    "form": {
+      "publish": "Publish",
+      "saving": "Saving",
+      "creating": "Creating pin",
+      "image": {
+        "reset": "Reset",
+        "explanation": "Choose a file or drag and drop it here",
+        "recommendation": "We recommend using high-quality .jpg files with a size under 20mb"
+      },
+      "alt-text": {
+        "label": "Alt text",
+        "placeholder": "Add alt text"
+      },
+      "title": {
+        "label": "Title",
+        "placeholder": "Add a title"
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Add detailed description"
+      },
+      "link": {
+        "label": "Link",
+        "placeholder": "Add a link"
+      },
+      "categories": {
+        "label": "Category tag",
+        "placeholder": "Search tag",
+        "message": "Don't worry. Other users won't see your tags.",
+        "results": "Matching tags"
+      },
+      "more-options": {
+        "title": "More options",
+        "label": "Adult content",
+        "description": "Adult content includes materials, such as images, videos, or texts, specifically designed for adult audiences."
+      }
+    }
+  },
+  "filters": {
+    "main-button": "Filters",
+    "boards": "Boards",
+    "pins": "All pins",
+    "users": "Profiles",
+    "apply": "Apply",
+    "reset": "Reset"
+  },
+  "categories": {
+    "Sports": "Sports",
+    "Health": "Health",
+    "Technology": "Technology",
+    "Entertainment": "Entertainment",
+    "Food": "Food",
+    "Desserts": "Desserts",
+    "Haircuts": "Haircuts",
+    "Vehicles": "Vehicles",
+    "Beauty": "Beauty",
+    "Fashion": "Fashion",
+    "Travel": "Travel",
+    "Tattoos": "Tattoos",
+    "Art": "Art",
+    "Design": "Design",
+    "Quotes": "Quotes",
+    "Home Decoration": "Home Decoration",
+    "Animals": "Animals",
+    "Nature": "Nature",
+    "Funny": "Funny",
+    "Love": "Love",
+    "Wallpapers": "Wallpapers",
+    "Anime": "Anime",
+    "Drinks": "Drinks"
+  },
+  "auth": {
+    "login": {
+      "button": "Login",
+      "title": "Log in to see more",
+      "email_address": {
+        "label": "Email address",
+        "placeholder": "Email"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Password",
+        "forgot": "Forgot your password?"
+      },
+      "about": "This website is a non-profit Pinterest clone, developed by",
+      "go-to-register": "Not on Pinterest yet? Sign up"
+    },
+    "register": {
+      "page-session": {
+        "title": "Free and unlimited access to the world's best ideas",
+        "subtitle": "Sign up to see more",
+        "email_address": {
+          "label": "Email address",
+          "placeholder": "Email"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Password"
+        },
+        "birthdate": "Birthdate",
+        "or": "Or",
+        "about": "This website is a non-profit Pinterest clone, developed by",
+        "go-to-login": "Already a member? Log in",
+        "button": "Continue"
+      },
+      "page-gender": {
+        "title": "What is your gender?",
+        "subtitle": "This helps us find more relevant content for you. We will not show this on your profile.",
+        "gender": {
+          "female": "Female",
+          "male": "Male",
+          "non-binary": "Non-binary"
+        },
+        "button": "Next"
+      },
+      "page-lang": {
+        "title": "What is your language and where do you live?",
+        "subtitle": "This helps us find more relevant content for you. We will not show this on your profile.",
+        "button": "Next"
+      },
+      "page-avatar": {
+        "title": "Avatar photo",
+        "label": "Username",
+        "button": "Finish"
+      }
+    }
+  },
+  "boards-list": {
+    "profile": "Profile",
+    "all-boards": "All boards",
+    "results": "Results",
+    "create-board": "Create board",
+    "save": "Save",
+    "empty": "No boards available",
+    "empty-typing": "Create a board first"
+  },
+  "countries": {
+    "Afghanistan": "Afghanistan",
+    "Albania": "Albania",
+    "Algeria": "Algeria",
+    "American Samoa": "American Samoa",
+    "Andorra": "Andorra",
+    "Angola": "Angola",
+    "Anguilla": "Anguilla",
+    "Antigua and Barbuda": "Antigua and Barbuda",
+    "Argentina": "Argentina",
+    "Armenia": "Armenia",
+    "Aruba": "Aruba",
+    "Ascension": "Ascension",
+    "Australia": "Australia",
+    "Australian Capital Territory": "Australian Capital Territory",
+    "Austria": "Austria",
+    "Azerbaijan": "Azerbaijan",
+    "Bahamas": "Bahamas",
+    "Bahrain": "Bahrain",
+    "Bangladesh": "Bangladesh",
+    "Barbados": "Barbados",
+    "Belarus": "Belarus",
+    "Belgium": "Belgium",
+    "Belize": "Belize",
+    "Benin": "Benin",
+    "Bermuda": "Bermuda",
+    "Bhutan": "Bhutan",
+    "Bolivia": "Bolivia",
+    "Bosnia and Herzegovina": "Bosnia and Herzegovina",
+    "Botswana": "Botswana",
+    "Brazil": "Brazil",
+    "British Virgin Islands": "British Virgin Islands",
+    "Brunei": "Brunei",
+    "Bulgaria": "Bulgaria",
+    "Burkina Faso": "Burkina Faso",
+    "Burma": "Burma",
+    "Burundi": "Burundi",
+    "Cambodia": "Cambodia",
+    "Cameroon": "Cameroon",
+    "Canada": "Canada",
+    "Cape Verde": "Cape Verde",
+    "Cayman Islands": "Cayman Islands",
+    "Central African Republic": "Central African Republic",
+    "Chad": "Chad",
+    "Chile": "Chile",
+    "China": "China",
+    "Colombia": "Colombia",
+    "Comoros": "Comoros",
+    "Congo, Democratic Republic of the": "Congo, Democratic Republic of the",
+    "Congo, Republic of the": "Congo, Republic of the",
+    "Cook Islands": "Cook Islands",
+    "Costa Rica": "Costa Rica",
+    "Côte d’Ivoire": "Côte d’Ivoire",
+    "Croatia": "Croatia",
+    "Cuba": "Cuba",
+    "Cyprus": "Cyprus",
+    "Czech Republic": "Czech Republic",
+    "Denmark": "Denmark",
+    "Diego Garcia": "Diego Garcia",
+    "Djibouti": "Djibouti",
+    "Dominica": "Dominica",
+    "Dominican Republic": "Dominican Republic",
+    "Ecuador": "Ecuador",
+    "Egypt": "Egypt",
+    "El Salvador": "El Salvador",
+    "Equatorial Guinea": "Equatorial Guinea",
+    "Eritrea": "Eritrea",
+    "Estonia": "Estonia",
+    "Ethiopia": "Ethiopia",
+    "Falkland Islands (Islas Malvinas)": "Falkland Islands (Islas Malvinas)",
+    "Faroe Islands": "Faroe Islands",
+    "Fiji": "Fiji",
+    "Finland": "Finland",
+    "France": "France",
+    "French Departments and Territories in the Indian Ocean": "French Departments and Territories in the Indian Ocean",
+    "French Guiana": "French Guiana",
+    "French Polynesia": "French Polynesia",
+    "Gabon": "Gabon",
+    "Gambia": "Gambia",
+    "Georgia": "Georgia",
+    "Germany": "Germany",
+    "Ghana": "Ghana",
+    "Gibraltar": "Gibraltar",
+    "Global Mobile Satellite System (GMSS), shared code": "Global Mobile Satellite System (GMSS), shared code",
+    "Greece": "Greece",
+    "Greenland": "Greenland",
+    "Grenada": "Grenada",
+    "Group of countries, shared code": "Group of countries, shared code",
+    "Guadeloupe": "Guadeloupe",
+    "Guam": "Guam",
+    "Guatemala": "Guatemala",
+    "Guinea": "Guinea",
+    "Guinea-Bissau": "Guinea-Bissau",
+    "Guyana": "Guyana",
+    "Haiti": "Haiti",
+    "Holy See (Vatican City)": "Holy See (Vatican City)",
+    "Honduras": "Honduras",
+    "Hong Kong": "Hong Kong",
+    "Hungary": "Hungary",
+    "Iceland": "Iceland",
+    "India": "India",
+    "Indonesia": "Indonesia",
+    "Inmarsat SNAC": "Inmarsat SNAC",
+    "International Freephone Service": "International Freephone Service",
+    "International Networks, shared code": "International Networks, shared code",
+    "International Premium Rate Service (IPRS)": "International Premium Rate Service (IPRS)",
+    "International Shared Cost Service (ISCS)": "International Shared Cost Service (ISCS)",
+    "Iran": "Iran",
+    "Iraq": "Iraq",
+    "Ireland": "Ireland",
+    "Israel": "Israel",
+    "Italy": "Italy",
+    "Jamaica": "Jamaica",
+    "Japan": "Japan",
+    "Jordan": "Jordan",
+    "Kazakhstan": "Kazakhstan",
+    "Kenya": "Kenya",
+    "Kiribati": "Kiribati",
+    "Korea, North": "Korea, North",
+    "Korea, South": "Korea, South",
+    "Kuwait": "Kuwait",
+    "Kyrgyzstan": "Kyrgyzstan",
+    "Laos": "Laos",
+    "Latvia": "Latvia",
+    "Lebanon": "Lebanon",
+    "Lesotho": "Lesotho",
+    "Liberia": "Liberia",
+    "Libya": "Libya",
+    "Liechtenstein": "Liechtenstein",
+    "Lithuania": "Lithuania",
+    "Luxembourg": "Luxembourg",
+    "Macau": "Macau",
+    "Macedonia [FYROM]": "Macedonia [FYROM]",
+    "Madagascar": "Madagascar",
+    "Malawi": "Malawi",
+    "Malaysia": "Malaysia",
+    "Maldives": "Maldives",
+    "Mali": "Mali",
+    "Malta": "Malta",
+    "Marshall Islands": "Marshall Islands",
+    "Martinique": "Martinique",
+    "Mauritania": "Mauritania",
+    "Mauritius": "Mauritius",
+    "Mayotte": "Mayotte",
+    "Mexico": "Mexico",
+    "Micronesia, Federated States of": "Micronesia, Federated States of",
+    "Moldova": "Moldova",
+    "Monaco": "Monaco",
+    "Mongolia": "Mongolia",
+    "Montenegro": "Montenegro",
+    "Montserrat": "Montserrat",
+    "Morocco": "Morocco",
+    "Mozambique": "Mozambique",
+    "Myanmar": "Myanmar",
+    "Namibia": "Namibia",
+    "Nauru": "Nauru",
+    "Nepal": "Nepal",
+    "Netherlands": "Netherlands",
+    "Netherlands Antilles": "Netherlands Antilles",
+    "New Caledonia": "New Caledonia",
+    "New Zealand": "New Zealand",
+    "Nicaragua": "Nicaragua",
+    "Niger": "Niger",
+    "Nigeria": "Nigeria",
+    "Niue": "Niue",
+    "Norfolk Island": "Norfolk Island",
+    "Northern Mariana Islands": "Northern Mariana Islands",
+    "Norway": "Norway",
+    "Oman": "Oman",
+    "Pakistan": "Pakistan",
+    "Palau": "Palau",
+    "Palestinian Territories": "Palestinian Territories",
+    "Panama": "Panama",
+    "Papua New Guinea": "Papua New Guinea",
+    "Paraguay": "Paraguay",
+    "Peru": "Peru",
+    "Philippines": "Philippines",
+    "Pitcairn Islands": "Pitcairn Islands",
+    "Poland": "Poland",
+    "Portugal": "Portugal",
+    "Puerto Rico": "Puerto Rico",
+    "Qatar": "Qatar",
+    "Réunion": "Réunion",
+    "Romania": "Romania",
+    "Russia": "Russia",
+    "Rwanda": "Rwanda",
+    "Saint Helena": "Saint Helena",
+    "Saint Kitts and Nevis": "Saint Kitts and Nevis",
+    "Saint Lucia": "Saint Lucia",
+    "Saint Pierre and Miquelon": "Saint Pierre and Miquelon",
+    "Saint Vincent and the Grenadines": "Saint Vincent and the Grenadines",
+    "Samoa": "Samoa",
+    "San Marino": "San Marino",
+    "São Tomé and Príncipe": "São Tomé and Príncipe",
+    "Saudi Arabia": "Saudi Arabia",
+    "Senegal": "Senegal",
+    "Serbia": "Serbia",
+    "Seychelles": "Seychelles",
+    "Sierra Leone": "Sierra Leone",
+    "Singapore": "Singapore",
+    "Sint Maarten": "Sint Maarten",
+    "Slovakia": "Slovakia",
+    "Slovenia": "Slovenia",
+    "Solomon Islands": "Solomon Islands",
+    "Somalia": "Somalia",
+    "South Africa": "South Africa",
+    "South Georgia and the South Sandwich Islands": "South Georgia and the South Sandwich Islands",
+    "South Sudan": "South Sudan",
+    "Spain": "Spain",
+    "Sri Lanka": "Sri Lanka",
+    "Sudan": "Sudan",
+    "Suriname": "Suriname",
+    "Svalbard and Jan Mayen": "Svalbard and Jan Mayen",
+    "Swaziland": "Swaziland",
+    "Sweden": "Sweden",
+    "Switzerland": "Switzerland",
+    "Syria": "Syria",
+    "Taiwan": "Taiwan",
+    "Tajikistan": "Tajikistan",
+    "Tanzania": "Tanzania",
+    "Thailand": "Thailand",
+    "Timor-Leste": "Timor-Leste",
+    "Togo": "Togo",
+    "Tokelau": "Tokelau",
+    "Tonga": "Tonga",
+    "Trinidad and Tobago": "Trinidad and Tobago",
+    "Tunisia": "Tunisia",
+    "Turkey": "Turkey",
+    "Turkmenistan": "Turkmenistan",
+    "Turks and Caicos Islands": "Turks and Caicos Islands",
+    "Tuvalu": "Tuvalu",
+    "Uganda": "Uganda",
+    "Ukraine": "Ukraine",
+    "United Arab Emirates": "United Arab Emirates",
+    "United Kingdom": "United Kingdom",
+    "United States": "United States",
+    "Uruguay": "Uruguay",
+    "Uzbekistan": "Uzbekistan",
+    "Vanuatu": "Vanuatu",
+    "Venezuela": "Venezuela",
+    "Vietnam": "Vietnam",
+    "Wallis and Futuna": "Wallis and Futuna",
+    "Western Sahara": "Western Sahara",
+    "Yemen": "Yemen",
+    "Zambia": "Zambia",
+    "Zimbabwe": "Zimbabwe"
+  },
+  "languages": {
+    "Spanish": "Spanish",
+    "English": "English",
+    "Portuguese": "Portuguese (br)"
+  },
+  "explore-categories": {
+    "Sports": "Discover the latest in sports.",
+    "Health": "Explore the latest advancements in health.",
+    "Technology": "Stay up to date with technological innovations.",
+    "Entertainment": "Get the latest entertainment news.",
+    "Food": "Find delicious recipes and culinary tips.",
+    "Desserts": "Discover irresistible desserts for every occasion.",
+    "Haircuts": "Get inspired by the latest haircuts.",
+    "Vehicles": "Dive into the world of automobiles.",
+    "Beauty": "Discover beauty tips and products.",
+    "Fashion": "Stay fashionable with the latest trends.",
+    "Travel": "Find amazing destinations for your next vacation.",
+    "Tattoos": "Get inspired by unique tattoo designs.",
+    "Art": "Explore artworks and creative techniques.",
+    "Design": "Discover innovative design ideas.",
+    "Quotes": "Find inspiring and motivational quotes.",
+    "Home Decoration": "Get inspired with home decoration ideas.",
+    "Animals": "Discover the wonderful world of animals.",
+    "Nature": "Explore the beauty of nature.",
+    "Funny": "Laugh with the funniest content.",
+    "Love": "Find inspiration about love and relationships.",
+    "Wallpapers": "Discover stunning wallpapers.",
+    "Anime": "Explore the fascinating world of anime.",
+    "Drinks": "Discover refreshing drink recipes and exquisite cocktails."
+  },
+  "search": {
+    "empty": {
+      "pin": {
+        "pt1": "Sorry, we couldn't find any pins related to",
+        "pt2": ". Try another search."
+      },
+      "board": {
+        "pt1": "Sorry, we couldn't find any boards related to",
+        "pt2": ". Try another search."
+      },
+      "user": {
+        "pt1": "Sorry, we couldn't find any users related to",
+        "pt2": ". Try another search."
+      }
+    }
+  },
+  "followers-&-following-list": {
+    "its_you": "That's you!"
+  },
+  "report": {
+    "buttons": {
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "message": {
+      "pt1": "Are you sure you want to report this ",
+      "pt2": "? An administrator will review it.",
+      "type": {
+        "pin": "pin",
+        "board": "board",
+        "user": "user",
+        "comment": "comment"
+      }
+    }
+  },
+  "board": {
+    "create": {
+      "title": "Create board",
+      "name": {
+        "label": "Name",
+        "placeholder": "Board name"
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Board description"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "create": "Create"
+      }
+    },
+    "edit": {
+      "title": "Edit board",
+      "name": {
+        "label": "Name",
+        "placeholder": "Board name"
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Board description"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "save": "Save"
+      },
+      "covers-modal": {
+        "title": "Change board cover",
+        "button": "Done",
+        "cover-explanation": {
+          "title": "Board Cover",
+          "description": "Select a pin to set it as the board cover. You can change it later, but not remove it."
+        }
+      }
+    },
+    "view": {
+      "by": "by",
+      "more-options": {
+        "its-yours": {
+          "title": "Board options",
+          "edit": "Edit",
+          "delete": "Delete"
+        }
+      }
+    }
+  },
+  "info-clon": {
+    "title": "Clone Information",
+    "description": "This Pinterest clone was developed as a learning and study project with no economic gain. It allows you to discover, save, and share inspiring images. Explore a variety of boards created by other users or upload your own ideas.",
+    "main-features": {
+      "title": "Main Features",
+      "search": {
+        "title": "Discovery and Search",
+        "description": "Find images, boards, and users through an advanced search system with filtering options.",
+        "list": [
+          "Smart search based on keywords and categories.",
+          "Advanced filters to search by users, boards, and pins.",
+          "Profile exploration to discover personalized content."
+        ]
+      },
+      "boards-&-pins": {
+        "title": "Pins and Boards",
+        "description": "Save images to personalized boards and organize them your way.",
+        "list": [
+          "Create boards with custom names and descriptions.",
+          "Easily save pins to boards.",
+          "Edit and relocate pins within boards."
+        ]
+      },
+      "creation-&-customization": {
+        "title": "Pin Creation and Customization",
+        "description": "Customize pins with images, descriptions, and external links.",
+        "list": [
+          "Upload images from your device or link them from the web.",
+          "Add custom descriptions to each pin.",
+          "Edit or delete pins as needed."
+        ]
+      },
+      "social-interaction": {
+        "title": "Social Interaction",
+        "description": "Connect with the community through comments, likes, and sharing content.",
+        "list": [
+          "Like pins and comments from other users.",
+          "Leave comments on pins to interact with the community.",
+          "Share pins on social media or via links."
+        ]
+      },
+      "privacy-&-safety": {
+        "title": "Privacy and Safety",
+        "description": "We protect your information and ensure you can manage the visibility of your boards and pins. You can make them private or public according to your preferences.",
+        "list": [
+          "Privacy settings for boards and pins.",
+          "Option to hide boards from other users.",
+          "Full control over editing and visibility permissions."
+        ]
+      },
+      "translation-system": {
+        "title": "Translation System",
+        "description": "The platform supports multiple languages, allowing users to navigate in their preferred language.",
+        "list": [
+          "Available in Spanish, English, and Portuguese.",
+          "Fully translated interface.",
+          "Automatic language selection based on browser settings."
+        ]
+      },
+      "responsive": {
+        "title": "100% Responsive Design",
+        "description": "The application is designed to provide a smooth and optimized experience on any device.",
+        "list": [
+          "Adapted for mobile phones, tablets, and desktop screens.",
+          "Flexible interface that adjusts to different screen sizes.",
+          "Optimized user experience for mobile navigation."
+        ]
+      }
+    },
+    "frequent": "Frequently Asked Questions",
+    "faqs": [
+      {
+        "question": "Is registration required?",
+        "answer": "Yes, to save images and create boards, you need a free account."
+      },
+      {
+        "question": "Can I upload my own images?",
+        "answer": "Yes, you can upload images and organize them into boards according to your interests."
+      },
+      {
+        "question": "Is it free to use?",
+        "answer": "Yes, all features of the clone are available for free."
+      },
+      {
+        "question": "How do I edit my profile?",
+        "answer": "You can edit your profile from the settings section, where you can change your photo, name, and description."
+      },
+      {
+        "question": "Can pins be downloaded?",
+        "answer": "Yes, each pin has an option to download the image to your device."
+      },
+      {
+        "question": "How do I report inappropriate content?",
+        "answer": "You can report any pin or comment by pressing the report button within it."
+      },
+      {
+        "question": "Is my data secure?",
+        "answer": "Yes, your data is encrypted before being stored in the database."
+      }
+    ]
+  },
+  "technologies": {
+    "development-technologies-&-processes": {
+      "title": "Development Technologies and Processes",
+      "description": "We developed the project with a focus on best development practices, prioritizing modularity. Different design patterns and principles were implemented in both the frontend and backend to ensure clean and structured code."
+    },
+    "img": {
+      "title": "Design in Figma",
+      "subtitle": "Below are some images of the initial design created in Figma before implementation. These captures reflect the prior analysis of Pinterest to determine how to develop the UI and what functionalities it would have.",
+      "footer": "Images extracted from the original design in Figma, used as a reference for the implementation of the clone."
+    },
+    "code-management-&-collaboration": {
+      "title": "Code Management and Collaboration",
+      "description": "To ensure an efficient and structured workflow, we used version control and repository management tools.",
+      "technologies": {
+        "title": "Technologies Used",
+        "list": [
+          "Git for version control, facilitating collaborative work and code change management.",
+          "GitHub as the repository hosting platform, allowing branch management for clone development and project progress tracking."
+        ]
+      },
+      "frontend": {
+        "title": "Frontend",
+        "description": "For building the user interface, modern technologies focused on efficiency and performance were used. Functional programming principles and a scalable layered architecture were applied.",
+        "technologies": {
+          "title": "Technologies Used",
+          "list": [
+            "TypeScript for static typing and code robustness.",
+            "React.js as the main library for building reusable components.",
+            "Next.js for performance optimization with Server-Side Rendering (SSR) and Static Site Generation (SSG).",
+            "Tailwind CSS for quick styling and responsive design.",
+            "Zustand for lightweight and efficient state management.",
+            "Zod for data validation with a typed approach.",
+            "React Hook Form for optimized form management.",
+            "Axios for efficient API consumption."
+          ]
+        }
+      },
+      "backend": {
+        "title": "Backend",
+        "description": "For server logic and data persistence, reliable technologies with a structured focus on MVC architecture were chosen.",
+        "technologies": {
+          "title": "Technologies Used",
+          "list": [
+            "JavaScript as the main backend language.",
+            "Express.js as a lightweight and fast framework for creating REST APIs.",
+            "PostgreSQL as a relational database for structured and efficient storage."
+          ]
+        },
+        "img": "Image of an organizational panel in Notion for project development."
+      }
+    }
+  },
+  "about-us": {
+    "title": "About Us",
+    "description": [
+      "We are a team of",
+      "trainee developers in training aged 18 and 20",
+      ", passionate about technology and committed to providing",
+      " exceptional user experiences",
+      "To carry out this Pinterest clone, we combined our skills and acquired new knowledge in various areas, applying",
+      " good development practices "
+    ],
+    "our-philosophy": {
+      "title": "Our Philosophy",
+      "description": [
+        "We believe in the power of ",
+        "continuous learning",
+        " and collaboration to build innovative technological solutions. We strive to improve our skills every day and apply best development practices, prioritizing quality, accessibility, and efficiency in every project."
+      ]
+    },
+    "santino": {
+      "title": "Lucas Santino Steckler",
+      "subtitle": "Frontend Developer",
+      "quot": "Developing the frontend of this project was an incredible challenge. Learning to structure the UI efficiently, apply a new architecture, and optimize the user experience. It was a great opportunity to reinforce my knowledge in React, Next.js, and Tailwind CSS."
+    },
+    "agustin": {
+      "title": "Agustín Franco Gil",
+      "subtitle": "Backend/Frontend Developer",
+      "quot": "This project was very important to me because it allowed me to put into practice everything I learned in Backend, Frontend, and Figma. I feel it was a risky step, but all the effort was worth it as it helped me realize what I am capable of."
+    },
+    "whats-next": {
+      "title": "What's Next?",
+      "description": "A stage of our lives is closed, so we have to move forward with new projects that challenge us. This clone will be updated periodically with the aim of adding functionalities that bring it closer to the original product. But our main focus will be the development of our first mobile app and other emerging projects, which will be more ambitious and unique."
+    }
+  },
+  "required": "Required",
+  "clone-information-aside": {
+    "info-clon": "Clone information",
+    "technologies": "Technologies and development process",
+    "about-us": "About us"
+  },
+  "adult": {
+    "pin-preview": "Sensitive content",
+    "modal": {
+      "title": "This post contains explicit content",
+      "description": "This post is marked as adult content. Access is at your own discretion. It may contain nudity, so we recommend caution.",
+      "buttons": {
+        "continue": "Continue",
+        "cancel": "Cancel"
+      }
+    }
+  },
+
+  "errors": {
+    "login": {
+      "email": {
+        "invalid": "Please enter a valid email address.",
+        "empty": "Email address is required.",
+        "min": "The email address must be at least 12 characters long.",
+        "max": "The email address can be up to 320 characters long."
+      },
+      "password": {
+        "empty": "Password is required.",
+        "min": "The password must be at least 8 characters long.",
+        "max": "The password can be up to 128 characters long.",
+        "invalid": "The password must contain at least one lowercase letter, one uppercase letter, one digit, and one special character."
+      }
+    },
+    "register": {
+      "email": {
+        "invalid": "Please enter a valid email address.",
+        "empty": "Email address is required.",
+        "min": "The email address must be at least 12 characters long.",
+        "max": "The email address can be up to 320 characters long."
+      },
+      "password": {
+        "empty": "Password is required.",
+        "min": "The password must be at least 8 characters long.",
+        "max": "The password can be up to 128 characters long.",
+        "invalid": "The password must contain at least one lowercase letter, one uppercase letter, one digit, and one special character."
+      },
+      "date": {
+        "invalid": "You missed something! Don't forget to add your birth date."
+      }
+    },
+    "username": {
+      "username": {
+        "empty": "Username is required.",
+        "min": "The username must be at least 8 characters long.",
+        "max": "The username can be up to 24 characters long.",
+        "invalid": "The username must contain alphanumeric characters and may also include special characters like . (dot) or _ (underscore)."
+      }
+    },
+    "recover_password": {
+      "password": {
+        "empty": "Password is required.",
+        "min": "The password must be at least 8 characters long.",
+        "max": "The password can be up to 128 characters long.",
+        "invalid": "The password must contain at least one lowercase letter, one uppercase letter, one digit, and one special character."
+      }
+    },
+    "user_settings": {
+      "name": {
+        "max": "The name cannot be more than 30 characters long.",
+        "invalid": "The name must contain only letters and optionally a space followed by more letters."
+      },
+      "surname": {
+        "max": "The surname cannot be more than 30 characters long.",
+        "invalid": "The surname must contain only letters."
+      },
+      "about_you": {
+        "max": "The content cannot be more than 500 characters long."
+      },
+      "website": {
+        "invalid": "The link must be a valid URL."
+      },
+      "username": {
+        "max": "The username can be up to 24 characters long.",
+        "invalid": "The username must contain alphanumeric characters and may also include special characters like . (dot) or _ (underscore)."
+      }
+    },
+    "change_password": {
+      "oldPassword": {
+        "empty": "Password is required.",
+        "min": "The password must be at least 8 characters long.",
+        "max": "The password can be up to 128 characters long.",
+        "invalid": "The password must contain at least one lowercase letter, one uppercase letter, one digit, and one special character."
+      },
+      "newPassword": {
+        "empty": "Password is required.",
+        "min": "The password must be at least 8 characters long.",
+        "max": "The password can be up to 128 characters long.",
+        "invalid": "The password must contain at least one lowercase letter, one uppercase letter, one digit, and one special character."
+      }
+    },
+    "create_pin": {
+      "title": {
+        "max": "The title is too long. Only the first 100 characters will be displayed."
+      },
+      "description": {
+        "max": "The description cannot exceed 700 characters."
+      },
+      "url": {
+        "invalid": "The link must be a valid URL."
+      },
+      "alt_text": {
+        "empty": "Alternative text is required.",
+        "max": "The alternative text is too long. Only the first 100 characters will be displayed.",
+        "invalid": "The alternative text contains invalid characters."
+      }
+    },
+    "create_comment": {
+      "comment": {
+        "max": "The comment cannot exceed 500 characters."
+      }
+    }
+  }
+}
