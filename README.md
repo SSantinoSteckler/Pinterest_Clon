@@ -2,7 +2,7 @@
 
 A fully functional Pinterest clone with a modern tech stack and clean, responsive UI. Users can create pins, organize them into boards, upload images, search content, and more.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 
@@ -21,7 +21,7 @@ A fully functional Pinterest clone with a modern tech stack and clean, responsiv
 - **Node.js**
 - **PostgreSQL**
 
-## ✨ Features
+## Features
 
 - User authentication
 - Pin creation and editing
