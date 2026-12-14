@@ -40,9 +40,9 @@ export const UserDataSchema = z.object({
   avatar_letter_color: z.string().optional(),
   email_address: z.string().email().optional(),
   username: z.string().min(1).optional(),
-  name: z.string().min(1).max(50).optional(),
-  surname: z.string().min(1).max(50).optional(),
-  avatar: z.string().optional(),
+  name: z.string().nullable().optional(),
+  surname: z.string().nullable().optional(),
+  avatar: z.string().nullable().optional(),
   lang: z.string(),
 });
 

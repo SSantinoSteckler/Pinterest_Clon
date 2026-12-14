@@ -148,10 +148,10 @@ export default class PinsModel {
     return { response, ok: false };
   }
 
-  static async deletePin({ pinID }) {
+  static async deletePin({ pinID, userID }) {
     const response = await pool.query(
-      'SELECT delete_post_and_update_boards($1) AS body;',
-      [pinID]
+      'SELECT delete_post_and_update_boards($1, $2) AS body;',
+      [pinID, userID]
     );
 
     const [data] = response.rows;
@@ -178,7 +178,7 @@ export default class PinsModel {
     const success = response.rowCount;
 
     if (success) return { response, ok: true };
-    return { response, ok: true };
+    return { response, ok: false };
   }
 
   static async editPin({
