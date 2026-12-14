@@ -24,9 +24,10 @@ const AsideFilters = () => {
   const { handleSearch } = useSearchData();
   const [selectedFilter, setSelectedFilter] = useState<string>(filterState);
   const [isExecute, setIsExecute] = useState(false);
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 768);
+  const [isMobileView, setIsMobileView] = useState(false);
 
   useEffect(() => {
+    setIsMobileView(window.innerWidth <= 768);
     const handleResize = () => {
       setIsMobileView(window.innerWidth <= 768);
     };

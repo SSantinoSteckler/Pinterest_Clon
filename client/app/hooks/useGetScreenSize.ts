@@ -6,9 +6,10 @@ export const useGetScreenSize = () => {
     height: window.visualViewport?.height ?? window.innerHeight,
   });
 
-  const [size, setSize] = useState(getSize());
+  const [size, setSize] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
+    setSize(getSize());
     const handleResize = () => {
       setSize(getSize());
     };

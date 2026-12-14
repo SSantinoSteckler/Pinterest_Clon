@@ -1,1 +1,1 @@
-export const URLDOMAIN = `https://pinterest-clon-server.vercel.app/pinterest-clon-api`;
+export const URLDOMAIN = '/pinterest-clon-api';

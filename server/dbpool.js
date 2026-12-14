@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { DATABASE_URL } from './config';
+import { DATABASE_URL } from './config.js';
 import pg from 'pg';
 const { Pool } = pg;
 

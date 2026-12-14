@@ -88,13 +88,13 @@ export default class AuthModel {
 
   static async recoverAccount({ emailAddress }) {
     const response = await pool.query(
-      'SELECT id FROM users WHERE email_address = $1;',
+      'SELECT password FROM users WHERE email_address = $1;',
       [emailAddress]
     );
 
     const [data] = response.rows;
 
-    if (response) return { response: data, ok: true };
+    if (response.rowCount) return { response: data, ok: true };
 
     return { response, ok: false };
   }
@@ -107,7 +107,7 @@ export default class AuthModel {
       [encryptedPassword, emailAddress]
     );
 
-    if (!response) return { response, ok: false };
+    if (!response.rowCount) return { response, ok: false };
 
     return { response, ok: true };
   }

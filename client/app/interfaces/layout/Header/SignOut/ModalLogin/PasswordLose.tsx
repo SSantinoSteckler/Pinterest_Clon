@@ -1,12 +1,13 @@
 import { useAppsStore } from '../../../../../infrastructure/stores/useAppStore';
+import Link from 'next/link';
 
 const PasswordLose = () => {
   const { t } = useAppsStore();
 
   return (
-    <button className='text-[12px] text-nowrap  text-black pr-20 hover:underline mt-2 dark:text-white mt-1'>
+    <Link href='/request-password-reset' className='text-[12px] text-nowrap text-black pr-20 hover:underline mt-2 dark:text-white'>
       {t?.auth.login.password.forgot || '¿Olvidaste tu contraseña?'}
-    </button>
+    </Link>
   );
 };
 

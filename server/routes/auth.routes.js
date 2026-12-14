@@ -9,6 +9,6 @@ router.post('/register', AuthController.register);
 router.post('/login', AuthController.logIn);
 router.post('/logout', authRequired, AuthController.logOut);
 router.post('/recover-account', AuthController.recoverAccount);
-router.patch('/reset-password/:emailAddress', AuthController.resetPassword);
+router.patch('/reset-password', AuthController.resetPassword);
 
 export default router;

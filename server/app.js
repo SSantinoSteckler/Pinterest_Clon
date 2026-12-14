@@ -1,5 +1,7 @@
 import express, { json } from 'express';
-import { existsSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import { BASE_URL, PORT } from './config.js';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -25,9 +27,9 @@ export const app = express();
 
 const safeFileNamesRegex = /^[a-zA-Z0-9_\-!@#\$%\^&\*\(\)]+(\.png|\.jpg)$/;
 
-const tempFileDirStr = './uploads';
+const tempFileDirStr = join(tmpdir(), 'pinterest-clon-uploads');
 
-if (!existsSync(tempFileDirStr)) mkdirSync(tempFileDirStr);
+mkdirSync(tempFileDirStr, { recursive: true });
 
 app.use(json({ limit: '50mb' }));
 app.use(cookieParser());
@@ -71,3 +73,5 @@ app.use(`${BASE_URL}/comments`, CommentsRoutes);
 app.listen(PORT, () => {
   console.log(`server running on url: http://localhost:${PORT}`);
 });
+
+export default app;

@@ -45,11 +45,13 @@ export interface homePinsStoreInterface {
 }
 
 const loadValuesFromLocalStorage = () => {
+  if (typeof window === 'undefined') return [];
   const storedValues = localStorage.getItem('valuesSearch');
   return storedValues ? JSON.parse(storedValues) : [];
 };
 
 const loadValueFilterFromLocalStorage = () => {
+  if (typeof window === 'undefined') return 'pines';
   const storedValues = localStorage.getItem('valueFilter');
   return storedValues ? storedValues : 'pines';
 };

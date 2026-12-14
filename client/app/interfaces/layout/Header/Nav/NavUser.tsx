@@ -11,9 +11,10 @@ interface NavUserProps {
 const NavUser = ({ loginAuth }: NavUserProps) => {
   const { userPublicData, t } = useAppsStore();
   const pathname = usePathname();
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth <= 768);
+  const [isMobileView, setIsMobileView] = useState(false);
 
   useEffect(() => {
+    setIsMobileView(window.innerWidth <= 768);
     const handleResize = () => {
       setIsMobileView(window.innerWidth <= 768);
     };

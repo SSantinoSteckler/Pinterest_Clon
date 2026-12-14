@@ -1,4 +1,4 @@
-import { EMAIL_ADDRESS } from './config.js';
+import { EMAIL_ADDRESS, FRONTEND_ORIGIN } from './config.js';
 
 export const createEmail = ({ to, subject, html }) => {
   const fromEmailAddress = 'Pinterest Clon ' + '<' + `${EMAIL_ADDRESS}` + '>';
@@ -13,7 +13,9 @@ export const createEmail = ({ to, subject, html }) => {
   return email;
 };
 
-export const recoverAccountEmail = async ({ emailAddress }) => {
+export const recoverAccountEmail = async ({ emailAddress, token }) => {
+  const resetUrl = new URL('/recover-password', FRONTEND_ORIGIN || 'http://localhost:3000');
+  resetUrl.searchParams.set('token', token);
   const recoverAccountEmailHTML = `
   <main>
   <section>
@@ -23,7 +25,7 @@ export const recoverAccountEmail = async ({ emailAddress }) => {
     <strong> Now you can reset your password. </strong>
   </header>
   <br />
-    <a href="http://localhost:1234/pinterest-clon-api/auth/reset-password/${emailAddress}" target="_blank" 
+    <a href="${resetUrl.toString()}" target="_blank"
       rel="noreferrer">
       Reset password
     </a>

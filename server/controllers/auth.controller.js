@@ -12,6 +12,11 @@ import { resend } from '../resend.js';
 import { recoverAccountEmail } from '../email.js';
 import { NODE_ENV } from '../config.js';
 import { uploadFileToCloudinary } from '../libs/cloudinary-files.js';
+import {
+  createPasswordResetToken,
+  readPasswordResetEmail,
+  verifyPasswordResetToken,
+} from '../libs/password-reset-token.js';
 
 const cookieOptions = {
   httpOnly: true,
@@ -179,7 +184,11 @@ export default class AuthController {
       const checkIfExists = await AuthModel.recoverAccount({ emailAddress });
 
       if (checkIfExists.ok) {
-        const resetPasswordEmail = await recoverAccountEmail({ emailAddress });
+        const token = createPasswordResetToken({
+          emailAddress,
+          passwordHash: checkIfExists.response.password,
+        });
+        const resetPasswordEmail = await recoverAccountEmail({ emailAddress, token });
 
         const { data, error } = await resend.emails.send(resetPasswordEmail);
 
@@ -188,16 +197,21 @@ export default class AuthController {
           return res.status(400).json({ message: 'Cannot send email!' });
         }
 
-        return res.status(200).json({ data });
+        return res.status(200).json({ message: 'If the account exists, a reset email was sent.' });
       }
+      return res.status(200).json({ message: 'If the account exists, a reset email was sent.' });
     } catch (err) {
-      return res.status(404).json({ message: 'User not found!' });
+      return res.status(500).json({ message: 'Cannot send reset email!' });
     }
   }
 
   static async resetPassword(req, res) {
-    const { password } = req.body;
-    const { emailAddress } = req.params;
+    const { password, token } = req.body;
+    const emailAddress = typeof token === 'string' ? readPasswordResetEmail(token) : null;
+
+    if (!emailAddress) {
+      return res.status(400).json({ message: 'Invalid or expired reset link.' });
+    }
 
     try {
       const result = resetPasswordSchema.safeParse({ password, emailAddress });
@@ -210,6 +224,10 @@ export default class AuthController {
     }
 
     try {
+      const user = await AuthModel.recoverAccount({ emailAddress });
+      if (!user.ok || verifyPasswordResetToken({ token, passwordHash: user.response.password }) !== emailAddress) {
+        return res.status(400).json({ message: 'Invalid or expired reset link.' });
+      }
       const data = await AuthModel.resetPassword({ password, emailAddress });
 
       if (data.ok) {

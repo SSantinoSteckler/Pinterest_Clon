@@ -12,6 +12,7 @@ export const {
   CLOUDINARY_API_SECRET,
   NODE_ENV,
   DATABASE_URL,
+  FRONTEND_ORIGIN,
 } = process.env;
 
 export const BASE_URL = '/pinterest-clon-api';
