@@ -148,7 +148,7 @@ export default class BoardsModel {
     return { response, ok: false };
   }
 
-  static async editBoard({ name, description, id, cover }) {
+  static async editBoard({ name, description, id, cover, userID }) {
     const boardSkeleton = {
       name: '',
       description: '',
@@ -156,8 +156,8 @@ export default class BoardsModel {
     };
 
     const prevValues = await pool.query(
-      'SELECT name, description, cover FROM boards WHERE id = $1;',
-      [id]
+      'SELECT name, description, cover FROM boards WHERE id = $1 AND user_id = $2;',
+      [id, userID]
     );
 
     const [prevData] = prevValues.rows;
@@ -171,8 +171,8 @@ export default class BoardsModel {
     );
 
     const response = await pool.query(
-      'UPDATE boards SET name = $1, description = $2, cover = $3 WHERE id = $4;',
-      [newValues.name, newValues.description, newValues.cover, id]
+      'UPDATE boards SET name = $1, description = $2, cover = $3 WHERE id = $4 AND user_id = $5;',
+      [newValues.name, newValues.description, newValues.cover, id, userID]
     );
 
     const success = response.rowCount;
@@ -181,9 +181,9 @@ export default class BoardsModel {
     return { response, ok: false };
   }
 
-  static async deleteBoard({ id }) {
-    const response = await pool.query('DELETE FROM boards WHERE id = $1;', [
-      id,
+  static async deleteBoard({ id, userID }) {
+    const response = await pool.query('DELETE FROM boards WHERE id = $1 AND user_id = $2;', [
+      id, userID,
     ]);
 
     const success = response.rowCount;
@@ -192,18 +192,19 @@ export default class BoardsModel {
     return { response, ok: false };
   }
 
-  static async addPinToBoard({ pinID, boardID }) {
+  static async addPinToBoard({ pinID, boardID, userID }) {
     const checkIfPinAlreadySaved = await pool.query(
-      'SELECT EXISTS(SELECT 1 FROM board_posts WHERE board_id = $1 AND post_id = $2) AS already_saved;',
-      [boardID, pinID]
+      'SELECT EXISTS(SELECT 1 FROM boards WHERE id = $1 AND user_id = $3) AS owned, EXISTS(SELECT 1 FROM board_posts WHERE board_id = $1 AND post_id = $2) AS already_saved;',
+      [boardID, pinID, userID]
     );
 
+    if (!checkIfPinAlreadySaved.rows[0].owned) return { response: null, ok: false };
     const alreadySaved = checkIfPinAlreadySaved.rows[0].already_saved;
 
     if (alreadySaved) {
       const deleteRelationship = await pool.query(
-        'DELETE FROM board_posts WHERE board_id = $1 AND post_id = $2;',
-        [boardID, pinID]
+        'DELETE FROM board_posts bp USING boards b WHERE bp.board_id = b.id AND bp.board_id = $1 AND bp.post_id = $2 AND b.user_id = $3;',
+        [boardID, pinID, userID]
       );
 
       const deleteSuccess = deleteRelationship.rowCount;
@@ -214,8 +215,8 @@ export default class BoardsModel {
     }
 
     const response = await pool.query(
-      'INSERT INTO board_posts(board_id, post_id) VALUES($1, $2);',
-      [boardID, pinID]
+      'INSERT INTO board_posts(board_id, post_id) SELECT id, $2 FROM boards WHERE id = $1 AND user_id = $3;',
+      [boardID, pinID, userID]
     );
 
     const success = response.rowCount;
@@ -224,10 +225,10 @@ export default class BoardsModel {
     return { response, ok: false };
   }
 
-  static async removePinFromBoard({ pinID, boardID }) {
+  static async removePinFromBoard({ pinID, boardID, userID }) {
     const response = await pool.query(
-      'DELETE FROM board_posts WHERE board_id = $1 AND post_id = $2',
-      [boardID, pinID]
+      'DELETE FROM board_posts bp USING boards b WHERE bp.board_id = b.id AND bp.board_id = $1 AND bp.post_id = $2 AND b.user_id = $3',
+      [boardID, pinID, userID]
     );
 
     const success = response.rowCount;

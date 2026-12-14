@@ -166,6 +166,10 @@ export default class AuthController {
   static async recoverAccount(req, res) {
     const { emailAddress } = req.body;
 
+    if (!resend) {
+      return res.status(503).json({ message: 'Password recovery email is not configured.' });
+    }
+
     try {
       const result = recoverAccountSchema.safeParse({ emailAddress });
 

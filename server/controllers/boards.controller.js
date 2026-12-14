@@ -235,6 +235,7 @@ export default class BoardsController {
 
   static async editBoard(req, res) {
     const { name, cover, description, id } = req.body;
+    const { id: userID } = req.user;
 
     try {
       const result = await BoardsModel.editBoard({
@@ -242,11 +243,13 @@ export default class BoardsController {
         description,
         id,
         cover,
+        userID,
       });
 
       if (result.ok) {
         return res.status(200).json({ message: 'Board successfully edited' });
       }
+      return res.status(403).json({ message: 'Cannot edit board' });
     } catch (err) {
       return res.status(400).json({ message: 'Cannot edit board' });
     }
@@ -254,13 +257,15 @@ export default class BoardsController {
 
   static async deleteBoard(req, res) {
     const { id } = req.params;
+    const { id: userID } = req.user;
 
     try {
-      const result = await BoardsModel.deleteBoard({ id });
+      const result = await BoardsModel.deleteBoard({ id, userID });
 
       if (result.ok) {
         return res.status(200).json({ message: 'Board successfully deleted' });
       }
+      return res.status(403).json({ message: 'Cannot delete board' });
     } catch (err) {
       return res.status(400).json({ message: 'Cannot delete board' });
     }
@@ -268,15 +273,17 @@ export default class BoardsController {
 
   static async addPinToBoard(req, res) {
     const { pinId: pinID, boardId: boardID } = req.body;
+    const { id: userID } = req.user;
 
     try {
-      const result = await BoardsModel.addPinToBoard({ pinID, boardID });
+      const result = await BoardsModel.addPinToBoard({ pinID, boardID, userID });
 
       if (result.ok) {
         return res
           .status(200)
           .json({ message: 'Pin successfully added to this board' });
       }
+      return res.status(403).json({ message: 'Cannot add pin to this board' });
     } catch (err) {
       return res.status(400).json({ message: 'Cannot add pin to this board' });
     }
@@ -284,15 +291,17 @@ export default class BoardsController {
 
   static async removePinFromBoard(req, res) {
     const { pinId: pinID, boardId: boardID } = req.body;
+    const { id: userID } = req.user;
 
     try {
-      const result = await BoardsModel.removePinFromBoard({ pinID, boardID });
+      const result = await BoardsModel.removePinFromBoard({ pinID, boardID, userID });
 
       if (result.ok) {
         return res
           .status(200)
           .json({ message: 'Pin successfully removed from this board' });
       }
+      return res.status(403).json({ message: 'Cannot remove pin from this board' });
     } catch (err) {
       return res
         .status(400)
