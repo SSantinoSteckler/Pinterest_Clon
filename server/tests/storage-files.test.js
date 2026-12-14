@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 process.env.SUPABASE_URL = 'https://example.supabase.co';
-process.env.SUPABASE_SERVICE_ROLE_KEY = 'server-test-key';
+process.env.SUPABASE_SECRET_KEY = 'server-test-key';
 const { uploadImage, deleteImage } = await import('../libs/storage-files.js');
 
 test('uploads an image to Supabase Storage and deletes only its own URLs', async () => {
@@ -23,7 +23,7 @@ test('uploads an image to Supabase Storage and deletes only its own URLs', async
     const { secure_url: url } = await uploadImage(file);
     assert.match(url, /^https:\/\/example\.supabase\.co\/storage\/v1\/object\/public\/pinterest-clon\/[a-f0-9-]+\.png$/);
     assert.equal(calls[0].options.method, 'POST');
-    assert.equal(calls[0].options.headers.Authorization, 'Bearer server-test-key');
+    assert.equal(calls[0].options.headers.apikey, 'server-test-key');
     assert.equal(calls[0].options.headers['Content-Type'], 'image/png');
 
     await deleteImage('https://picsum.photos/seed/example/700/900');

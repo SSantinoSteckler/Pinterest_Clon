@@ -1,17 +1,17 @@
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } from '../config.js';
+import { SUPABASE_URL, SUPABASE_SECRET_KEY } from '../config.js';
 
 const bucket = 'pinterest-clon';
 const maxBytes = 4 * 1024 * 1024;
 
 const getConfig = () => {
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+  if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
     throw new Error('Supabase Storage is not configured');
   }
   return {
     base: SUPABASE_URL.replace(/\/$/, ''),
-    key: SUPABASE_SERVICE_ROLE_KEY,
+    key: SUPABASE_SECRET_KEY,
   };
 };
 
@@ -35,7 +35,6 @@ export const uploadImage = async (filePath) => {
     method: 'POST',
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
       'Content-Type': contentType,
       'Cache-Control': '3600',
     },
@@ -54,7 +53,7 @@ export const deleteImage = async (url) => {
   if (!/^[a-f0-9-]+\.(png|jpg)$/.test(objectPath)) return;
   const response = await fetch(`${base}/storage/v1/object/${bucket}/${objectPath}`, {
     method: 'DELETE',
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    headers: { apikey: key },
   });
   if (!response.ok && response.status !== 404) {
     throw new Error(`Storage deletion failed (${response.status})`);
