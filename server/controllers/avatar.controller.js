@@ -1,17 +1,17 @@
 import AvatarModel from '../models/avatar.model.js';
 import {
-  uploadFileToCloudinary,
-  deleteCloudinaryFile,
-} from '../libs/cloudinary-files.js';
+  uploadImage,
+  deleteImage,
+} from '../libs/storage-files.js';
 
 export default class AvatarController {
   static async newAvatar(req, res) {
     const { id } = req.user;
 
-    const avatar = await uploadFileToCloudinary(req.files.avatar.tempFilePath);
-    const avatarUrl = avatar.secure_url;
-
     try {
+      if (!req.files?.avatar) return res.status(400).json({ message: 'Avatar image is required' });
+      const avatar = await uploadImage(req.files.avatar.tempFilePath);
+      const avatarUrl = avatar.secure_url;
       const response = await AvatarModel.newAvatar({ id, avatarUrl });
 
       if (response.ok) {
@@ -32,7 +32,7 @@ export default class AvatarController {
 
       if (data.ok) {
         const { avatar } = data.response;
-        await deleteCloudinaryFile(avatar);
+        await deleteImage(avatar);
 
         return res
           .status(200)

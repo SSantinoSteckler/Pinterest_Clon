@@ -11,7 +11,7 @@ import {
 import { resend } from '../resend.js';
 import { recoverAccountEmail } from '../email.js';
 import { NODE_ENV } from '../config.js';
-import { uploadFileToCloudinary } from '../libs/cloudinary-files.js';
+import { uploadImage } from '../libs/storage-files.js';
 import {
   createPasswordResetToken,
   readPasswordResetEmail,
@@ -80,15 +80,11 @@ export default class AuthController {
       return res.status(500).json({ message: 'Internal error!' });
     }
 
-    if (req.files?.avatar) {
-      const result = await uploadFileToCloudinary(
-        req.files.avatar.tempFilePath
-      );
-
-      avatar = result.secure_url;
-    }
-
     try {
+      if (req.files?.avatar) {
+        const result = await uploadImage(req.files.avatar.tempFilePath);
+        avatar = result.secure_url;
+      }
       const data = await AuthModel.register({
         password,
         emailAddress,

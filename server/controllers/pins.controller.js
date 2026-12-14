@@ -11,9 +11,9 @@ import {
 } from '../schemas/pins.schema.js';
 import { objectsCreator } from '../libs/objectsCreator.js';
 import {
-  deleteCloudinaryFile,
-  uploadFileToCloudinary,
-} from '../libs/cloudinary-files.js';
+  deleteImage,
+  uploadImage,
+} from '../libs/storage-files.js';
 import { detectObjectChanges } from '../libs/detectObjectChanges.js';
 import { objectsCompare } from '../libs/objectsCompare.js';
 import {
@@ -175,13 +175,11 @@ export default class PinsController {
     //   return res.status(500).json({ message: 'Internal error!' });
     // }
 
-    if (req.files?.body) {
-      const result = await uploadFileToCloudinary(req.files.body.tempFilePath);
-
-      body = result.secure_url;
-    }
-
     try {
+      if (req.files?.body) {
+        const result = await uploadImage(req.files.body.tempFilePath);
+        body = result.secure_url;
+      }
       const data = objectsCreator(
         { title, adultContent, altText, description, url, body, topics },
         createPinSkeleton
@@ -350,7 +348,7 @@ export default class PinsController {
     try {
       const data = await PinsModel.deletePin({ pinID, userID });
       const { body: url } = data.response;
-      await deleteCloudinaryFile(url);
+      await deleteImage(url);
 
       return res.status(200).json({ message: 'Pin successfully deleted!' });
     } catch (err) {

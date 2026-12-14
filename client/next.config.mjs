@@ -10,7 +10,7 @@ const nextConfig = {
     ];
   },
   images: {
-    domains: ['res.cloudinary.com'],
+    remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co' }],
   },
   typescript: {
     ignoreBuildErrors: true,

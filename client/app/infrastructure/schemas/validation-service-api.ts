@@ -61,7 +61,7 @@ export const UserSettingsEditProfileSchema = z.object({
 export const FileSchema = z.object({
   name: z.string().nonempty('El nombre del archivo no puede estar vacío'),
   lastModified: z.number().positive(),
-  size: z.number().max(5 * 1024 * 1024, 'El archivo no debe ser mayor de 5MB'),
+  size: z.number().max(4 * 1024 * 1024, 'El archivo no debe ser mayor de 4MB'),
   type: z
     .string()
     .regex(/^image\/(png|jpg|jpeg|gif)$/, 'Tipo de archivo no soportado'),

@@ -46,6 +46,8 @@ app.use(
     tempFileDir: tempFileDirStr,
     safeFileNames: safeFileNamesRegex,
     preserveExtension: true,
+    limits: { fileSize: 4 * 1024 * 1024 },
+    abortOnLimit: true,
   })
 );
 

@@ -1,4 +1,4 @@
-import { deleteCloudinaryFile } from '../libs/cloudinary-files.js';
+import { deleteImage } from '../libs/storage-files.js';
 import { normalizeDate } from '../libs/date.js';
 import { detectObjectChanges } from '../libs/detectObjectChanges.js';
 import { objectsCompare } from '../libs/objectsCompare.js';
@@ -200,7 +200,7 @@ export default class AccountManagementController {
       if (data.ok) {
         if (data.response) {
           const { avatar } = data.response;
-          await deleteCloudinaryFile(avatar);
+          await deleteImage(avatar);
         }
 
         return res
