@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useGetScreenSize } from '../../../../hooks/useGetScreenSize';
 import Link from 'next/link';
 import LinkNavigate from './LinkNavigate';
@@ -25,41 +25,58 @@ export const HoldableLink = ({
   maxWidth,
   setIsHolding,
 }: Props) => {
-  const [clickDisabled, setClickDisabled] = useState(false);
   const { width } = useGetScreenSize();
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdTriggeredRef = useRef(false);
+  const startPointRef = useRef({ x: 0, y: 0 });
   const { masonryMobileStopScrolling } = useAppsStore();
 
-  const handleClick = (e: React.MouseEvent) => {
-    if (clickDisabled) e.preventDefault();
+  const clearHoldTimer = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = null;
   };
 
-  const handleHold = (e: React.MouseEvent | React.TouchEvent) => {
-    if (!masonryMobileStopScrolling) return;
+  useEffect(() => clearHoldTimer, []);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (!masonryMobileStopScrolling || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    clearHoldTimer();
+    holdTriggeredRef.current = false;
+    startPointRef.current = { x: e.clientX, y: e.clientY };
     timerRef.current = setTimeout(() => {
-      setClickDisabled(true);
+      holdTriggeredRef.current = true;
       onHold(e);
-      if (setIsHolding) setIsHolding(true);
+      setIsHolding?.(true);
     }, holdTime);
   };
 
-  const handleCancelHold = () => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
+  const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (Math.abs(e.clientX - startPointRef.current.x) > 10 || Math.abs(e.clientY - startPointRef.current.y) > 10) {
+      clearHoldTimer();
     }
-
-    setTimeout(() => {
-      setClickDisabled(false);
-    }, 50);
-
-    if (onCancelHold) onCancelHold();
-    if (setIsHolding) setIsHolding(false);
   };
 
-  const handleTouchEnd = () => {
-    if (setIsHolding) setIsHolding(false);
+  const handlePointerUp = () => {
+    clearHoldTimer();
+    setIsHolding?.(false);
+    if (holdTriggeredRef.current) {
+      setTimeout(() => { holdTriggeredRef.current = false; }, 50);
+    }
+    onCancelHold?.();
+  };
+
+  const handlePointerCancel = () => {
+    clearHoldTimer();
+    holdTriggeredRef.current = false;
+    setIsHolding?.(false);
+    onCancelHold?.();
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (holdTriggeredRef.current) {
+      e.preventDefault();
+      holdTriggeredRef.current = false;
+    }
   };
 
   return (
@@ -72,10 +89,11 @@ export const HoldableLink = ({
         <Link
           href={href}
           onClick={handleClick}
-          onMouseDown={handleHold}
-          onMouseUp={handleCancelHold}
-          onTouchStart={handleHold}
-          onTouchEnd={handleTouchEnd}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          onPointerLeave={clearHoldTimer}
           className={className}
         >
           {children}

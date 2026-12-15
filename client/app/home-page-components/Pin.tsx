@@ -7,6 +7,7 @@ import { PinBody } from './PinBody';
 import { PinSkeleton } from '../skeletons/PinSkeleton';
 import ModalReport from '../pin/[id]/ModalReport';
 import { shallow } from 'zustand/shallow';
+import Link from 'next/link';
 
 interface PinProps {
   elem: PinInterface;
@@ -52,7 +53,13 @@ export const Pin = ({ elem, className }: PinProps) => {
     <>
       <section className={`${elem.className} ${className} !z-0`}>
         {!isLoaded && elem.username ? (
-          <PinSkeleton />
+          elem.pin_id ? (
+            <Link href={`/pin/${elem.pin_id}`} aria-label={elem.title || elem.alt_text || 'Abrir pin'}>
+              <PinSkeleton />
+            </Link>
+          ) : (
+            <PinSkeleton />
+          )
         ) : (
           <article
             className={`card ${

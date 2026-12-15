@@ -55,7 +55,7 @@ const useSearchCategory = ({
     }
   }, [page]);
 
-  const handleSearchCategory = async (
+  const handleSearchCategory = (
     idCategory: string,
     queryValue: string | undefined
   ) => {
@@ -66,8 +66,7 @@ const useSearchCategory = ({
     }
     updateDataSearch('value', '');
     updateDataSearch('categorySelect', idCategory);
-    await getSearchPinForCategory(idCategory, 1, pinsLimit);
-
+    void getSearchPinForCategory(idCategory, 1, pinsLimit).catch(console.error);
     router.push(`/searchcategory/${queryValue}`);
   };
 

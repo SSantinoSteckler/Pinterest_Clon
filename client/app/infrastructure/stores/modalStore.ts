@@ -526,12 +526,12 @@ export const createModalStore: StateCreator<ModalStateInterface> = (
     rotation: number,
     pinID: string
   ) => {
-    set((state) => ({
-      mobileSavePinControllerIsActive: !state.mobileSavePinControllerIsActive,
+    set({
+      mobileSavePinControllerIsActive: true,
       mobileSavePinControllerPosition: position,
       mobilePinControllerRotation: rotation,
       mobileControllerPinID: pinID,
-    }));
+    });
   },
 
   closeMobilePinController: () => {

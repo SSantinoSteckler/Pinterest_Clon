@@ -25,6 +25,7 @@ export const MobileSavePinButtonsController = ({
     setMobileControllerBtnCenterIsHovered,
     setMobileControllerUserIsHolding,
     updateDataOpenBoardModal,
+    closeMobilePinController,
   } = useAppsStore();
   const { handleHold, position, resetPosition } = useGetHoldPosition();
   const rotation = useGetDynamicRotation({
@@ -45,11 +46,15 @@ export const MobileSavePinButtonsController = ({
   const handleCancelHold = () => {
     resetPosition();
     setMobileControllerBtnCenterIsHovered(false);
+    if (useAppsStore.getState().mobileSavePinControllerIsActive) {
+      closeMobilePinController();
+    }
   };
 
   useEffect(() => {
+    if (position.x === 0 && position.y === 0) return;
     setMobileSavePinController(position, rotation, pinID);
-  }, [position]);
+  }, [position, rotation, pinID, setMobileSavePinController]);
 
   return (
     <>
