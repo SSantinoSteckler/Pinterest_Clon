@@ -1,6 +1,6 @@
 import { useDynamicModalPosition } from '../../hooks/useDynamicModalPosition';
 import Modal from './Modal';
-import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 interface Props {
   padding?: number;
@@ -23,26 +23,22 @@ export const DynamicModal = ({
   dynamicModalIsOpen,
   closeDynamicModal,
 }: Props) => {
-  const [positionReady, setPositionReady] = useState(false);
-
-  const { x, y } = useDynamicModalPosition({
+  const { x, y, ready } = useDynamicModalPosition({
     btnRef,
     padding,
     modalWidth: width,
     modalHeight: height,
   });
 
-  useEffect(() => {
-    if (x || y) setPositionReady(true);
-  }, [x, y, btnRef.current]);
+  if (typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <Modal
       props={{
         isModalOpen: dynamicModalIsOpen,
         setModal: closeDynamicModal,
-        className: `absolute  ${className} ${
-          positionReady ? 'visible' : 'invisible'
+        className: `fixed ${className} ${
+          ready ? 'visible' : 'invisible'
         }`,
         buttonRef: btnRef,
         styles: {
@@ -54,6 +50,7 @@ export const DynamicModal = ({
       }}
     >
       {children}
-    </Modal>
+    </Modal>,
+    document.body
   );
 };
