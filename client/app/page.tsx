@@ -9,6 +9,7 @@ import Masonry from './interfaces/components/Basic/Masonry';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(() => useAppsStore.getState().homePins.length === 0);
+  const [loadError, setLoadError] = useState(false);
 
   const {
     t,
@@ -31,9 +32,26 @@ export default function Home() {
     localStorage.removeItem('valueFilter');
   }, []);
 
+  const loadPins = async () => {
+    try {
+      await handleSearchHome();
+      setLoadError(false);
+    } catch (error) {
+      console.error(error);
+      setLoadError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   useEffect(() => {
-    void handleSearchHome().catch(console.error).finally(() => setIsLoading(false));
+    void loadPins();
   }, []);
+
+  const retryLoad = () => {
+    setIsLoading(true);
+    void loadPins();
+  };
 
   if (isLoading) {
     return (
@@ -45,6 +63,15 @@ export default function Home() {
               '¡Estamos agregando nuevas ideas a tu feed de inicio!'}
           </p>
         </div>
+      </section>
+    );
+  }
+
+  if (loadError && homePins.length === 0) {
+    return (
+      <section role='alert' className='w-full flex flex-col items-center justify-center gap-4 p-8 text-center text-gray-900 dark:text-white'>
+        <p>No pudimos cargar los pines. Intentá de nuevo.</p>
+        <button type='button' onClick={retryLoad} className='rounded-full bg-redPinterestBg px-5 py-2 font-semibold text-white'>Reintentar</button>
       </section>
     );
   }
