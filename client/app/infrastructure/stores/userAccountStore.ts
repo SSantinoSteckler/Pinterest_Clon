@@ -1,4 +1,17 @@
-import { getUserAccountManagementCase } from '../../application/use-cases/user-edit/getUserAccountManagement';
+import {
+  deleteAvatarAdapter,
+  deleteUserAccountAdapter,
+  fetchProfileVisibilityAdapter,
+  fetchUserAccountManagementAdapter,
+  fetchUserLoggedAdapter,
+  fetchUserSettingsEditProfileAdapter,
+  patchAccountManagementPasswordAdapter,
+  patchAvatarAdapter,
+  patchProfileVisibilityPrivateAdapter,
+  patchProfileVisibilityTypeAdapter,
+  putUserAccountManagementAdapter,
+  putUserSettingsEditProfileAdapter,
+} from '../adapters/UserAdapter';
 import {
   UserDataAccountEdit,
   UserPublicData,
@@ -9,17 +22,6 @@ import {
   UserPatchAvatar,
 } from '../../domain/types';
 import { StateCreator } from 'zustand';
-import { getUserLoggedCase } from '../../application/use-cases/user-edit/getUserLogged';
-import { putUserSettingsEditProfileCase } from '../../application/use-cases/user-edit/putUserSettingEditProfile';
-import { deleteUserAccountCase } from '../../application/use-cases/user-edit/deleteUserAccount';
-import { getUserSettingsEditProfileCase } from '../../application/use-cases/user-edit/getUserSettingsEditProfile';
-import { putUserAccountManagementCase } from '../../application/use-cases/user-edit/putUserAccountManagement.';
-import { getProfileVisibilityCase } from '../../application/use-cases/user-edit/getProfileVisibility';
-import { patchProfileVisibilityPrivateCase } from '../../application/use-cases/user-edit/patchProfileVisibilityPrivate';
-import { patchProfileVisibilityTypeCase } from '../../application/use-cases/user-edit/patchProfileVisibilityType';
-import { patchAccountManagementCase } from '../../application/use-cases/user-edit/patchAccountManagementPassword';
-import { patchAvatarCase } from '../../application/use-cases/user-edit/patchAvatar';
-import { deleteAvatarCase } from '../../application/use-cases/user-edit/deleteAvatar';
 import { TLang } from '../../global-interfaces/global-interfaces';
 
 let userSessionRequest: Promise<void> | null = null;
@@ -103,7 +105,7 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   getDataUserLogged: async () => {
     if (userSessionRequest) return userSessionRequest;
     userSessionRequest = (async () => {
-      const response = await getUserLoggedCase();
+      const response = await fetchUserLoggedAdapter();
       if (response) {
         set({
           isAuth: true,
@@ -117,14 +119,15 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
     return userSessionRequest;
   },
   getUserAccountManagement: async () => {
-    const response = await getUserAccountManagementCase();
+    const response = await fetchUserAccountManagementAdapter();
 
     set({
       userAccountManagment: response,
     });
   },
   putUserAccountManagement: async (data: UserPutAccountManagement) => {
-    await putUserAccountManagementCase(data);
+    await putUserAccountManagementAdapter(data);
+    window.location.reload();
   },
 
   updateValuesUserAccountManagment: (
@@ -151,12 +154,12 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   },
 
   putUserSettingsEditProfile: async (data: UserSettingsEditProfile) => {
-    console.log(data);
-    await putUserSettingsEditProfileCase(data);
+    await putUserSettingsEditProfileAdapter(data);
+    window.location.reload();
   },
 
   getUserSettingsEditProfile: async () => {
-    const response = await getUserSettingsEditProfileCase();
+    const response = await fetchUserSettingsEditProfileAdapter();
     console.log(response);
     if (response) {
       set({
@@ -166,7 +169,7 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   },
 
   getProfileVisibility: async () => {
-    const response = await getProfileVisibilityCase();
+    const response = await fetchProfileVisibilityAdapter();
     if (response) {
       set({
         userProfileVisibility: response,
@@ -175,21 +178,23 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   },
 
   patchAvatar: async (data: UserPatchAvatar) => {
-    await patchAvatarCase(data);
+    await patchAvatarAdapter(data);
+    window.location.reload();
   },
 
   patchProfileTypeVisibility: async (data: UserProfileVisibility) => {
-    await patchProfileVisibilityTypeCase(data);
+    await patchProfileVisibilityTypeAdapter(data);
+    window.location.reload();
   },
 
   patchProfilePrivateVisibility: async (data: UserProfileVisibility) => {
-    await patchProfileVisibilityPrivateCase(data);
+    await patchProfileVisibilityPrivateAdapter(data);
   },
 
   patchPasswordAccountManagement: async (
     data: UserPatchPasswordAccountManagement
   ) => {
-    await patchAccountManagementCase(data);
+    await patchAccountManagementPasswordAdapter(data);
   },
 
   updateCheckedPrivacyOrPublic: (value: boolean) => {
@@ -202,10 +207,10 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   },
 
   deleteAvatar: async () => {
-    await deleteAvatarCase();
+    await deleteAvatarAdapter();
   },
 
   deleteUserAccount: async () => {
-    await deleteUserAccountCase();
+    await deleteUserAccountAdapter();
   },
 });

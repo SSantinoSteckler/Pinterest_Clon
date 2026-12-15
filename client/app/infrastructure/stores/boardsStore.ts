@@ -1,18 +1,18 @@
 import {
-  addPinToBoardUseCase,
-  boardsListUseCase,
-  createBoardUseCase,
-  deleteBoardUseCase,
-  editBoardPrevDataUseCase,
-  editBoardUseCase,
-  getBoardUseCase,
-  getPossibleCoversUseCase,
-  homeBoardsUseCase,
-  lastBoardUseCase,
-  removePinFromBoardUseCase,
-  searchBoardsUseCase,
-  userBoardsUseCase,
-} from '../../application/use-cases/boards/boardsUseCases';
+  addPinToBoardAdapter,
+  boardsListAdapter,
+  createBoardAdapter,
+  deleteBoardAdapter,
+  editBoardAdapter,
+  editBoardPrevDataAdapter,
+  getBoardAdapter,
+  getPossibleCoversAdapter,
+  homeBoardsAdapter,
+  lastBoardAdapter,
+  removePinFromBoardAdapter,
+  searchBoardsAdapter,
+  userBoardsAdapter,
+} from '../adapters/BoardsAdapter';
 import { getUniqueItems } from '../../libs/getUniqueItems';
 
 import {
@@ -124,24 +124,24 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
   editBoardModalIsOpen: false,
 
   createBoard: async (data: ICreateBoard) => {
-    await createBoardUseCase(data);
+    await createBoardAdapter(data);
   },
 
   editBoard: async (data: IEditBoard) => {
-    await editBoardUseCase(data);
+    await editBoardAdapter(data);
   },
 
   deleteBoard: async (id: string) => {
-    await deleteBoardUseCase(id);
+    await deleteBoardAdapter(id);
   },
 
   getLastBoard: async () => {
-    const response = await lastBoardUseCase();
+    const response = await lastBoardAdapter();
     if (response) set({ lastBoard: response });
   },
 
   getBoardsList: async () => {
-    const response = await boardsListUseCase();
+    const response = await boardsListAdapter();
     if (response) set({ boardsList: response.boards });
   },
 
@@ -158,7 +158,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
     }
 
     try {
-      const response = await homeBoardsUseCase({ page, limit });
+      const response = await homeBoardsAdapter({ page, limit });
 
       if (response?.boards && Array.isArray(response.boards)) {
         const uniqueHomeBoards = getUniqueItems(
@@ -201,7 +201,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
     }
 
     try {
-      const response = await searchBoardsUseCase({ value, page, limit });
+      const response = await searchBoardsAdapter({ value, page, limit });
 
       if (response?.boards && Array.isArray(response.boards)) {
         const uniqueSearchedBoards = getUniqueItems(
@@ -231,7 +231,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
   },
 
   getBoard: async ({ id, page, limit }: ISearchByID) => {
-    const response = await getBoardUseCase({ id, page, limit });
+    const response = await getBoardAdapter({ id, page, limit });
 
     if (response) {
       const prevPins = get().boardPins;
@@ -255,7 +255,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
   },
 
   getCovers: async ({ id, page, limit }: ISearchByID) => {
-    const response = await getPossibleCoversUseCase({ id, page, limit });
+    const response = await getPossibleCoversAdapter({ id, page, limit });
     if (response) {
       if (response.pins.length > 0) {
         set({ possibleCovers: response.pins });
@@ -266,11 +266,11 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
   },
 
   addPinToBoard: async ({ pinId, boardId }: IBoardPinsInteractions) => {
-    await addPinToBoardUseCase({ pinId, boardId });
+    await addPinToBoardAdapter({ pinId, boardId });
   },
 
   removePinFromBoard: async ({ pinId, boardId }: IBoardPinsInteractions) => {
-    await removePinFromBoardUseCase({ pinId, boardId });
+    await removePinFromBoardAdapter({ pinId, boardId });
   },
 
   getUserBoards: async ({ username, page, limit }: IGetUserBoards) => {
@@ -278,7 +278,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
       userBoards: [],
     });
 
-    const response = await userBoardsUseCase({ username, page, limit });
+    const response = await userBoardsAdapter({ username, page, limit });
 
     if (response?.boards) {
       const prevUserBoards = get().userBoards;
@@ -314,7 +314,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
   },
 
   getBoardCovers: async ({ id, page, limit }: ISearchByID) => {
-    const covers = await getPossibleCoversUseCase({ id, page, limit });
+    const covers = await getPossibleCoversAdapter({ id, page, limit });
 
     set({
       boardCovers: covers?.pins,
@@ -329,7 +329,7 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
   },
 
   getEditBoardPrevData: async (id: string) => {
-    const response = await editBoardPrevDataUseCase(id);
+    const response = await editBoardPrevDataAdapter(id);
 
     if (response) {
       set({

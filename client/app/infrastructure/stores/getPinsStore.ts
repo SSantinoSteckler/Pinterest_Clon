@@ -1,12 +1,14 @@
+import {
+  getHomePinsAdapter,
+  getPinSearchCategoriesAdapter,
+  getSearchPinsAdapter,
+  getSuggestionsAdapter,
+} from '../adapters/PinsAdapter';
 import { StateCreator } from 'zustand';
 import {
   PinInterface,
   SuggestionsInterface,
 } from '../../domain/types/pins-structure';
-import { getHomePinsCase } from '../../application/use-cases/home/getHomePins';
-import { getSearchPinsCase } from '../../application/use-cases/home/getSearchPins';
-import { getSuggestionsCase } from '../../application/use-cases/header/getSuggestions';
-import { getPinSearchCategoriesCase } from '../../application/use-cases/home/getSearchForCategoryPins';
 import { getUniqueItems } from '../../libs/getUniqueItems';
 import { usePathname } from 'next/navigation';
 
@@ -92,7 +94,7 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
     }
 
     const request = (async () => {
-      const response = await getHomePinsCase(page, limit);
+      const response = await getHomePinsAdapter(page, limit);
 
       if (Array.isArray(response) && response.length > 0) {
         const uniqueHomePins = getUniqueItems(response, existingPins, 'pin_id');
@@ -131,7 +133,7 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
     }
 
     try {
-      const response = await getSearchPinsCase(value, page, limit);
+      const response = await getSearchPinsAdapter(value, page, limit);
       if (value !== latestSearchTerm) return;
 
       if (Array.isArray(response) && response.length > 0) {
@@ -183,7 +185,7 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
 
     set({ prevCategory: category });
 
-    const response = await getPinSearchCategoriesCase(category, page, limit);
+    const response = await getPinSearchCategoriesAdapter(category, page, limit);
 
     if (Array.isArray(response) && response.length > 0) {
       const uniqueSearchPinsForCategory = getUniqueItems(
@@ -213,7 +215,7 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
     if (suggestionsRequest) return suggestionsRequest;
     suggestionsRequest = (async () => {
       try {
-        const response = await getSuggestionsCase();
+        const response = await getSuggestionsAdapter();
         set({ suggestions: [...response].sort(() => Math.random() - 0.5) });
       } catch (error) {
         console.error('Cannot load search suggestions', error);

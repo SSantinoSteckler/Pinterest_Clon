@@ -1,3 +1,4 @@
+
 import {
   serviceGetCountry,
   serviceGetDataUserLogged,
@@ -35,7 +36,6 @@ import {
   servicePutAccountManagementPersonalInfo,
   servicePutUserSettingsEditProfile,
 } from '../services/service-user-edit';
-import { getUserSettingsEditProfileCase } from '../../application/use-cases/user-edit/getUserSettingsEditProfile';
 
 export const fetchGendersAdapter = async (): Promise<Gender[]> => {
   return await serviceGetGender();
@@ -152,7 +152,7 @@ export const fetchUserSettingsEditProfileAdapter =
 export const putUserSettingsEditProfileAdapter = async (
   data: UserSettingsEditProfile
 ) => {
-  const response = await getUserSettingsEditProfileCase();
+  const response = await fetchUserSettingsEditProfileAdapter();
 
   if (!response) {
     throw new Error('No se encontraron datos de la configuración del perfil.');

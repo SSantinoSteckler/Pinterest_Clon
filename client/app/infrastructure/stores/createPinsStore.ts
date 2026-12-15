@@ -1,9 +1,11 @@
-import { deletePreviousPinCase } from '../../application/use-cases/create-pins/deletePreviousPin';
-import { getCategoriesPinsCase } from '../../application/use-cases/create-pins/getCategoriesPins';
-import { getPinEditIdCase } from '../../application/use-cases/create-pins/getPinEditId';
-import { getPreviousPinsCase } from '../../application/use-cases/create-pins/getPreviousPins';
-import { postCreatePinsCase } from '../../application/use-cases/create-pins/postCreatePins';
-import { putPinEditIdCase } from '../../application/use-cases/create-pins/putEditPinId';
+import {
+  deletePreviousPinAdapter,
+  getCategoriesPinAdapter,
+  getPinEditIdAdapter,
+  getPreviousPinsAdapter,
+  postCreatePinAdapter,
+  putPinEditIdAdapter,
+} from '../adapters/PinsAdapter';
 import {
   CategoriesPin,
   PinCreate,
@@ -92,7 +94,7 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
     }));
   },
   postDataCreatePin: async (data: PinCreate) => {
-    await postCreatePinsCase(data);
+    await postCreatePinAdapter(data);
   },
   updateStateCreatePin: (key, value) => {
     set((state) => ({
@@ -117,7 +119,7 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
     if (categoriesRequest) return categoriesRequest;
     categoriesRequest = (async () => {
       try {
-        const response = await getCategoriesPinsCase();
+        const response = await getCategoriesPinAdapter();
         set({ categoriesPin: response });
       } catch (error) {
         console.error('Cannot load categories', error);
@@ -128,17 +130,17 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
     return categoriesRequest;
   },
   getPreviousPins: async () => {
-    const response = await getPreviousPinsCase();
+    const response = await getPreviousPinsAdapter();
     set({
       previousPin: response,
     });
   },
   deletePreviousPin: async (id: string) => {
     console.log(id);
-    await deletePreviousPinCase(id);
+    await deletePreviousPinAdapter(id);
   },
   getPinEditId: async (id: string) => {
-    const response = await getPinEditIdCase(id);
+    const response = await getPinEditIdAdapter(id);
     if (response) {
       set({
         dataCreatePin: response,
@@ -146,6 +148,6 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
     }
   },
   putPinEditId: async (id: string, data: PinEdit) => {
-    await putPinEditIdCase(id, data);
+    await putPinEditIdAdapter(id, data);
   },
 });

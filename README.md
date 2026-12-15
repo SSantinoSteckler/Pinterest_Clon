@@ -15,6 +15,8 @@ A fully functional Pinterest clone with a modern tech stack and clean, responsiv
 - **React Hook Form** – form handling
 - **Zod** – schema validation
 
+The frontend data flow is described in [client/ARCHITECTURE.md](client/ARCHITECTURE.md).
+
 ### Backend
 
 - **MVC Pattern** – frontend structured following Model-View-Controller principles

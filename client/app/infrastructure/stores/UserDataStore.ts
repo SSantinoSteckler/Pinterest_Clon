@@ -1,4 +1,15 @@
-import { getUserOwnerProfileCase } from '../../application/use-cases/profile-data/getUserOwnerProfile';
+import {
+  getCreatedPinsAdapter,
+  getFollowersListAdapter,
+  getFollowingsListAdapter,
+  getSearchUserProfileAdapter,
+  getUserOwnerProfileAdapter,
+  postFollowUserAdapter,
+  removePinFromProfileAdapter,
+  savePinToProfileAdapter,
+  searchUsersAdapter,
+} from '../adapters/ProfilesDataAdapter';
+import { getSavePinsAdapter } from '../adapters/PinsAdapter';
 import {
   CreatedPinsInterface,
   FollowersListInterface,
@@ -8,18 +19,9 @@ import {
   SearchUserProfileInterface,
 } from '../../domain/types/data-users';
 import { StateCreator } from 'zustand';
-import { getSearchUserProfileCase } from '../../application/use-cases/profile-data/getSearchUserProfile';
-import { postFollowUserCase } from '../../application/use-cases/profile-data/postFollowUser';
-import { getFollowersListCase } from '../../application/use-cases/profile-data/getFollowersList';
-import { getFollowingsListCase } from '../../application/use-cases/profile-data/getFollowingsList';
-import { getCreatedPinsCase } from '../../application/use-cases/profile-data/getCreatedPins';
 import { getUniqueItems } from '../../libs/getUniqueItems';
-import { getSavePinsCase } from '../../application/use-cases/profile-data/getSavePinsUser';
 import { PinInterface } from '../../domain/types/pins-structure';
-import { removePinFromProfileUseCase } from '../../application/use-cases/profile-data/removePinFromProfile';
-import { savePinToProfileUseCase } from '../../application/use-cases/profile-data/savePinToProfile';
 import { ISearchByValue } from '../../domain/types/boards-interface';
-import { searchUsersCase } from '../../application/use-cases/profile-data/searchUsers';
 
 export interface UserDataStoreInterface {
   dataOwnerProfile: OwnerProfileInterface;
@@ -131,7 +133,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
     }
 
     try {
-      const response = await searchUsersCase({ page, limit, value });
+      const response = await searchUsersAdapter({ page, limit, value });
 
       if (response && Array.isArray(response)) {
         const newUsers = getUniqueItems(response, usersProfile, 'id');
@@ -157,7 +159,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
   },
 
   getUserOwnerProfile: async () => {
-    const response = await getUserOwnerProfileCase();
+    const response = await getUserOwnerProfileAdapter();
 
     if (response) {
       set({ dataOwnerProfile: response });
@@ -165,7 +167,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
   },
 
   getSearchUserProfile: async (username: string) => {
-    const response = await getSearchUserProfileCase(username);
+    const response = await getSearchUserProfileAdapter(username);
 
     if (response) {
       set({
@@ -175,14 +177,14 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
   },
 
   postFollowUser: async (id: string) => {
-    await postFollowUserCase(id);
+    await postFollowUserAdapter(id);
     set((state) => ({
       isFollowing: !state.isFollowing,
     }));
   },
 
   getFollowersList: async (username: string) => {
-    const response = await getFollowersListCase(username);
+    const response = await getFollowersListAdapter(username);
 
     set({
       followersList: response,
@@ -190,7 +192,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
   },
 
   getFollowingsList: async (username: string) => {
-    const response = await getFollowingsListCase(username);
+    const response = await getFollowingsListAdapter(username);
 
     set({
       followingList: response,
@@ -216,7 +218,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
     }
 
     try {
-      const response = await getCreatedPinsCase(username, page, limit);
+      const response = await getCreatedPinsAdapter(username, page, limit);
 
       if (response && Array.isArray(response)) {
         const newPins = getUniqueItems(response, existingPins, 'pin_id');
@@ -260,7 +262,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
     }
 
     try {
-      const response = await getSavePinsCase(username, page, limit);
+      const response = await getSavePinsAdapter(username, page, limit);
 
       if (response && Array.isArray(response)) {
         const newPins = getUniqueItems(response, existingPins, 'pin_id');
@@ -286,11 +288,11 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
   },
 
   savePinToProfile: async (id: string): Promise<void> => {
-    const response = await savePinToProfileUseCase(id);
+    const response = await savePinToProfileAdapter(id);
   },
 
   removePinFromProfile: async (id: string): Promise<void> => {
-    const response = await removePinFromProfileUseCase(id);
+    const response = await removePinFromProfileAdapter(id);
   },
   updateDataUsersSearch: async (
     store: string,

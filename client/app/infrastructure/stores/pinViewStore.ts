@@ -1,4 +1,14 @@
 import {
+  getPinCommentsAdapter,
+  getPinViewAdapter,
+  getSimilarPinsAdapter,
+  postCommentCreateAdapter,
+  postDeleteCommentAdapter,
+  postLikeOrUnlikePinAdapter,
+  postSavePinAdapter,
+  postToggleLikeCommentAdapter,
+} from '../adapters/PinsAdapter';
+import {
   CommentsResponseInterface,
   IDataOpenBoardModal,
   PinInterface,
@@ -7,15 +17,7 @@ import {
   PostCommentInterface,
 } from '../../domain/types/pins-structure';
 import { StateCreator } from 'zustand';
-import { getPinViewAdapter } from '../adapters/PinsAdapter';
-import { postLikeOrUnlikeCase } from '../../application/use-cases/view-pins/postLikeOrUnlike';
-import { postCommentCreateCase } from '../../application/use-cases/view-pins/postCommentsCreate';
-import { getPinCommentsCase } from '../../application/use-cases/view-pins/getComments';
-import { postToggleLikeCommentCase } from '../../application/use-cases/view-pins/postToggleLikeComment';
-import { getSimilarPinsCase } from '../../application/use-cases/view-pins/getSimilarPins';
 import { getUniqueItems } from '../../libs/getUniqueItems';
-import { postSavePinCase } from '../../application/use-cases/view-pins/postSavePin';
-import { postDeleteCommentCase } from '../../application/use-cases/view-pins/postDeleteComment';
 
 const pinViewRequests = new Map<string, Promise<void>>();
 const similarPinRequests = new Map<string, Promise<void>>();
@@ -113,11 +115,11 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
   },
 
   postLikeOrUnlike: async (id: string) => {
-    await postLikeOrUnlikeCase(id);
+    await postLikeOrUnlikePinAdapter(id);
   },
 
   postCreateComment: async (data: PostCommentInterface, uuid: string) => {
-    const response = await postCommentCreateCase(data);
+    const response = await postCommentCreateAdapter(data);
 
     const updatedComments = get().commentsState.comments.map((comment) =>
       comment.id === uuid ? { ...comment, id: response.comment.id } : comment
@@ -135,7 +137,7 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
     const pending = pinCommentRequests.get(key);
     if (pending) return pending;
     const request = (async () => {
-      const response = await getPinCommentsCase(id, page, limit);
+      const response = await getPinCommentsAdapter(id, page, limit);
       if (currentPinId !== id) return;
 
       if (response && response.comments.length > 0) {
@@ -216,7 +218,7 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
       },
     }));
 
-    await postToggleLikeCommentCase(id);
+    await postToggleLikeCommentAdapter(id);
   },
 
   getSimilarPins: async (id: string, page: number, limit: number) => {
@@ -228,7 +230,7 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
     const pending = similarPinRequests.get(key);
     if (pending) return pending;
     const request = (async () => {
-      const response = await getSimilarPinsCase(id, page, limit);
+      const response = await getSimilarPinsAdapter(id, page, limit);
       if (response && currentSimilarPinId === id) {
         const existingPins = page === 1 ? [] : get().similarPins;
         const newPins = getUniqueItems(response, existingPins, 'pin_id');
@@ -250,10 +252,10 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
   },
 
   postSavePin: async (data: string) => {
-    await postSavePinCase(data);
+    await postSavePinAdapter(data);
   },
 
   postDeleteComment: async (id: string) => {
-    await postDeleteCommentCase(id);
+    await postDeleteCommentAdapter(id);
   },
 });

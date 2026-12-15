@@ -1,11 +1,13 @@
+import {
+  fetchCountriesAdapter,
+  fetchGendersAdapter,
+  fetchLanguagesAdapter,
+  postEmailUserAdapter,
+  postLogOutUserAdapter,
+  postLoginUserAdapter,
+  postRegisterUserAdapter,
+} from '../adapters/UserAdapter';
 import { StateCreator } from 'zustand';
-import { getGendersCase } from '../../application/use-cases/register/getGenders';
-import { getCountriesCase } from '../../application/use-cases/register/getCountries';
-import { getLanguagesCase } from '../../application/use-cases/register/getLanguages';
-import { registerUserCase } from '../../application/use-cases/register/registerUser';
-import { loginUserCase } from '../../application/use-cases/login/loginUser';
-import { updateUserEmailCase } from '../../application/use-cases/register/updateUserEmail';
-import { logoutUserCase } from '../../application/use-cases/user-edit/logoutUser';
 
 import {
   Country,
@@ -64,15 +66,15 @@ export const createUserRegisterStore: StateCreator<
   languages: [],
 
   getDataGender: async () => {
-    const response = await getGendersCase();
+    const response = await fetchGendersAdapter();
     set({ genders: response });
   },
   getDataCountries: async () => {
-    const response = await getCountriesCase();
+    const response = await fetchCountriesAdapter();
     set({ countries: response });
   },
   getDataLanguages: async () => {
-    const response = await getLanguagesCase();
+    const response = await fetchLanguagesAdapter();
     set({ languages: response });
   },
   updateStateRegisterUser: (key: string, value: string) => {
@@ -82,17 +84,18 @@ export const createUserRegisterStore: StateCreator<
     }));
   },
   postDataEmailUser: async (data: UserEmail) => {
-    await updateUserEmailCase(data);
+    await postEmailUserAdapter(data);
   },
   postDataRegisterUser: async (data: FormData) => {
-    await registerUserCase(data);
+    await postRegisterUserAdapter(data);
   },
 
   postDataLoginUser: async (data: UserLogin) => {
-    await loginUserCase(data);
+    await postLoginUserAdapter(data);
   },
 
   postDataLogOut: async () => {
-    await logoutUserCase();
+    await postLogOutUserAdapter();
+    window.location.reload();
   },
 });
