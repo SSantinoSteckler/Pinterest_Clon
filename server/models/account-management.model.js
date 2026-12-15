@@ -4,7 +4,7 @@ import { Crypt, CryptCompare } from '../libs/crypt.js';
 export default class AccountManagementModel {
   static async getData({ id }) {
     const response = await pool.query(
-      'SELECT email_address, birthdate, genders.name AS gender, countries.name AS country, languages.name AS language, account_types.name AS account_type  FROM users INNER JOIN genders ON genders.id = gender_id INNER JOIN countries ON countries.id = country_id INNER JOIN languages ON languages.id = lang_id INNER JOIN account_types ON account_types.id = account_type_id WHERE users.id = $1; ',
+      'SELECT email_address, birthdate, (password IS NOT NULL) AS has_password, genders.name AS gender, countries.name AS country, languages.name AS language, account_types.name AS account_type FROM users LEFT JOIN genders ON genders.id = gender_id LEFT JOIN countries ON countries.id = country_id INNER JOIN languages ON languages.id = lang_id INNER JOIN account_types ON account_types.id = account_type_id WHERE users.id = $1;',
       [id]
     );
 

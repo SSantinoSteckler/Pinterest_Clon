@@ -1,8 +1,69 @@
 import { Crypt, CryptCompare } from '../libs/crypt.js';
 import { dateNow as createdAt } from '../libs/date.js';
 import { pool } from '../dbpool.js';
+import { createHash } from 'node:crypto';
+import { googleIsAuthoritativeForEmail } from '../libs/google-oauth.js';
 
 export default class AuthModel {
+  static async findOrCreateGoogleUser({ sub, email, givenName, familyName, picture, locale, hostedDomain }) {
+    const linked = await pool.query('SELECT id FROM users WHERE google_sub = $1', [sub]);
+    if (linked.rowCount) return linked.rows[0].id;
+
+    const existing = await pool.query(
+      'SELECT id, google_sub FROM users WHERE lower(email_address) = lower($1)',
+      [email]
+    );
+    if (existing.rowCount) {
+      if (existing.rows[0].google_sub && existing.rows[0].google_sub !== sub) {
+        throw new Error('GOOGLE_ACCOUNT_CONFLICT');
+      }
+      if (!existing.rows[0].google_sub && !googleIsAuthoritativeForEmail({ email, hostedDomain })) {
+        throw new Error('GOOGLE_EXISTING_EMAIL_NEEDS_PASSWORD');
+      }
+      const linkedAccount = await pool.query(
+        'UPDATE users SET google_sub = $1 WHERE id = $2 AND (google_sub IS NULL OR google_sub = $1) RETURNING id',
+        [sub, existing.rows[0].id]
+      );
+      if (!linkedAccount.rowCount) throw new Error('GOOGLE_ACCOUNT_CONFLICT');
+      return linkedAccount.rows[0].id;
+    }
+
+    const lang = ['en', 'es', 'pt'].includes(locale?.slice(0, 2)) ? locale.slice(0, 2) : 'en';
+    const language = await pool.query(
+      'SELECT id FROM languages WHERE abbreviation = $1 LIMIT 1',
+      [lang]
+    );
+    if (!language.rowCount) throw new Error('GOOGLE_LANGUAGE_NOT_CONFIGURED');
+
+    const baseName = email.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'user';
+    const suffix = createHash('sha256').update(sub).digest('hex').slice(0, 8);
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const username = `${baseName}_${suffix}${attempt > 0 ? attempt : ''}`;
+      try {
+        const created = await pool.query(
+          `INSERT INTO users
+            (username, email_address, google_sub, lang_id, name, surname, avatar, avatar_letter)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+           RETURNING id`,
+          [username, email, sub, language.rows[0].id, givenName || null,
+            familyName || null, picture || null, (givenName || username).charAt(0).toUpperCase()]
+        );
+        return created.rows[0].id;
+      } catch (error) {
+        if (error.code !== '23505') throw error;
+        const account = await pool.query(
+          'SELECT id, google_sub FROM users WHERE lower(email_address) = lower($1)',
+          [email]
+        );
+        if (account.rowCount) {
+          if (account.rows[0].google_sub !== sub) throw new Error('GOOGLE_ACCOUNT_CONFLICT');
+          return account.rows[0].id;
+        }
+      }
+    }
+    throw new Error('GOOGLE_USERNAME_UNAVAILABLE');
+  }
+
   static async checkIfEmailAlreadyExists({ emailAddress }) {
     const response = await pool.query(
       'SELECT id FROM users WHERE email_address = $1;',

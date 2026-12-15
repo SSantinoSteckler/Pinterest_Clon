@@ -12,6 +12,8 @@ export const {
   NODE_ENV,
   DATABASE_URL,
   FRONTEND_ORIGIN,
+  GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET,
 } = process.env;
 
 export const BASE_URL = '/pinterest-clon-api';

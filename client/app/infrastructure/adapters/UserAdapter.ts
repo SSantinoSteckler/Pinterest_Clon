@@ -79,8 +79,8 @@ export const fetchUserLoggedAdapter =
           avatar_letter_color: response.avatar_letter_color,
           email_address: response.email_address,
           username: response.username,
-          name: response.name,
-          surname: response.surname,
+          name: response.name ?? '',
+          surname: response.surname ?? '',
           avatar: response.avatar ?? null,
           lang: response.lang,
         };
@@ -103,11 +103,12 @@ export const fetchUserAccountManagementAdapter =
       if (response) {
         return {
           email_address: response.email_address,
-          birthdate: new Date(response.birthdate).toISOString().split('T')[0],
-          country: response.country,
+          has_password: response.has_password,
+          birthdate: response.birthdate ? new Date(response.birthdate).toISOString().split('T')[0] : '',
+          country: response.country || '',
           account_type: response.account_type,
           language: response.language,
-          gender: response.gender,
+          gender: response.gender || '',
         };
       }
 

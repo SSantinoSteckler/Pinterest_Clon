@@ -10,7 +10,12 @@ import {
 } from '../schemas/auth.schema.js';
 import { resend } from '../resend.js';
 import { recoverAccountEmail } from '../email.js';
-import { NODE_ENV } from '../config.js';
+import { FRONTEND_ORIGIN, NODE_ENV } from '../config.js';
+import {
+  createGoogleAuthorization,
+  getGoogleProfile,
+  googleOAuthIsConfigured,
+} from '../libs/google-oauth.js';
 import { uploadImage } from '../libs/storage-files.js';
 import {
   createPasswordResetToken,
@@ -25,7 +30,72 @@ const cookieOptions = {
   secure: NODE_ENV === 'production',
 };
 
+const googleCookieOptions = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: NODE_ENV === 'production',
+  path: '/pinterest-clon-api/auth/google',
+  maxAge: 10 * 60 * 1000,
+};
+const googleCookieClearOptions = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: NODE_ENV === 'production',
+  path: '/pinterest-clon-api/auth/google',
+};
+
+const googleErrorUrl = (reason) =>
+  new URL(`/auth/google-error?reason=${encodeURIComponent(reason)}`, FRONTEND_ORIGIN).toString();
+
 export default class AuthController {
+  static startGoogle(req, res) {
+    if (!googleOAuthIsConfigured()) {
+      return FRONTEND_ORIGIN
+        ? res.redirect(googleErrorUrl('configuration'))
+        : res.status(503).json({ message: 'Google login is not configured.' });
+    }
+    const { url, state, verifier } = createGoogleAuthorization();
+    return res
+      .cookie('google_oauth_state', state, googleCookieOptions)
+      .cookie('google_oauth_verifier', verifier, googleCookieOptions)
+      .redirect(url);
+  }
+
+  static async finishGoogle(req, res) {
+    const state = req.cookies.google_oauth_state;
+    const verifier = req.cookies.google_oauth_verifier;
+    res.clearCookie('google_oauth_state', googleCookieClearOptions);
+    res.clearCookie('google_oauth_verifier', googleCookieClearOptions);
+
+    if (!googleOAuthIsConfigured()) {
+      return res.redirect(googleErrorUrl('configuration'));
+    }
+    if (req.query.error) return res.redirect(googleErrorUrl('denied'));
+    if (
+      typeof req.query.code !== 'string' ||
+      typeof req.query.state !== 'string' ||
+      typeof state !== 'string' ||
+      typeof verifier !== 'string' ||
+      !state || req.query.state !== state
+    ) {
+      return res.redirect(googleErrorUrl('expired'));
+    }
+
+    try {
+      const profile = await getGoogleProfile({ code: req.query.code, verifier });
+      const id = await AuthModel.findOrCreateGoogleUser(profile);
+      const accessToken = await createJWT({ id });
+      return res
+        .cookie('access_token', accessToken, cookieOptions)
+        .redirect(new URL('/', FRONTEND_ORIGIN).toString());
+    } catch (error) {
+      console.error('Google OAuth callback failed:', error);
+      return res.redirect(googleErrorUrl(
+        error?.message === 'GOOGLE_EXISTING_EMAIL_NEEDS_PASSWORD' ? 'existing-account' : 'failed'
+      ));
+    }
+  }
+
   static async checkIfEmailAlreadyExists(req, res) {
     const { emailAddress } = req.body;
 

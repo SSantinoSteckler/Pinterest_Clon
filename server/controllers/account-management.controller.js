@@ -52,7 +52,7 @@ export default class AccountManagementController {
 
       if (data.ok) {
         const { response: userData } = data;
-        const normalizedDate = normalizeDate(userData.birthdate);
+        const normalizedDate = userData.birthdate ? normalizeDate(userData.birthdate) : '';
 
         // La fecha que viene de la base de datos
         // contiene marca de tiempo, lo que genera

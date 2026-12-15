@@ -37,7 +37,7 @@ The frontend data flow is described in [client/ARCHITECTURE.md](client/ARCHITECT
 
 The application has two projects: `client` (Next.js) and `server` (Express). Its PostgreSQL schema, catalog data, and Storage bucket are in `supabase/migrations`. Supabase Storage handles image uploads. Resend handles password recovery emails.
 
-1. Create a Supabase project. Run the SQL files in `supabase/migrations` in filename order using Supabase SQL Editor or the Supabase CLI. If you already ran the first two migrations, run only `20261214180200_storage.sql`. Optionally run `supabase/seed.sql` afterward to populate the public preview with eight sample pins and three boards. The seed is safe to rerun.
+1. Create a Supabase project. Run the SQL files in `supabase/migrations` in filename order using Supabase SQL Editor or the Supabase CLI. If the database is already initialized, run only migrations that have not been applied, including `20261215120000_google_oauth.sql` for Google sign-in. Optionally run `supabase/seed.sql` afterward to populate the public preview with eight sample pins and three boards. The seed is safe to rerun.
 2. Copy `server/.env.example` to `server/.env`. Set `DATABASE_URL` to the Supabase Postgres connection string, preferably the **shared transaction pooler** for Vercel. Use the database password from your Supabase project. Keep this URL on the server only. The app uses its own Express authentication, so it does not require a Supabase anon key or Supabase Auth.
 3. Set `SUPABASE_URL` and the server-only `SUPABASE_SECRET_KEY` in `server/.env` for image uploads. Set the JWT and email values there too. Copy `client/.env.example` to `client/.env.local`.
 4. Run `npm ci` in both `server` and `client`.
@@ -45,11 +45,21 @@ The application has two projects: `client` (Next.js) and `server` (Express). Its
 
 The client requests `/pinterest-clon-api` on its own origin. Next.js forwards those requests to `API_ORIGIN`, so login cookies remain on the same browser origin.
 
+### Google sign-in
+
+Google login and registration use the existing Express session and PostgreSQL user table. Supabase Auth does not need to be enabled.
+
+1. In Google Cloud Console, configure the OAuth consent screen and create an OAuth client of type **Web application**. Add `http://localhost:3000` as an authorized JavaScript origin and `http://localhost:3000/pinterest-clon-api/auth/google/callback` as an authorized redirect URI. If the consent screen is in testing mode, add the Google accounts that will test the app.
+2. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `server/.env`, and keep `FRONTEND_ORIGIN=http://localhost:3000`. Restart the API.
+3. For the deployed app, add `https://YOUR_FRONTEND_DOMAIN/pinterest-clon-api/auth/google/callback` as another authorized redirect URI in the same Google OAuth client. Set `FRONTEND_ORIGIN=https://YOUR_FRONTEND_DOMAIN` and the two Google credentials in the server project on Vercel. Use a stable frontend domain; each different preview domain needs its own authorized redirect URI.
+
+The Google callback goes through the frontend domain and Next.js API rewrite. Keep the client secret on the server only. New Google accounts have no password, birthdate, gender, or country until the user supplies those details in account settings. An existing Gmail or Google Workspace account with the same verified email is linked to its Google identity and retains its pins and boards. For another email domain, an existing account must keep using its password; Google does not guarantee ongoing ownership of third-party email addresses.
+
 ## Deploy on Vercel
 
 Create **two Vercel projects** from this repository, with Root Directory `server` and `client` respectively. Vercel supports Express apps from `app.js` and separate projects in a monorepo.
 
-- Server environment: `DATABASE_URL`, `SECRETKEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `EMAIL_ADDRESS`, and `FRONTEND_ORIGIN` (the full public URL of the client).
+- Server environment: `DATABASE_URL`, `SECRETKEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `EMAIL_ADDRESS`, `FRONTEND_ORIGIN` (the full public URL of the client), `GOOGLE_CLIENT_ID`, and `GOOGLE_CLIENT_SECRET`.
 - Client environment: `API_ORIGIN` (the full public URL of the server, without the API path).
 
 Apply the migrations and optional seed before deploying. Deploy the server first, set `API_ORIGIN` on the client, then deploy the client. Update `FRONTEND_ORIGIN` on the server once the client URL is known.

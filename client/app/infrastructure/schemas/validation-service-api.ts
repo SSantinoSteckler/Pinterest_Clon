@@ -71,16 +71,17 @@ export const FileSchema = z.object({
 //User Account Managnment schema
 
 export const UserAccountManagmentSchema = z.object({
+  has_password: z.boolean(),
   email_address: z
     .string()
     .email({ message: 'Debe ser una dirección de correo electrónico válida' }),
-  birthdate: z.string().refine((date) => !isNaN(Date.parse(date)), {
+  birthdate: z.string().nullable().transform((date) => date ?? '').refine((date) => date === '' || !isNaN(Date.parse(date)), {
     message: 'Debe ser una fecha válida',
   }),
   gender: z.enum(['Male', 'Female', 'Nonbinary'], {
     errorMap: () => ({ message: "Debe ser 'Male', 'Female' o 'Nonbinary'" }),
-  }),
-  country: z.string().min(1, { message: 'El país es obligatorio' }),
+  }).nullable().transform((gender) => gender ?? ''),
+  country: z.string().nullable().transform((country) => country ?? ''),
   language: z.string().min(1, { message: 'El idioma es obligatorio' }),
   account_type: z.enum(['Personal', 'Business'], {
     errorMap: () => ({ message: "Debe ser 'Personal' o 'Business'" }),

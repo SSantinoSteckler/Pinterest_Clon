@@ -92,6 +92,7 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
 
   userAccountManagment: {
     email_address: '',
+    has_password: true,
     birthdate: '',
     country: '',
     account_type: 'Personal',

@@ -65,8 +65,10 @@ const FormLogin = () => {
         {t?.auth.login.button || 'Iniciar Sesión'}
       </ButtonStyled>
 
-      {/* <span className='text-black my-0.5 text-[16px] dark:text-white'>o</span>
-      <ButtonGoogleSession /> */}
+      <span className='text-black my-1 text-[12px] dark:text-white'>
+        {t?.auth.register['page-session'].or || 'o'}
+      </span>
+      <ButtonGoogleSession mode='login' />
     </form>
   );
 };

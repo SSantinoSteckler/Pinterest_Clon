@@ -13,7 +13,7 @@ import { useAppsStore } from '../../../infrastructure/stores/useAppStore';
 const FormAdminUser = () => {
   const { register, errors, getValues, watch, setValue, handleClick } =
     useFormAdminUser();
-  const { t } = useAppsStore();
+  const { t, userAccountManagment } = useAppsStore();
 
   return (
     <form>
@@ -25,7 +25,7 @@ const FormAdminUser = () => {
           watch={watch}
           setValue={setValue}
         />
-        <PasswordAdmin />
+        {userAccountManagment?.has_password && <PasswordAdmin />}
 
         <TypeAcountAdmin />
         <BirthdateAdmin

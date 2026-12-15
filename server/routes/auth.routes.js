@@ -7,6 +7,8 @@ const router = Router();
 router.post('/email-address', AuthController.checkIfEmailAlreadyExists);
 router.post('/register', AuthController.register);
 router.post('/login', AuthController.logIn);
+router.get('/google', AuthController.startGoogle);
+router.get('/google/callback', AuthController.finishGoogle);
 router.post('/logout', authRequired, AuthController.logOut);
 router.post('/recover-account', AuthController.recoverAccount);
 router.patch('/reset-password', AuthController.resetPassword);

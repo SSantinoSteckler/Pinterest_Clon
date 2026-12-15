@@ -82,7 +82,7 @@ const FormRegister = () => {
       <span className='text-black my-0.5 text-[12px] text-center dark:text-white'>
         {t?.auth.register['page-session'].or || 'o'}
       </span>
-      {/* <ButtonGoogleSession /> */}
+      <ButtonGoogleSession mode='register' />
     </form>
   );
 };

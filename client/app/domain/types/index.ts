@@ -68,6 +68,7 @@ export interface UserEmail {
 
 export interface UserDataAccountEdit {
   email_address: string;
+  has_password: boolean;
   birthdate: string;
   gender: string;
   country: string;
