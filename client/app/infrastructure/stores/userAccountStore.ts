@@ -31,6 +31,7 @@ export interface UserAccountInterface {
   userAccountManagment: UserDataAccountEdit | null;
   getDataUserLogged: () => Promise<void>;
   isAuth: boolean;
+  hasCheckedAuth: boolean;
   userPublicData: UserPublicData | null;
   updateValuesUserAccountManagment: (
     value: string,
@@ -63,6 +64,7 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   get
 ) => ({
   isAuth: false,
+  hasCheckedAuth: false,
   userLang: 'en',
 
   userPublicData: {
@@ -110,12 +112,15 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
         set({
           isAuth: true,
           userPublicData: response,
-          userLang: response.lang,
+          userLang: response.lang === 'es' || response.lang === 'pt' ? response.lang : 'en',
         });
       } else {
         set({ isAuth: false, userPublicData: null });
       }
-    })().finally(() => { userSessionRequest = null; });
+    })().finally(() => {
+      set({ hasCheckedAuth: true });
+      userSessionRequest = null;
+    });
     return userSessionRequest;
   },
   getUserAccountManagement: async () => {

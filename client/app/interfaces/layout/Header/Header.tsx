@@ -19,6 +19,7 @@ import { shallow } from 'zustand/shallow';
 export const Header = () => {
   const {
     isAuth,
+    hasCheckedAuth,
     isThreePointsAccountOpen,
     isFollowerModalOpen,
     isFollowingsModalOpen,
@@ -32,6 +33,7 @@ export const Header = () => {
     openMenuAsideInfoClon,
   } = useAppsStore((state) => ({
     isAuth: state.isAuth,
+    hasCheckedAuth: state.hasCheckedAuth,
     isThreePointsAccountOpen: state.isThreePointsAccountOpen,
     isFollowerModalOpen: state.isFollowerModalOpen,
     isFollowingsModalOpen: state.isFollowingsModalOpen,
@@ -136,7 +138,13 @@ export const Header = () => {
             <SearchInput />
           </React.Suspense>
           <div className='hidden md:block shrink-0 mx-2'>
-            {isAuth ? <UserLoggedIn /> : <HeaderAuth />}
+            {isAuth ? (
+              <UserLoggedIn />
+            ) : hasCheckedAuth ? (
+              <HeaderAuth />
+            ) : (
+              <div className='w-[60px] h-10' aria-hidden='true' />
+            )}
           </div>
           {isAuth && (
             <div
@@ -189,7 +197,7 @@ export const Header = () => {
       {isMobileView && (
         <aside className='w-full h-16 bg-white dark:bg-gray-900 p-2  fixed bottom-0 z-[60] flex gap-6 justify-center items-center border-t-2  shadow-3xl'>
           <NavUser loginAuth={isAuth} />
-          {!isAuth && <HeaderAuth />}
+          {!isAuth && hasCheckedAuth && <HeaderAuth />}
           {isAuth && (
             <LinkNavigate
               href={`/${userPublicData?.username}`}
