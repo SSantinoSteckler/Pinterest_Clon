@@ -2,7 +2,12 @@ import { UseFormRegister, FieldValues, UseFormSetValue } from 'react-hook-form';
 import useLanguagesAdmin from './useLanguagesAdmin';
 import { useAppsStore } from '../../../infrastructure/stores/useAppStore';
 import { CustomSelect } from '../../../components/Basic/CustomSelect';
-import { ILanguages } from '../../../global-interfaces/translation-interface';
+
+const languageKeys: Record<string, 'English' | 'Spanish' | 'Portuguese'> = {
+  en: 'English',
+  es: 'Spanish',
+  pt: 'Portuguese',
+};
 
 interface LanguagesAdminInterface {
   register: UseFormRegister<FieldValues>;
@@ -25,7 +30,7 @@ const LanguagesAdmin = ({ register, setValue }: LanguagesAdminInterface) => {
             value={elem.id}
             className='text-ellipsis text-nowrap'
           >
-            {t?.languages?.[elem.name as keyof typeof t.languages] && elem.name}
+            {t?.languages?.[languageKeys[elem.abbreviation]] || elem.name}
           </option>
         ))}
       </CustomSelect>

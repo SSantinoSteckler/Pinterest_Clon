@@ -19,7 +19,7 @@ const Agustin = () => {
         {t?.['about-us'].agustin.title || 'Agustín Gil'}
       </h3>
       <p className='text-sm text-gray-600 dark:text-gray-400'>
-        {t?.['about-us'].agustin.subtitle || 'Backend/Frontend Developer'}
+        {t?.['about-us'].agustin.subtitle || 'Fullstack Developer'}
       </p>
       <div className='flex gap-4 mt-3'>
         <a

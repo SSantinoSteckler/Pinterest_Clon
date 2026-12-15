@@ -16,6 +16,7 @@ const SearchInput = () => {
     isModalSearchHeaderOpen,
     modalSearchHeaderOpen,
     getSuggestions,
+    getCategoriesPin,
     previousPin,
     page,
     t,
@@ -26,6 +27,7 @@ const SearchInput = () => {
     isModalSearchHeaderOpen: state.isModalSearchHeaderOpen,
     modalSearchHeaderOpen: state.modalSearchHeaderOpen,
     getSuggestions: state.getSuggestions,
+    getCategoriesPin: state.getCategoriesPin,
     previousPin: state.previousPin,
     page: state.page,
     t: state.t,
@@ -46,6 +48,10 @@ const SearchInput = () => {
   useEffect(() => {
     getSuggestions();
   }, [previousPin]);
+
+  useEffect(() => {
+    void getCategoriesPin();
+  }, [getCategoriesPin]);
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!isModalSearchHeaderOpen) modalSearchHeaderOpen();

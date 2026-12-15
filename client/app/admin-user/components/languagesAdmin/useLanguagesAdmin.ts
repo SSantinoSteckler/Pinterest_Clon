@@ -11,30 +11,28 @@ const useLanguagesAdmin = ({ setValue }: useLanguagesAdminInterface) => {
     languages,
     getDataLanguages,
     userAccountManagment,
-    updateValuesUserAccountManagment,
   } = useAppsStore();
 
   useEffect(() => {
-    getDataLanguages();
-  }, []);
+    if (languages.length === 0) void getDataLanguages();
+  }, [getDataLanguages, languages.length]);
 
   useEffect(() => {
     if (userAccountManagment?.language && languages.length > 0) {
       const selectedLanguage = languages.find(
-        (elem) => elem.name === userAccountManagment.language
+        (elem) =>
+          elem.id === userAccountManagment.language ||
+          elem.name === userAccountManagment.language ||
+          elem.abbreviation === userAccountManagment.language
       );
       if (selectedLanguage) {
         setValue('language', selectedLanguage.id);
-        if (selectedLanguage.name !== userAccountManagment.language) {
-          updateValuesUserAccountManagment(selectedLanguage.id, 'language');
-        }
       }
     }
   }, [
     userAccountManagment?.language,
     setValue,
     languages,
-    updateValuesUserAccountManagment,
   ]);
 
   return {
