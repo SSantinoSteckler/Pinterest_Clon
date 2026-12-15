@@ -4,21 +4,16 @@ import { useAppsStore } from './infrastructure/stores/useAppStore';
 import { Pin } from './home-page-components/Pin';
 import Loader from './interfaces/components/Basic/Loader';
 import useInfiniteScroll from './interfaces/hooks/useInfiniteScroll';
-import { usePathname } from 'next/navigation';
 import useSearchHome from './interfaces/hooks/useSearchHome';
 import Masonry from './interfaces/components/Basic/Masonry';
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-  const pathname = usePathname();
+  const [isLoading, setIsLoading] = useState(() => useAppsStore.getState().homePins.length === 0);
 
   const {
     t,
     homePins,
     getHomePins,
-    previousPin,
-    isHeaderLoaded,
-    setIsHeaderLoaded,
     updateDataSearch,
   } = useAppsStore();
 
@@ -37,21 +32,10 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    updateDataSearch('page', 1);
-  }, [pathname]);
+    void handleSearchHome().catch(console.error).finally(() => setIsLoading(false));
+  }, []);
 
-  useEffect(() => {
-    if (isHeaderLoaded) {
-      setIsHeaderLoaded(true);
-      handleSearchHome();
-
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1000);
-    }
-  }, [previousPin, isHeaderLoaded]);
-
-  if (isHeaderLoaded && isLoading) {
+  if (isLoading) {
     return (
       <section className='w-full flex justify-center items-center flex-col my-[20px]  '>
         <div className=' max-w-[400px] flex justify-center flex-col items-center dark:text-white'>

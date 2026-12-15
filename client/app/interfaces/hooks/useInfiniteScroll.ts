@@ -1,26 +1,23 @@
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
-import { useState } from 'react';
+import { useCallback, useRef } from 'react';
 
 const useInfiniteScroll = () => {
-  const [lastScrollTop, setLastScrollTop] = useState(0);
+  const lastScrollTop = useRef(0);
+  const wasAtBottom = useRef(false);
   const { setPage } = useAppsStore();
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     const currentScrollTop = window.scrollY;
-
-    if (currentScrollTop > lastScrollTop) {
-      if (
-        window.innerHeight + currentScrollTop + 1 >=
-        document.documentElement.scrollHeight
-      ) {
-        setPage(1);
-      }
+    const isAtBottom = window.innerHeight + currentScrollTop >=
+      document.documentElement.scrollHeight - 120;
+    if (currentScrollTop > lastScrollTop.current && isAtBottom && !wasAtBottom.current) {
+      setPage(1);
     }
-
-    setLastScrollTop(currentScrollTop);
-  };
+    wasAtBottom.current = isAtBottom;
+    lastScrollTop.current = currentScrollTop;
+  }, [setPage]);
 
   return {
-    lastScrollTop,
+    lastScrollTop: lastScrollTop.current,
     handleScroll,
   };
 };

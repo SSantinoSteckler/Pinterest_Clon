@@ -38,16 +38,17 @@ const PinCard = () => {
   };
 
   const loadMoreComments = useCallback(async () => {
-    if (isLoading) return;
+    if (isLoading || page * 10 >= commentsCount) return;
 
     setIsLoading(true);
     try {
-      setPage((prevPage) => prevPage + 1);
-      await getPinComments(pinData.id, page, 10);
+      const nextPage = page + 1;
+      await getPinComments(pinData.id, nextPage, 10);
+      setPage(nextPage);
     } finally {
       setIsLoading(false);
     }
-  }, [isLoading, page, pinData.id, getPinComments]);
+  }, [isLoading, page, commentsCount, pinData.id, getPinComments]);
 
   const handleScroll = useCallback(
     (event: React.UIEvent<HTMLDivElement, UIEvent>) => {
@@ -76,6 +77,7 @@ const PinCard = () => {
   };
 
   useEffect(() => {
+    if (!pinData.id) return;
     resetComments();
     setPage(1);
     getPinComments(pinData.id, 1, 10);

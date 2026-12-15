@@ -6,6 +6,7 @@ import CloseSearchIcon from '../../../components/icons/CloseSearchIcon';
 import { useAppsStore } from '../../../../infrastructure/stores/useAppStore';
 import { usePathname } from 'next/navigation';
 import useSearchData from '../../../hooks/useSearchData';
+import { shallow } from 'zustand/shallow';
 
 const SearchInput = () => {
   const {
@@ -18,10 +19,19 @@ const SearchInput = () => {
     previousPin,
     page,
     t,
-  } = useAppsStore();
+  } = useAppsStore((state) => ({
+    value: state.value,
+    updateDataSearch: state.updateDataSearch,
+    suggestions: state.suggestions,
+    isModalSearchHeaderOpen: state.isModalSearchHeaderOpen,
+    modalSearchHeaderOpen: state.modalSearchHeaderOpen,
+    getSuggestions: state.getSuggestions,
+    previousPin: state.previousPin,
+    page: state.page,
+    t: state.t,
+  }), shallow);
   const { handleSearch } = useSearchData();
   const [isFocused, setIsFocused] = useState(false);
-  const [valueCurrent, setValueCurrent] = useState(value);
   const [pinsSuggestions, setPinsSuggestions] = useState(suggestions);
 
   const limit = 25;
@@ -32,10 +42,6 @@ const SearchInput = () => {
     setModal: modalSearchHeaderOpen,
     inputRef,
   });
-
-  useEffect(() => {
-    setValueCurrent('');
-  }, [value]);
 
   useEffect(() => {
     getSuggestions();
@@ -56,7 +62,7 @@ const SearchInput = () => {
 
   const handleOpenModal = (e: React.MouseEvent) => {
     e.stopPropagation();
-    modalSearchHeaderOpen();
+    if (!isModalSearchHeaderOpen) modalSearchHeaderOpen();
   };
 
   const handleSubmit = async (
@@ -65,9 +71,8 @@ const SearchInput = () => {
       | React.KeyboardEvent<HTMLInputElement>
   ) => {
     event.preventDefault();
-    modalSearchHeaderOpen();
-    if (value === '' || valueCurrent === value) return;
-    setValueCurrent(value);
+    if (isModalSearchHeaderOpen) modalSearchHeaderOpen();
+    if (!value.trim()) return;
     handleSearch(value);
   };
 
@@ -104,8 +109,8 @@ const SearchInput = () => {
   }, [pathname]);
 
   return (
-    <form className='w-full' onSubmit={handleSubmit}>
-      <div className='w-full relative text-black'>
+    <form className='flex-1 min-w-0' onSubmit={handleSubmit}>
+      <div className='w-full min-w-0 relative text-black'>
         <input
           ref={inputRef}
           onChange={(e) => handleChange(e)}

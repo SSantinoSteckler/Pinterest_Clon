@@ -44,8 +44,10 @@ const InputComment = ({ handleCommentsCount }: Props) => {
   });
 
   useEffect(() => {
-    getUserOwnerProfile();
-  }, []);
+    if (isAuth && !dataOwnerProfile.username) {
+      void getUserOwnerProfile().catch(console.error);
+    }
+  }, [isAuth, dataOwnerProfile.username, getUserOwnerProfile]);
 
   const [emojiIsOpen, setEmojiIsOpen] = useState(false);
 

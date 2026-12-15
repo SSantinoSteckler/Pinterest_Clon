@@ -19,10 +19,8 @@ const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
     pinData,
     getPinView,
     getCategoriesPin,
-    getLastBoard,
     getSimilarPins,
     similarPins,
-    getBoardsList,
     t,
   } = useAppsStore();
 
@@ -33,28 +31,22 @@ const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
   const { id } = params;
 
   useEffect(() => {
-    getLastBoard();
-    getBoardsList();
-  }, []);
-
-  useEffect(() => {
+    let active = true;
+    setLoading(true);
     const fetchData = async () => {
       try {
-        if (id) {
-          await getPinView(id);
-        }
-        await getCategoriesPin();
-        if (id) {
-          await getSimilarPins(id, 1, 10);
-        }
+        if (!id) return;
+        void Promise.allSettled([getCategoriesPin(), getSimilarPins(id, 1, 10)]);
+        await getPinView(id);
       } catch (error) {
         console.error(error);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
-    fetchData();
+    void fetchData();
+    return () => { active = false; };
   }, [id]);
 
   useEffect(() => {

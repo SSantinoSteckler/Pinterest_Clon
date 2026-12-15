@@ -158,17 +158,30 @@
 }
 
 .masonry {
-  columns: 24 236px;
+  width: 100%;
+  min-width: 0;
+  column-width: 236px;
+  column-count: auto;
   column-gap: 1rem;
   padding: 1rem;
-  overflow: hidden;
 }
 
 .masonry-small {
-  columns: 24 180px;
+  width: 100%;
+  min-width: 0;
+  column-width: 180px;
+  column-count: auto;
   column-gap: 1rem;
   padding: 1rem;
-  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .masonry,
+  .masonry-small {
+    column-width: 160px;
+    padding: 0.5rem;
+    column-gap: 0.5rem;
+  }
 }
 
 .card {
@@ -613,7 +626,7 @@
 /* xl */
 @media (min-width: 1025px) {
   .masonry-small {
-    columns: 24 152px;
+    column-width: 152px;
   }
 
   .settings-page {
@@ -621,18 +634,18 @@
   }
 
   .masonry {
-    columns: 24 236px;
+    column-width: 236px;
   }
 }
 
 /* lg */
 @media (max-width: 1024px) {
   .masonry-small {
-    columns: 24 152px;
+    column-width: 152px;
   }
 
   .masonry {
-    columns: 24 200px;
+    column-width: 200px;
   }
 
   .save-to-board-button {
@@ -650,7 +663,7 @@
 /* md */
 @media (max-width: 768px) {
   .masonry-small {
-    columns: 24 150px;
+    column-width: 150px;
   }
 
   .settings-page {
@@ -658,7 +671,7 @@
   }
 
   .masonry {
-    columns: 24 180px;
+    column-width: 180px;
   }
 
   .create-pin-aside-mobile {
@@ -715,7 +728,7 @@
 /* sm */
 @media (max-width: 640px) {
   .masonry-small {
-    columns: 24 130px;
+    column-width: 130px;
   }
 
   .settings-page {
@@ -723,7 +736,7 @@
   }
 
   .masonry {
-    columns: 24 180px;
+    column-width: 180px;
   }
 
   .board-modal {
@@ -770,7 +783,7 @@
 /* xs */
 @media (max-width: 426px) {
   .masonry {
-    columns: 24 130px;
+    column-width: 130px;
     column-gap: 0.5rem;
   }
 

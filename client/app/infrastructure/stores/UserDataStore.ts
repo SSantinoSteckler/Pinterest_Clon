@@ -204,6 +204,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
     reset: boolean = false
   ) => {
     const { createdPins, noMoreCreatedPins } = get();
+    const existingPins = reset || page === 1 ? [] : createdPins;
 
     if (noMoreCreatedPins && !reset && page > 1) {
       // console.log('No hay más pines creados disponibles.');
@@ -218,18 +219,18 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
       const response = await getCreatedPinsCase(username, page, limit);
 
       if (response && Array.isArray(response)) {
-        const newPins = getUniqueItems(response, createdPins, 'pin_id');
+        const newPins = getUniqueItems(response, existingPins, 'pin_id');
 
         if (newPins.length > 0) {
           set({
-            createdPins: [...createdPins, ...newPins],
+            createdPins: [...existingPins, ...newPins],
           });
         } else {
           set({ noMoreCreatedPins: true });
           // console.log('No hay más pines creados disponibles.');
         }
       } else {
-        set({ noMoreCreatedPins: true });
+        set({ createdPins: existingPins, noMoreCreatedPins: true });
         // console.log(
         //   'No hay más pines creados disponibles o la respuesta es inválida.'
         // );
@@ -247,6 +248,7 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
     reset: boolean = false
   ) => {
     const { savedPins, noMoreSavedPins } = get();
+    const existingPins = reset || page === 1 ? [] : savedPins;
 
     if (noMoreSavedPins && !reset && page > 1) {
       // console.log('No hay más pines guardados disponibles.');
@@ -261,18 +263,18 @@ export const createUserDataStore: StateCreator<UserDataStoreInterface> = (
       const response = await getSavePinsCase(username, page, limit);
 
       if (response && Array.isArray(response)) {
-        const newPins = getUniqueItems(response, savedPins, 'pin_id');
+        const newPins = getUniqueItems(response, existingPins, 'pin_id');
 
         if (newPins.length > 0) {
           set({
-            savedPins: [...savedPins, ...newPins],
+            savedPins: [...existingPins, ...newPins],
           });
         } else {
           set({ noMoreSavedPins: true });
           // console.log('No hay más pines guardados disponibles.');
         }
       } else {
-        set({ noMoreSavedPins: true });
+        set({ savedPins: existingPins, noMoreSavedPins: true });
         // console.log(
         //   'No hay más pines guardados disponibles o la respuesta es inválida.'
         // );

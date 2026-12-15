@@ -6,6 +6,7 @@ import { PinFooter } from './PinFooter';
 import { PinBody } from './PinBody';
 import { PinSkeleton } from '../skeletons/PinSkeleton';
 import ModalReport from '../pin/[id]/ModalReport';
+import { shallow } from 'zustand/shallow';
 
 interface PinProps {
   elem: PinInterface;
@@ -21,7 +22,15 @@ export const Pin = ({ elem, className }: PinProps) => {
     activePin,
     isOpenReportModal,
     reportModalPinBody,
-  } = useAppsStore();
+  } = useAppsStore((state) => ({
+    dataOpenBoardModal: state.dataOpenBoardModal,
+    isCreateBoardModalOpen: state.isCreateBoardModalOpen,
+    isAuth: state.isAuth,
+    openRegisterModal: state.openRegisterModal,
+    activePin: state.activePin,
+    isOpenReportModal: state.isOpenReportModal,
+    reportModalPinBody: state.reportModalPinBody,
+  }), shallow);
   const { pinBody, pinId } = dataOpenBoardModal;
   const [isLoaded, setIsLoaded] = useState(false);
   const [openModalThreePoints, setOpenModalThreePoints] = useState(false);

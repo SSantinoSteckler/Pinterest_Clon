@@ -33,11 +33,8 @@ const useSearchHome = ({ getHomePins }: InterfaceUseSearch) => {
 
   const handleSearchHome = async () => {
     resetPage();
-    if (getHomePins && page === 1) {
-      if (pathname === '/') {
-        await getHomePins(page, limit);
-      }
-      return;
+    if (getHomePins && pathname === '/') {
+      await getHomePins(1, limit);
     }
   };
 

@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation';
 import { PinInterface } from '../domain/types/pins-structure';
 import { PinBodyControls } from './PinBodyControls';
 import { AdultContentPreview } from './AdultContentPreview';
@@ -11,34 +10,12 @@ interface Props {
 }
 
 export const PinBody = ({ elem }: Props) => {
-  const router = useRouter();
   const {
-    closeMobilePinController,
     mobileControllerPinID,
     mobileControllerBtnCenterIsHovered,
   } = useAppsStore();
   const { width } = useGetScreenSize();
-  let pinId = String(elem.pin_id).trim();
-
-  const handleClick = () => {
-    closeMobilePinController();
-    const fetchData = async () => {
-      try {
-        if (!pinId.startsWith('http')) {
-          pinId = `/${pinId}`;
-        }
-
-        if (pinId.includes('pin')) {
-          router.push(pinId);
-        } else {
-          router.push(`/pin/${pinId}`);
-        }
-      } catch (error) {
-        return null;
-      }
-    };
-    fetchData();
-  };
+  const pinId = String(elem.pin_id).trim();
 
   return (
     <article className={` card-top relative inline-block`}>
@@ -60,7 +37,6 @@ export const PinBody = ({ elem }: Props) => {
               : ''
           }`}
           alt={elem.alt_text}
-          onClick={handleClick}
         />
       </MobileSavePinButtonsController>
       {!elem.adult_content && width > 768 && <PinBodyControls elem={elem} />}

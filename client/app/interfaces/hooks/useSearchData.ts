@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useGetLimit } from '../../hooks/useGetLimit';
 
-const useSearchData = () => {
-  const limit = 25;
+const useSearchData = ({ autoFetch = false }: { autoFetch?: boolean } = {}) => {
   const pinsLimit = useGetLimit({
     parentPadding: 16,
     elementMaxWidth: 236,
@@ -39,26 +38,32 @@ const useSearchData = () => {
 
   const searchParams = useSearchParams();
   const query = searchParams.get('query') ?? '';
+  const [isSearching, setIsSearching] = useState(autoFetch && Boolean(query));
 
   useEffect(() => {
-    if (!value.length) {
-      updateDataSearch('value', query);
-      if (filterState === 'tableros') {
-        searchBoards({ value: query, page: page, limit: boardsLimit });
-        return;
-      }
-
-      if (filterState === 'pines') {
-        getSearchPins(query, page, pinsLimit);
-        return;
-      }
-
-      if (filterState === 'perfiles') {
-        searchUsers({ value: query, page: page, limit: 25 });
-        return;
-      }
+    if (!autoFetch || !query) {
+      setIsSearching(false);
+      return;
     }
-  }, [query]);
+    let active = true;
+    setIsSearching(true);
+    updateDataSearch('value', query);
+    resetPage();
+    let request: Promise<void>;
+    if (filterState === 'tableros') {
+      request = searchBoards({ value: query, page: 1, limit: boardsLimit });
+    } else if (filterState === 'pines') {
+      request = getSearchPins(query, 1, pinsLimit);
+    } else if (filterState === 'perfiles') {
+      request = searchUsers({ value: query, page: 1, limit: 25 });
+    } else {
+      request = Promise.resolve();
+    }
+    void request.catch(console.error).finally(() => {
+      if (active) setIsSearching(false);
+    });
+    return () => { active = false; };
+  }, [autoFetch, query, filterState]);
 
   const executeSearchScroll = () => {
     if (page === 1 || !value.length) return;
@@ -79,35 +84,21 @@ const useSearchData = () => {
     }
   };
 
-  const handleSearch = async (query: string) => {
-    localStorage.setItem('searchInputValue', query);
+  const handleSearch = (query: string) => {
+    const searchTerm = query.trim();
+    if (!searchTerm) return;
+    localStorage.setItem('searchInputValue', searchTerm);
     resetPage();
     clearSearchResults();
-    updateDataSearch('value', query);
-    updateValueSearchInput(value);
-
-    if (filterState === 'tableros') {
-      await searchBoards({ value: query, page: 1, limit: boardsLimit });
-      router.push(`/search?query=${query}`);
-      return;
-    }
-
-    if (filterState === 'pines') {
-      await getSearchPins(query, 1, pinsLimit);
-      router.push(`/search?query=${query}`);
-      return;
-    }
-
-    if (filterState === 'perfiles') {
-      await searchUsers({ value: value, page: 1, limit: limit });
-      router.push(`/search?query=${query}`);
-      return;
-    }
+    updateDataSearch('value', searchTerm);
+    updateValueSearchInput(searchTerm);
+    router.push(`/search?query=${encodeURIComponent(searchTerm)}`);
   };
 
   return {
     handleSearch,
     executeSearchScroll,
+    isSearching,
   };
 };
 

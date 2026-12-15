@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useAppsStore } from '../infrastructure/stores/useAppStore';
 import Loader from '../interfaces/components/Basic/Loader';
 import AvatarUser from '../interfaces/layout/Header/Avatar/AvatarUser';
@@ -41,38 +41,34 @@ export default function UserProfile({ params }: Props) {
   } = useAppsStore();
 
   const { username }: { username: string } = params;
+  const previousFollowing = useRef(isFollowing);
 
   useEffect(() => {
-    getSavePins(username, 1, 10);
-    getUserBoards({ username, page: 1, limit: 100 });
-  }, [username]);
-
-  useEffect(() => {
-    const updateFollowingStatus = async () => {
-      if (!dataSearchUserProfile?.id) return;
-
-      await getSearchUserProfile(username);
-    };
-
-    updateFollowingStatus();
+    if (previousFollowing.current === isFollowing) return;
+    previousFollowing.current = isFollowing;
+    void getSearchUserProfile(username).catch(console.error);
   }, [isFollowing]);
 
   useEffect(() => {
+    let active = true;
     const fetchData = async () => {
       setLoading(true);
-
-      if (!dataSearchUserProfile.id) {
-        if (username) {
-          await getSearchUserProfile(username);
-        }
+      try {
+        await getSearchUserProfile(username);
+        void Promise.allSettled([
+          getCreatedPins(username, 1, 10, true),
+          getSavePins(username, 1, 10, true),
+          getUserBoards({ username, page: 1, limit: 100 }),
+        ]);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (active) setLoading(false);
       }
-
-      await getCreatedPins(username, 1, 10, true);
-
-      setLoading(false);
     };
 
-    fetchData();
+    void fetchData();
+    return () => { active = false; };
   }, [username]);
 
   const handleScroll = useCallback(async () => {

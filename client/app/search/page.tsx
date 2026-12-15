@@ -25,35 +25,33 @@ const Search = () => {
     page,
   } = useAppsStore();
 
-  const [loading, setLoading] = useState(true);
   const [valueErrorSearch, setValueErrorSearch] = useState(value);
   const searchParams = useSearchParams();
   const queryValue: string | null = searchParams.get('query');
-  const { handleScroll, lastScrollTop } = useInfiniteScroll();
-  const { executeSearchScroll } = useSearchData();
+  const { handleScroll } = useInfiniteScroll();
+  const { executeSearchScroll, isSearching } = useSearchData({ autoFetch: true });
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollTop]);
+  }, [handleScroll]);
 
   useEffect(() => {
     if (queryValue) setValueErrorSearch(queryValue);
   }, [queryValue]);
 
   useEffect(() => {
-    getCategoriesPin();
-    setLoading(false);
+    void getCategoriesPin();
   }, []);
 
   useEffect(() => {
-    if (page === 1 || loading) return;
+    if (page === 1 || isSearching) return;
     executeSearchScroll();
   }, [page]);
 
-  if (loading) {
+  if (isSearching) {
     return (
-      <section className='w-full flex justify-center '>
+      <section className='w-full min-h-[50vh] flex items-center justify-center'>
         <Loader />
       </section>
     );
@@ -75,7 +73,7 @@ const Search = () => {
                   ))}
                 </Masonry>
               ) : (
-                !loading && (
+                !isSearching && (
                   <EmptyMsg searchValue={valueErrorSearch} type='pin' />
                 )
               ))}
@@ -84,7 +82,7 @@ const Search = () => {
               (searchedBoards.length > 0 ? (
                 <BoardsGrid boards={searchedBoards} />
               ) : (
-                !loading && (
+                !isSearching && (
                   <EmptyMsg searchValue={valueErrorSearch} type='board' />
                 )
               ))}
@@ -93,7 +91,7 @@ const Search = () => {
               (usersProfile.length > 0 ? (
                 <UsersProfileSearchContainer users={usersProfile} />
               ) : (
-                !loading && (
+                !isSearching && (
                   <EmptyMsg searchValue={valueErrorSearch} type='user' />
                 )
               ))}

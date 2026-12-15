@@ -17,6 +17,12 @@ import { getUniqueItems } from '../../libs/getUniqueItems';
 import { postSavePinCase } from '../../application/use-cases/view-pins/postSavePin';
 import { postDeleteCommentCase } from '../../application/use-cases/view-pins/postDeleteComment';
 
+const pinViewRequests = new Map<string, Promise<void>>();
+const similarPinRequests = new Map<string, Promise<void>>();
+const pinCommentRequests = new Map<string, Promise<void>>();
+let currentPinId = '';
+let currentSimilarPinId = '';
+
 export interface PinViewStoreInterface {
   pinData: PinViewInterface;
   getPinView: (id: string) => Promise<void>;
@@ -95,13 +101,15 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
   similarPins: [],
 
   getPinView: async (id: string) => {
-    const response = await getPinViewAdapter(id);
-
-    if (response) {
-      set({
-        pinData: response,
-      });
-    }
+    currentPinId = id;
+    const pending = pinViewRequests.get(id);
+    if (pending) return pending;
+    const request = (async () => {
+      const response = await getPinViewAdapter(id);
+      if (response && currentPinId === id) set({ pinData: response });
+    })().finally(() => { pinViewRequests.delete(id); });
+    pinViewRequests.set(id, request);
+    return request;
   },
 
   postLikeOrUnlike: async (id: string) => {
@@ -123,26 +131,36 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
     }));
   },
   getPinComments: async (id: string, page: number, limit: number) => {
-    const response = await getPinCommentsCase(id, page, limit);
+    const key = `${id}:${page}:${limit}`;
+    const pending = pinCommentRequests.get(key);
+    if (pending) return pending;
+    const request = (async () => {
+      const response = await getPinCommentsCase(id, page, limit);
+      if (currentPinId !== id) return;
 
-    if (response && response.comments.length > 0) {
-      set((state) => {
-        const existingCommentIds = new Set(
-          state.commentsState.comments.map((c) => c.id)
-        );
+      if (response && response.comments.length > 0) {
+        set((state) => {
+          const existingCommentIds = new Set(
+            state.commentsState.comments.map((c) => c.id)
+          );
 
-        const newComments = response.comments.filter(
-          (comment) => !existingCommentIds.has(comment.id)
-        );
+          const newComments = response.comments.filter(
+            (comment) => !existingCommentIds.has(comment.id)
+          );
 
-        return {
-          commentsState: {
-            ...state.commentsState,
-            comments: [...state.commentsState.comments, ...newComments],
-          },
-        };
-      });
-    }
+          return {
+            commentsState: {
+              ...state.commentsState,
+              comments: [...state.commentsState.comments, ...newComments],
+            },
+          };
+        });
+      }
+    })().finally(() => {
+      pinCommentRequests.delete(key);
+    });
+    pinCommentRequests.set(key, request);
+    return request;
   },
 
   resetComments: () => {
@@ -202,17 +220,23 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
   },
 
   getSimilarPins: async (id: string, page: number, limit: number) => {
-    const response = await getSimilarPinsCase(id, page, limit);
-
-    if (response) {
-      const { similarPins } = get();
-
-      const newPins = getUniqueItems(response, similarPins, 'pin_id');
-
-      set({
-        similarPins: [...similarPins, ...newPins],
-      });
+    const key = `${id}:${page}`;
+    if (page === 1 && currentSimilarPinId !== id) {
+      currentSimilarPinId = id;
+      set({ similarPins: [] });
     }
+    const pending = similarPinRequests.get(key);
+    if (pending) return pending;
+    const request = (async () => {
+      const response = await getSimilarPinsCase(id, page, limit);
+      if (response && currentSimilarPinId === id) {
+        const existingPins = page === 1 ? [] : get().similarPins;
+        const newPins = getUniqueItems(response, existingPins, 'pin_id');
+        set({ similarPins: [...existingPins, ...newPins] });
+      }
+    })().finally(() => { similarPinRequests.delete(key); });
+    similarPinRequests.set(key, request);
+    return request;
   },
 
   updateDataOpenBoardModal: (pinId: string, pinBody?: string) => {

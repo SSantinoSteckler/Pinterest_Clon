@@ -6,19 +6,10 @@ import 'swiper/css/pagination';
 import { useAppsStore } from '../infrastructure/stores/useAppStore';
 import CategorySlide from './CategorySlide';
 import { ArrowLeftIcon } from '../components/icons/ArrowLeftIcon';
-import { useState, useEffect } from 'react';
 import { CategorySlideSkeleton } from '../skeletons/CategorySlideSkeleton';
 
 const CardCategorySlider = () => {
-  const { categoriesPin } = useAppsStore();
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timeout);
-  }, []);
+  const { categoriesPin, categoriesLoaded } = useAppsStore();
 
   const generateDarkColor = (index: number) => {
     const darkColors = ['#1A202C', '#2C3E50', '#2A2A72', '#3E2C41', '#4B5563'];
@@ -46,7 +37,7 @@ const CardCategorySlider = () => {
           enabled: true,
         }}
       >
-        {isLoading
+        {!categoriesLoaded
           ? Array.from({ length: 18 }).map((_, index) => (
               <SwiperSlide key={index} className='!w-auto'>
                 <CategorySlideSkeleton />

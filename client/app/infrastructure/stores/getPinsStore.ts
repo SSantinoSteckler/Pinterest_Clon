@@ -10,6 +10,10 @@ import { getPinSearchCategoriesCase } from '../../application/use-cases/home/get
 import { getUniqueItems } from '../../libs/getUniqueItems';
 import { usePathname } from 'next/navigation';
 
+let suggestionsRequest: Promise<void> | null = null;
+const homePinRequests = new Map<string, Promise<void>>();
+let latestSearchTerm = '';
+
 export interface homePinsStoreInterface {
   homePins: PinInterface[];
   prevCategory: string;
@@ -76,33 +80,46 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
   noMoreCategoryPins: false,
 
   getHomePins: async (page: number, limit: number) => {
+    const key = `${page}:${limit}`;
+    const pending = homePinRequests.get(key);
+    if (pending) return pending;
     const { homePins } = get();
+    const existingPins = page === 1 ? [] : homePins;
 
     if (homePins.length > 0 && page > 1 && get().noMoreHomePins) {
       // console.log('No hay más pins para cargar.');
       return;
     }
 
-    const response = await getHomePinsCase(page, limit);
+    const request = (async () => {
+      const response = await getHomePinsCase(page, limit);
 
-    if (Array.isArray(response) && response.length > 0) {
-      const uniqueHomePins = getUniqueItems(response, homePins, 'pin_id');
+      if (Array.isArray(response) && response.length > 0) {
+        const uniqueHomePins = getUniqueItems(response, existingPins, 'pin_id');
 
-      if (uniqueHomePins.length > 0) {
-        set({
-          homePins: [...homePins, ...uniqueHomePins],
-          noMoreHomePins: false,
-        });
+        if (uniqueHomePins.length > 0) {
+          set({
+            homePins: [...existingPins, ...uniqueHomePins],
+            noMoreHomePins: false,
+          });
+        } else {
+          set({ noMoreHomePins: true });
+        }
       } else {
-        set({ noMoreHomePins: true });
+        set({ homePins: existingPins, noMoreHomePins: true });
       }
-    } else {
-      set({ noMoreHomePins: true });
-    }
+    })().finally(() => {
+      homePinRequests.delete(key);
+    });
+    homePinRequests.set(key, request);
+    return request;
   },
 
   getSearchPins: async (value: string, page: number, limit: number) => {
+    if (page === 1) latestSearchTerm = value;
+    if (page > 1 && value !== latestSearchTerm) return;
     const { searchPins, noMoreSearchPins } = get();
+    const existingPins = page === 1 ? [] : searchPins;
 
     if (page === 1) {
       set({ noMoreSearchPins: false });
@@ -115,16 +132,17 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
 
     try {
       const response = await getSearchPinsCase(value, page, limit);
+      if (value !== latestSearchTerm) return;
 
       if (Array.isArray(response) && response.length > 0) {
-        const uniqueSearchPins = getUniqueItems(response, searchPins, 'pin_id');
+        const uniqueSearchPins = getUniqueItems(response, existingPins, 'pin_id');
 
         if (uniqueSearchPins.length > 0) {
           set({
             searchPins:
               page === 1
                 ? uniqueSearchPins
-                : [...searchPins, ...uniqueSearchPins],
+                : [...existingPins, ...uniqueSearchPins],
             noMoreSearchPins: false,
           });
         } else {
@@ -132,12 +150,12 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
           // console.log('No hay más resultados para esta búsqueda.');
         }
       } else {
-        set({ noMoreSearchPins: true });
+        set({ searchPins: existingPins, noMoreSearchPins: true });
         // console.log('No hay más resultados disponibles.');
       }
     } catch (error) {
       // console.error('Error en la búsqueda de pines:', error);
-      set({ noMoreSearchPins: true });
+      if (value === latestSearchTerm) set({ noMoreSearchPins: true });
     }
   },
 
@@ -191,13 +209,17 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
   },
 
   getSuggestions: async () => {
-    const response = await getSuggestionsCase();
-
-    const shuffledArraySuggestions = response.sort(() => Math.random() - 0.5);
-
-    set({
-      suggestions: shuffledArraySuggestions,
-    });
+    if (get().suggestions.length > 0) return;
+    if (suggestionsRequest) return suggestionsRequest;
+    suggestionsRequest = (async () => {
+      try {
+        const response = await getSuggestionsCase();
+        set({ suggestions: [...response].sort(() => Math.random() - 0.5) });
+      } catch (error) {
+        console.error('Cannot load search suggestions', error);
+      }
+    })().finally(() => { suggestionsRequest = null; });
+    return suggestionsRequest;
   },
 
   updateDataSearch: async (

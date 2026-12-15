@@ -10,26 +10,23 @@ import CardCategory from './CardCategory';
 import { FullDate } from '../components/Basic/FullDate';
 
 export default function Explore() {
-  const [loading, setLoading] = useState(true);
-
-  const { categoriesPin, getCategoriesPin, updateDataSearch, t, userLang } =
+  const { categoriesPin, categoriesLoaded, getCategoriesPin, updateDataSearch, t, userLang } =
     useAppsStore();
   const limit = 25;
 
   const categories = useMemo(
-    () => categoriesPin.sort(() => Math.random() - 0.5).slice(0, 7),
+    () => [...categoriesPin].sort(() => Math.random() - 0.5).slice(0, 7),
     [categoriesPin]
   );
 
   useEffect(() => {
     updateDataSearch('page', 1);
-    getCategoriesPin();
-    setLoading(false);
+    void getCategoriesPin();
   }, []);
 
-  if (loading) {
+  if (!categoriesLoaded) {
     return (
-      <section className='w-full flex justify-center '>
+      <section className='w-full min-h-[50vh] flex items-center justify-center'>
         <Loader />
       </section>
     );

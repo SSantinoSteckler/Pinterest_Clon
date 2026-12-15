@@ -22,6 +22,8 @@ import { patchAvatarCase } from '../../application/use-cases/user-edit/patchAvat
 import { deleteAvatarCase } from '../../application/use-cases/user-edit/deleteAvatar';
 import { TLang } from '../../global-interfaces/global-interfaces';
 
+let userSessionRequest: Promise<void> | null = null;
+
 export interface UserAccountInterface {
   getUserAccountManagement: () => Promise<void>;
   userAccountManagment: UserDataAccountEdit | null;
@@ -99,20 +101,20 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
   },
 
   getDataUserLogged: async () => {
-    const response = await getUserLoggedCase();
-
-    if (response) {
-      set({
-        isAuth: true,
-        userPublicData: response,
-        userLang: response.lang,
-      });
-    } else {
-      set({
-        isAuth: false,
-        userPublicData: null,
-      });
-    }
+    if (userSessionRequest) return userSessionRequest;
+    userSessionRequest = (async () => {
+      const response = await getUserLoggedCase();
+      if (response) {
+        set({
+          isAuth: true,
+          userPublicData: response,
+          userLang: response.lang,
+        });
+      } else {
+        set({ isAuth: false, userPublicData: null });
+      }
+    })().finally(() => { userSessionRequest = null; });
+    return userSessionRequest;
   },
   getUserAccountManagement: async () => {
     const response = await getUserAccountManagementCase();

@@ -12,6 +12,8 @@ import {
 } from '../../domain/types/pins-structure';
 import { StateCreator } from 'zustand';
 
+let categoriesRequest: Promise<void> | null = null;
+
 export interface CreatePinsStoreInterface {
   imagePreview: string | null;
   setImagePreview: (image: string | null) => void;
@@ -22,6 +24,7 @@ export interface CreatePinsStoreInterface {
     value: string | boolean | undefined | File
   ) => void;
   categoriesPin: CategoriesPin[];
+  categoriesLoaded: boolean;
   getCategoriesPin: () => Promise<void>;
   updateStateTopicPin: (value: string[]) => void;
   previousPin: PreviousPin[];
@@ -49,13 +52,8 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
     id: '',
   },
 
-  categoriesPin: [
-    {
-      name: '',
-      id: '',
-      poster: '',
-    },
-  ],
+  categoriesPin: [],
+  categoriesLoaded: false,
 
   previousPin: [
     {
@@ -115,11 +113,19 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
   },
 
   getCategoriesPin: async () => {
-    const response = await getCategoriesPinsCase();
-
-    set({
-      categoriesPin: response,
-    });
+    if (get().categoriesPin.length > 0) return;
+    if (categoriesRequest) return categoriesRequest;
+    categoriesRequest = (async () => {
+      try {
+        const response = await getCategoriesPinsCase();
+        set({ categoriesPin: response });
+      } catch (error) {
+        console.error('Cannot load categories', error);
+      } finally {
+        set({ categoriesLoaded: true });
+      }
+    })().finally(() => { categoriesRequest = null; });
+    return categoriesRequest;
   },
   getPreviousPins: async () => {
     const response = await getPreviousPinsCase();

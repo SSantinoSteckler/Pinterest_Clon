@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Roboto, Poppins, Inter } from 'next/font/google';
 import { Header } from './interfaces/layout/Header/Header';
 import './globals.css';
@@ -21,6 +21,8 @@ import { MobileController } from './home-page-components/MobileController';
 import { useGetScreenSize } from './hooks/useGetScreenSize';
 import { MobileControllerSharePinModal } from './home-page-components/MobileControllerSharePinModal';
 import { MobileControllerBoardsListModal } from './home-page-components/MobileControllerBoardsListModal';
+import Loader from './interfaces/components/Basic/Loader';
+import { shallow } from 'zustand/shallow';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -40,7 +42,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const {
-    userPublicData,
     toastNotificationContent,
     isOpenMenuAsideSettingsResponsive,
     isAuth,
@@ -54,7 +55,21 @@ export default function RootLayout({
     mobileSavePinControllerIsActive,
     mobileControllerSharePinModal,
     mobileControllerBoardsListModalIsOpen,
-  } = useAppsStore();
+  } = useAppsStore((state) => ({
+    toastNotificationContent: state.toastNotificationContent,
+    isOpenMenuAsideSettingsResponsive: state.isOpenMenuAsideSettingsResponsive,
+    isAuth: state.isAuth,
+    dynamicModalIsOpen: state.dynamicModalIsOpen,
+    userLang: state.userLang,
+    getTranslation: state.getTranslation,
+    isPinMoreOptionModalOpen: state.isPinMoreOptionModalOpen,
+    shareBoardModalIsOpen: state.shareBoardModalIsOpen,
+    boardMoreOptionsModalIsOpen: state.boardMoreOptionsModalIsOpen,
+    adultContentModalIsOpen: state.adultContentModalIsOpen,
+    mobileSavePinControllerIsActive: state.mobileSavePinControllerIsActive,
+    mobileControllerSharePinModal: state.mobileControllerSharePinModal,
+    mobileControllerBoardsListModalIsOpen: state.mobileControllerBoardsListModalIsOpen,
+  }), shallow);
   const { width } = useGetScreenSize();
 
   const pathname = usePathname();
@@ -74,29 +89,13 @@ export default function RootLayout({
 
   const routeCreatePin = ['/create-pin'];
 
-  const [isHeaderLoaded, setIsHeaderLoaded] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const handleHeaderLoaded = () => {
-    setIsHeaderLoaded(true);
-  };
-
   useEffect(() => {
     getTranslation(userLang);
   }, [userLang]);
 
   useEffect(() => {
-    if (userPublicData) {
-      setIsLoading(false);
-    }
-  }, [userPublicData]);
-
-  useEffect(() => {
     changeDocTitle('PinterestClon');
   }, [pathname]);
-
-  if (isLoading) {
-    return null;
-  }
 
   return (
     <html lang='en'>
@@ -111,12 +110,14 @@ export default function RootLayout({
         {!routesWithoutHeader.includes(pathname) && <Header />}
         <DataDevs />
 
-        <main className={`flex pt-16 relative overflow-x-hidden`}>
+        <main className='flex w-full min-w-0 min-h-[calc(100dvh-64px)] relative overflow-x-hidden'>
           {isAuth && routesWithoutAside.includes(pathname) && <AsideConfig />}
           {routesWithoutAsideInfoClon.includes(pathname) && (
             <AsideSettingsInfoClon />
           )}
-          {children}
+          <Suspense fallback={<section className='w-full min-h-[50vh] flex items-center justify-center'><Loader /></section>}>
+            {children}
+          </Suspense>
           {toastNotificationContent?.status && (
             <ToastNotification
               key={`${toastNotificationContent.status}:${toastNotificationContent.type}:${toastNotificationContent.action}`}
