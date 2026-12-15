@@ -752,7 +752,6 @@ interface AboutUs {
   'our-philosophy': Philosophy;
   santino: TeamMember;
   agustin: TeamMember;
-  'whats-next': WhatsNext;
 }
 
 interface Philosophy {
@@ -763,12 +762,6 @@ interface Philosophy {
 interface TeamMember {
   title: string;
   subtitle: string;
-  quot: string;
-}
-
-interface WhatsNext {
-  title: string;
-  description: string;
 }
 
 export interface Translations {

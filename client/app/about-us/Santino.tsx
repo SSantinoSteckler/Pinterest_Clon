@@ -40,17 +40,6 @@ const Santino = () => {
           <FaLinkedin size={24} />
         </a>
       </div>
-
-      <blockquote className='mt-4 text-gray-500 dark:text-gray-400 italic text-sm max-w-[450px] mx-auto'>
-        &quot;
-        {t?.['about-us'].santino.quot ||
-          `Desarrollar el frontend de este proyecto fue un desafío
-        increíble. Aprender a estructurar la UI con eficiencia, aplicar
-        una nueva arquitectura y a optimizar la experiencia del usuario. Fue una
-        gran oportunidad para reforzar mis conocimientos en React, Next.js y
-        Tailwind CSS.`}
-        &quot;
-      </blockquote>
     </div>
   );
 };

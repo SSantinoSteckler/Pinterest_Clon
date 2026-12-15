@@ -892,17 +892,11 @@
     },
     "santino": {
       "title": "Lucas Santino Steckler",
-      "subtitle": "Frontend Developer",
-      "quot": "Developing the frontend of this project was an incredible challenge. Learning to structure the UI efficiently, apply a new architecture, and optimize the user experience. It was a great opportunity to reinforce my knowledge in React, Next.js, and Tailwind CSS."
+      "subtitle": "Frontend Developer"
     },
     "agustin": {
       "title": "Agustín Franco Gil",
-      "subtitle": "Backend/Frontend Developer",
-      "quot": "This project was very important to me because it allowed me to put into practice everything I learned in Backend, Frontend, and Figma. I feel it was a risky step, but all the effort was worth it as it helped me realize what I am capable of."
-    },
-    "whats-next": {
-      "title": "What's Next?",
-      "description": "A stage of our lives is closed, so we have to move forward with new projects that challenge us. This clone will be updated periodically with the aim of adding functionalities that bring it closer to the original product. But our main focus will be the development of our first mobile app and other emerging projects, which will be more ambitious and unique."
+      "subtitle": "Backend/Frontend Developer"
     }
   },
   "required": "Required",

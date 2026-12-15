@@ -39,15 +39,6 @@ const Agustin = () => {
           <FaLinkedin size={24} />
         </a>
       </div>
-      <blockquote className='mt-4 text-gray-500 dark:text-gray-400 italic text-sm max-w-[450px] mx-auto'>
-        &quot;
-        {t?.['about-us'].agustin.quot ||
-          `Este proyecto fue muy importante para mí porque gracias a él pude
-        poner en práctica todo lo aprendido en Backend, Frontend y Figma. Siento
-        que fué un paso arriesgado pero que todo el esfuerzo valió la pena ya
-        que me ayudo a darme cuenta de lo que soy capaz.`}
-        &quot;
-      </blockquote>
     </div>
   );
 };
