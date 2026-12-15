@@ -19,7 +19,7 @@ test('Google authorization uses the frontend callback, state and PKCE', () => {
   const { url, state, verifier } = createGoogleAuthorization();
   const authorization = new URL(url);
 
-  assert.equal(googleCallbackUrl(), 'http://localhost:3000/pinterest-clon-api/auth/google/callback');
+  assert.equal(googleCallbackUrl(), 'http://localhost:3000/api/auth/callback/google');
   assert.equal(authorization.searchParams.get('redirect_uri'), googleCallbackUrl());
   assert.equal(authorization.searchParams.get('state'), state);
   assert.equal(authorization.searchParams.get('scope'), 'openid email profile');

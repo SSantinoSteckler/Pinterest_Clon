@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { FRONTEND_ORIGIN, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } from '../config.js';
 
-const callbackPath = '/pinterest-clon-api/auth/google/callback';
+const callbackPath = '/api/auth/callback/google';
 
 export const googleOAuthIsConfigured = () =>
   Boolean(FRONTEND_ORIGIN && GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET);

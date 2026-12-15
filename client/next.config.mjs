@@ -4,6 +4,10 @@ const nextConfig = {
     const apiOrigin = process.env.API_ORIGIN || 'http://localhost:1234';
     return [
       {
+        source: '/api/auth/callback/google',
+        destination: `${apiOrigin}/pinterest-clon-api/auth/google/callback`,
+      },
+      {
         source: '/pinterest-clon-api/:path*',
         destination: `${apiOrigin}/pinterest-clon-api/:path*`,
       },

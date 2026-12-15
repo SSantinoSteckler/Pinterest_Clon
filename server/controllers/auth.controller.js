@@ -34,14 +34,14 @@ const googleCookieOptions = {
   httpOnly: true,
   sameSite: 'lax',
   secure: NODE_ENV === 'production',
-  path: '/pinterest-clon-api/auth/google',
+  path: '/api/auth/callback/google',
   maxAge: 10 * 60 * 1000,
 };
 const googleCookieClearOptions = {
   httpOnly: true,
   sameSite: 'lax',
   secure: NODE_ENV === 'production',
-  path: '/pinterest-clon-api/auth/google',
+  path: '/api/auth/callback/google',
 };
 
 const googleErrorUrl = (reason) =>
