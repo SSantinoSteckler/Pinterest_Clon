@@ -1,6 +1,6 @@
 'use client';
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useState, useCallback, useRef } from 'react';
 import ButtonStyled from '../../interfaces/components/Basic/ButtonStyled';
 import PinCard from './PinCard';
 import Loader from '../../interfaces/components/Basic/Loader';
@@ -25,18 +25,38 @@ const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
   } = useAppsStore();
 
   const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
+  const [similarReady, setSimilarReady] = useState(false);
+  const [hasMoreSimilar, setHasMoreSimilar] = useState(false);
   const [page, setPage] = useState(1);
+  const loadingMoreRef = useRef(false);
+  const currentIdRef = useRef(params.id);
   const router = useRouter();
   const { id } = params;
+  currentIdRef.current = id;
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id, loading]);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setSimilarReady(false);
+    setHasMoreSimilar(false);
+    setPage(1);
+    loadingMoreRef.current = false;
     const fetchData = async () => {
       try {
         if (!id) return;
-        void Promise.allSettled([getCategoriesPin(), getSimilarPins(id, 1, 10)]);
+        void getCategoriesPin().catch((error) => console.error(error));
+        void getSimilarPins(id, 1, 10)
+          .then((count) => {
+            if (active) setHasMoreSimilar(count === 10);
+          })
+          .catch((error) => console.error(error))
+          .finally(() => {
+            if (active) setSimilarReady(true);
+          });
         await getPinView(id);
       } catch (error) {
         console.error(error);
@@ -58,21 +78,26 @@ const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
   };
 
   const handleScroll = useCallback(async () => {
-    if (
-      window.innerHeight + document.documentElement.scrollTop >=
-      document.documentElement.offsetHeight - 100
-    ) {
-      if (!loadingMore) {
-        setLoadingMore(true);
-        const nextPage = page + 1;
+    if (loading || !similarReady || !hasMoreSimilar || !id ||
+      pinData.id !== id || loadingMoreRef.current) return;
+    if (window.innerHeight + window.scrollY <
+      document.documentElement.scrollHeight - 100) return;
+
+    loadingMoreRef.current = true;
+    try {
+      const nextPage = page + 1;
+      const count = await getSimilarPins(id, nextPage, 10);
+      if (currentIdRef.current === id) {
         setPage(nextPage);
-        if (id) {
-          await getSimilarPins(id, nextPage, 10);
-        }
-        setLoadingMore(false);
+        setHasMoreSimilar(count === 10);
       }
+    } catch (error) {
+      console.error(error);
+      if (currentIdRef.current === id) setHasMoreSimilar(false);
+    } finally {
+      if (currentIdRef.current === id) loadingMoreRef.current = false;
     }
-  }, [loadingMore, page, id]);
+  }, [loading, similarReady, hasMoreSimilar, page, id, pinData.id, getSimilarPins]);
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll);

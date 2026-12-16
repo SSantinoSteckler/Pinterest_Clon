@@ -20,7 +20,7 @@ import { StateCreator } from 'zustand';
 import { getUniqueItems } from '../../libs/getUniqueItems';
 
 const pinViewRequests = new Map<string, Promise<void>>();
-const similarPinRequests = new Map<string, Promise<void>>();
+const similarPinRequests = new Map<string, Promise<number>>();
 const pinCommentRequests = new Map<string, Promise<void>>();
 let currentPinId = '';
 let currentSimilarPinId = '';
@@ -39,7 +39,7 @@ export interface PinViewStoreInterface {
   updateFrontComment: (comment: any) => void;
   postToggleLikeComment: (id: string) => Promise<void>;
   similarPins: PinSimilarInterface[];
-  getSimilarPins: (id: string, page: number, limit: number) => Promise<void>;
+  getSimilarPins: (id: string, page: number, limit: number) => Promise<number>;
   dataOpenBoardModal: IDataOpenBoardModal;
   updateDataOpenBoardModal: (pinId: string, pinBody?: string) => void;
   postSavePin: (data: string) => Promise<void>;
@@ -235,7 +235,9 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
         const existingPins = page === 1 ? [] : get().similarPins;
         const newPins = getUniqueItems(response, existingPins, 'pin_id');
         set({ similarPins: [...existingPins, ...newPins] });
+        return response.length;
       }
+      return 0;
     })().finally(() => { similarPinRequests.delete(key); });
     similarPinRequests.set(key, request);
     return request;
