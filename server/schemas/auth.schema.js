@@ -139,6 +139,21 @@ export const registerSchema = z.object({
     .trim(),
 });
 
+export const googleProfileSchema = z.object({
+  birthdate: z.string().regex(dateRegexp).refine((date) => {
+    const today = new Date();
+    const latest = new Date(Date.UTC(
+      today.getUTCFullYear() - 13,
+      today.getUTCMonth(),
+      today.getUTCDate()
+    )).toISOString().slice(0, 10);
+    return date <= latest;
+  }, { message: 'You must be at least 13 years old.' }),
+  genderId: z.string().uuid(),
+  countryId: z.string().uuid(),
+  langId: z.string().uuid(),
+});
+
 export const loginSchema = z.object({
   emailAddress: z
     .string({

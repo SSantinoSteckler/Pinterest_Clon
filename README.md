@@ -53,7 +53,7 @@ Google login and registration use the existing Express session and PostgreSQL us
 2. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `server/.env`, and keep `FRONTEND_ORIGIN=http://localhost:3000`. Restart the API.
 3. For the deployed app, add `https://YOUR_FRONTEND_DOMAIN/api/auth/callback/google` as another authorized redirect URI in the same Google OAuth client. Set `FRONTEND_ORIGIN=https://YOUR_FRONTEND_DOMAIN` and the two Google credentials in the server project on Vercel. Use a stable frontend domain; each different preview domain needs its own authorized redirect URI.
 
-The Google callback goes through the frontend domain and Next.js API rewrite. Keep the client secret on the server only. New Google accounts have no password, birthdate, gender, or country until the user supplies those details in account settings. An existing Gmail or Google Workspace account with the same verified email is linked to its Google identity and retains its pins and boards. For another email domain, an existing account must keep using its password; Google does not guarantee ongoing ownership of third-party email addresses.
+The Google callback goes through the frontend domain and Next.js API rewrite. Keep the client secret on the server only. New Google accounts are redirected to `/auth/complete-profile` to provide birthdate, gender, country, and language before using the app. An existing Gmail or Google Workspace account with the same verified email is linked to its Google identity and retains its pins and boards. For another email domain, an existing account must keep using its password; Google does not guarantee ongoing ownership of third-party email addresses.
 
 ## Deploy on Vercel
 

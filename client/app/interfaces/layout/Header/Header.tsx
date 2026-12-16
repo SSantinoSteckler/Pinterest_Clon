@@ -8,7 +8,7 @@ import { useAppsStore } from '../../../infrastructure/stores/useAppStore';
 import AvatarUser from './Avatar/AvatarUser';
 import LinkNavigate from './Nav/LinkNavigate';
 import { FaBars, FaBarsStaggered, FaXmark, FaInfo } from 'react-icons/fa6';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import CardCategorySlider from '../../../search/CardCategorySlider';
 import ButtonFilter from '../../../search/ButtonFilter';
 import InfoClon from '../../../info-clon/page';
@@ -60,6 +60,7 @@ export const Header = () => {
   const [shadow, setShadow] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const hide = useHideElementWithPathname({
     pathnames: [
       ...routesResponsiveAsideSettings,
@@ -71,6 +72,10 @@ export const Header = () => {
     const fetchData = async () => {
       try {
         await getDataUserLogged();
+        if (useAppsStore.getState().userPublicData?.profile_complete === false) {
+          router.replace('/auth/complete-profile');
+          return;
+        }
         if (useAppsStore.getState().isAuth) {
           void Promise.allSettled([getLastBoard(), getBoardsList()]);
         }
@@ -83,7 +88,7 @@ export const Header = () => {
     };
 
     void fetchData();
-  }, [getDataUserLogged, getLastBoard, getBoardsList]);
+  }, [getDataUserLogged, getLastBoard, getBoardsList, router]);
 
   useEffect(() => {
     if (userPublicData?.username) sessionStorage.setItem('username', userPublicData.username);

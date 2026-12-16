@@ -7,6 +7,7 @@ import {
   resetPasswordSchema,
   recoverAccountSchema,
   checkEmailAddressSchema,
+  googleProfileSchema,
 } from '../schemas/auth.schema.js';
 import { resend } from '../resend.js';
 import { recoverAccountEmail } from '../email.js';
@@ -84,15 +85,31 @@ export default class AuthController {
     try {
       const profile = await getGoogleProfile({ code: req.query.code, verifier });
       const id = await AuthModel.findOrCreateGoogleUser(profile);
+      const profileComplete = await AuthModel.googleProfileIsComplete({ id });
       const accessToken = await createJWT({ id });
       return res
         .cookie('access_token', accessToken, cookieOptions)
-        .redirect(new URL('/', FRONTEND_ORIGIN).toString());
+        .redirect(new URL(profileComplete ? '/' : '/auth/complete-profile', FRONTEND_ORIGIN).toString());
     } catch (error) {
       console.error('Google OAuth callback failed:', error);
       return res.redirect(googleErrorUrl(
         error?.message === 'GOOGLE_EXISTING_EMAIL_NEEDS_PASSWORD' ? 'existing-account' : 'failed'
       ));
+    }
+  }
+
+  static async completeGoogleProfile(req, res) {
+    const parsed = googleProfileSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: 'Invalid profile data.', issues: parsed.error.issues });
+    }
+    try {
+      const updated = await AuthModel.completeGoogleProfile({ id: req.user.id, ...parsed.data });
+      if (!updated) return res.status(403).json({ message: 'Google account required.' });
+      return res.status(200).json({ message: 'Profile complete.' });
+    } catch (error) {
+      console.error('Cannot complete Google profile:', error);
+      return res.status(400).json({ message: 'Cannot save profile data.' });
     }
   }
 

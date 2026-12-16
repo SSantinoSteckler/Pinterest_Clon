@@ -5,6 +5,26 @@ import { createHash } from 'node:crypto';
 import { googleIsAuthoritativeForEmail } from '../libs/google-oauth.js';
 
 export default class AuthModel {
+  static async googleProfileIsComplete({ id }) {
+    const result = await pool.query(
+      `SELECT (birthdate IS NOT NULL AND gender_id IS NOT NULL AND
+        country_id IS NOT NULL AND lang_id IS NOT NULL) AS complete
+       FROM users WHERE id = $1 AND google_sub IS NOT NULL`,
+      [id]
+    );
+    return Boolean(result.rows[0]?.complete);
+  }
+
+  static async completeGoogleProfile({ id, birthdate, genderId, countryId, langId }) {
+    const result = await pool.query(
+      `UPDATE users SET birthdate = $2, gender_id = $3,
+        country_id = $4, lang_id = $5
+       WHERE id = $1 AND google_sub IS NOT NULL RETURNING id`,
+      [id, birthdate, genderId, countryId, langId]
+    );
+    return result.rowCount > 0;
+  }
+
   static async findOrCreateGoogleUser({ sub, email, givenName, familyName, picture, locale, hostedDomain }) {
     const linked = await pool.query('SELECT id FROM users WHERE google_sub = $1', [sub]);
     if (linked.rowCount) return linked.rows[0].id;

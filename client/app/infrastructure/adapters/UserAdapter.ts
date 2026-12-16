@@ -74,6 +74,7 @@ export const fetchUserLoggedAdapter =
 
       if (response) {
         return {
+          profile_complete: response.profile_complete,
           avatar_background: response.avatar_background,
           avatar_letter: response.avatar_letter,
           avatar_letter_color: response.avatar_letter_color,

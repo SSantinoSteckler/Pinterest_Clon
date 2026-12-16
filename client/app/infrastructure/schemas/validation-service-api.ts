@@ -34,6 +34,7 @@ export const ArrayLanguagesSchema = z.object({
 
 //Data user Schema
 export const UserDataSchema = z.object({
+  profile_complete: z.boolean().optional(),
   account_type: z.enum(['Personal', 'Business']).optional(),
   avatar_background: z.string().optional(),
   avatar_letter: z.string().length(1).optional(),

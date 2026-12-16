@@ -73,7 +73,7 @@ export default function RootLayout({
   const { width } = useGetScreenSize();
 
   const pathname = usePathname();
-  const routesWithoutHeader = ['/recover-password'];
+  const routesWithoutHeader = ['/recover-password', '/auth/complete-profile'];
   const routesWithoutAside = [
     '/edit-user',
     '/privacy-info',

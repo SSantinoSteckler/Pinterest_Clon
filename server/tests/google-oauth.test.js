@@ -8,6 +8,19 @@ process.env.GOOGLE_CLIENT_SECRET = 'test-client-secret';
 
 const { createGoogleAuthorization, getGoogleProfile, googleCallbackUrl, googleIsAuthoritativeForEmail } =
   await import('../libs/google-oauth.js');
+const { googleProfileSchema } = await import('../schemas/auth.schema.js');
+
+test('Google profile completion requires all fields and a valid age', () => {
+  const data = {
+    birthdate: '2000-01-01',
+    genderId: '00000000-0000-4000-8000-000000000003',
+    countryId: '00000000-0000-4000-8000-000000000021',
+    langId: '00000000-0000-4000-8000-000000000011',
+  };
+  assert.equal(googleProfileSchema.safeParse(data).success, true);
+  assert.equal(googleProfileSchema.safeParse({ ...data, countryId: '' }).success, false);
+  assert.equal(googleProfileSchema.safeParse({ ...data, birthdate: '2020-01-01' }).success, false);
+});
 
 test('existing account linking requires a Google-owned email domain', () => {
   assert.equal(googleIsAuthoritativeForEmail({ email: 'person@gmail.com' }), true);

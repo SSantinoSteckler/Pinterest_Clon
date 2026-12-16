@@ -24,6 +24,7 @@ export interface ArrayLanguages {
 }
 
 export interface UserPublicData {
+  profile_complete?: boolean;
   avatar_letter?: string;
   avatar_letter_color?: string;
   avatar_background?: string;
