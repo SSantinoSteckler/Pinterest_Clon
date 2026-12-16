@@ -37,11 +37,13 @@ The frontend data flow is described in [client/ARCHITECTURE.md](client/ARCHITECT
 
 The application has two projects: `client` (Next.js) and `server` (Express). Its PostgreSQL schema, catalog data, and Storage bucket are in `supabase/migrations`. Supabase Storage handles image uploads. Resend handles password recovery emails.
 
-1. Create a Supabase project. Run the SQL files in `supabase/migrations` in filename order using Supabase SQL Editor or the Supabase CLI. If the database is already initialized, run only migrations that have not been applied, including `20261215120000_google_oauth.sql` for Google sign-in. Optionally run `supabase/seed.sql` afterward to populate the public preview with eight sample pins and three boards. The seed is safe to rerun.
+1. Create a Supabase project. Run the SQL files in `supabase/migrations` in filename order using Supabase SQL Editor or the Supabase CLI. If the database is already initialized, run only migrations that have not been applied, including `20261215120000_google_oauth.sql` for Google sign-in.
 2. Copy `server/.env.example` to `server/.env`. Set `DATABASE_URL` to the Supabase Postgres connection string, preferably the **shared transaction pooler** for Vercel. Use the database password from your Supabase project. Keep this URL on the server only. The app uses its own Express authentication, so it does not require a Supabase anon key or Supabase Auth.
 3. Set `SUPABASE_URL` and the server-only `SUPABASE_SECRET_KEY` in `server/.env` for image uploads. Set the JWT and email values there too. Copy `client/.env.example` to `client/.env.local`.
 4. Run `npm ci` in both `server` and `client`.
 5. Start the API with `npm run dev` from `server`, then start the web app with `npm run dev` from `client`.
+
+To populate the portfolio preview, run `node ../supabase/seed-demo.mjs` from `server` after `npm ci`. It creates 24 fictional profiles, 360 pins, 48 boards, comments, likes, saves, and follows. It replaces only the previous demo accounts and can be rerun. Add `--dry-run` to validate with a rolled-back transaction. Add `--reset-all` only when you intend to remove every existing account and its related content before seeding.
 
 The client requests `/pinterest-clon-api` on its own origin. Next.js forwards those requests to `API_ORIGIN`, so login cookies remain on the same browser origin.
 
