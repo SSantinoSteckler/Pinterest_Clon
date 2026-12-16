@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Loader from '../interfaces/components/Basic/Loader';
 import { useAppsStore } from '../infrastructure/stores/useAppStore';
 import { useMemo } from 'react';
@@ -8,11 +8,12 @@ import ButtonStyled from '../interfaces/components/Basic/ButtonStyled';
 import Link from 'next/link';
 import CardCategory from './CardCategory';
 import { FullDate } from '../components/Basic/FullDate';
+import useSearchCategory from '../interfaces/hooks/useSearchCategory';
 
 export default function Explore() {
-  const { categoriesPin, categoriesLoaded, getCategoriesPin, updateDataSearch, t, userLang } =
+  const { categoriesPin, categoriesLoaded, getCategoriesPin, getSearchPinForCategory, updateDataSearch, t, userLang } =
     useAppsStore();
-  const limit = 25;
+  const { handleSearchCategory } = useSearchCategory({ getSearchPinForCategory });
 
   const categories = useMemo(
     () => [...categoriesPin].sort(() => Math.random() - 0.5).slice(0, 7),
@@ -47,7 +48,7 @@ export default function Explore() {
 
           <div className='flex justify-center flex-wrap gap-4'>
             {categories.map((elem) => (
-              <CardCategory key={elem.id} elem={elem} />
+              <CardCategory key={elem.id} elem={elem} onSelect={handleSearchCategory} />
             ))}
           </div>
 
