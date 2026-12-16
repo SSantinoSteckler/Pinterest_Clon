@@ -13,6 +13,7 @@ interface Props {
   className?: string;
   maxWidth?: number;
   setIsHolding?: (isHolding: boolean) => void;
+  onNavigate?: () => void;
 }
 
 export const HoldableLink = ({
@@ -24,6 +25,7 @@ export const HoldableLink = ({
   className,
   maxWidth,
   setIsHolding,
+  onNavigate,
 }: Props) => {
   const { width } = useGetScreenSize();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,13 +78,15 @@ export const HoldableLink = ({
     if (holdTriggeredRef.current) {
       e.preventDefault();
       holdTriggeredRef.current = false;
+      return;
     }
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) onNavigate?.();
   };
 
   return (
     <>
       {maxWidth && maxWidth < width ? (
-        <LinkNavigate href={href} classProps={className}>
+        <LinkNavigate href={href} classProps={className} onClick={onNavigate}>
           {children}
         </LinkNavigate>
       ) : (

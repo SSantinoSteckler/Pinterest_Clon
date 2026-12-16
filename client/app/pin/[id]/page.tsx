@@ -14,7 +14,7 @@ interface PinPreviewPageInterface {
   params: { id?: string };
 }
 
-const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
+const PinPreviewContent = ({ id }: { id?: string }) => {
   const {
     pinData,
     getPinView,
@@ -29,9 +29,8 @@ const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
   const [hasMoreSimilar, setHasMoreSimilar] = useState(false);
   const [page, setPage] = useState(1);
   const loadingMoreRef = useRef(false);
-  const currentIdRef = useRef(params.id);
+  const currentIdRef = useRef(id);
   const router = useRouter();
-  const { id } = params;
   currentIdRef.current = id;
 
   useLayoutEffect(() => {
@@ -139,5 +138,9 @@ const PinPreviewPage = ({ params }: PinPreviewPageInterface) => {
     </section>
   );
 };
+
+const PinPreviewPage = ({ params }: PinPreviewPageInterface) => (
+  <PinPreviewContent key={params.id} id={params.id} />
+);
 
 export default PinPreviewPage;

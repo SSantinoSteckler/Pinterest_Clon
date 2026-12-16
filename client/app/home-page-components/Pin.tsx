@@ -54,7 +54,7 @@ export const Pin = ({ elem, className }: PinProps) => {
       <section className={`${elem.className} ${className} !z-0`}>
         {!isLoaded && elem.username ? (
           elem.pin_id ? (
-            <Link href={`/pin/${elem.pin_id}`} aria-label={elem.title || elem.alt_text || 'Abrir pin'}>
+            <Link href={`/pin/${elem.pin_id}`} aria-label={elem.title || elem.alt_text || 'Abrir pin'} onClick={() => window.scrollTo(0, 0)}>
               <PinSkeleton />
             </Link>
           ) : (

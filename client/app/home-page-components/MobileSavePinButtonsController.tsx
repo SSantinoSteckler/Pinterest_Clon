@@ -68,6 +68,7 @@ export const MobileSavePinButtonsController = ({
         }`}
         maxWidth={768}
         setIsHolding={setMobileControllerUserIsHolding}
+        onNavigate={() => window.scrollTo(0, 0)}
       >
         {children}
       </HoldableLink>
