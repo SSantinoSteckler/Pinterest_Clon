@@ -45,6 +45,8 @@ The application is one Next.js project in `client`. Its API uses the existing Ex
 
 To populate the portfolio preview, run `node --env-file=.env.local ../supabase/seed-demo.mjs` from `client` after `npm ci`. It creates 24 fictional profiles, 360 pins, 48 boards, comments, likes, saves, and follows. It replaces only the previous demo accounts and can be rerun. Add `--dry-run` to validate with a rolled-back transaction. Add `--reset-all` only when you intend to remove every existing account and its related content before seeding.
 
+Then run `node --env-file=.env.local ../supabase/seed-explore.mjs` from `client` to bring every Explore category up to at least 60 pins. This supplemental seed only adds demo accounts and pins; it does not remove existing content. It can be rerun, and also supports `--dry-run`.
+
 The browser requests `/pinterest-clon-api` on its own origin. Next.js routes those requests to the Express API inside the same deployment, so login cookies stay on that origin.
 
 ### Google sign-in

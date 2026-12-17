@@ -26,6 +26,9 @@ const ExploreSearch = ({ params }: Props) => {
     categoriesPin,
     categorySelect,
     categoryPinsData,
+    noMoreCategoryPins,
+    prevCategory,
+    setPage,
     t,
     value,
     getSearchPinForCategory,
@@ -36,6 +39,17 @@ const ExploreSearch = ({ params }: Props) => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollTop]);
+
+  useEffect(() => {
+    if (
+      categoryPinsData.length > 0 &&
+      !noMoreCategoryPins &&
+      prevCategory === categorySelect &&
+      document.documentElement.scrollHeight <= window.innerHeight + 120
+    ) {
+      setPage(1);
+    }
+  }, [categoryPinsData.length, noMoreCategoryPins, prevCategory, categorySelect, setPage]);
 
   const {} = useSearchCategory({
     getSearchPinForCategory: getSearchPinForCategory,
@@ -112,6 +126,11 @@ const ExploreSearch = ({ params }: Props) => {
               <Pin elem={elem} key={elem.pin_id} />
             ))}
           </Masonry>
+          {noMoreCategoryPins && categoryPinsData.length > 0 && (
+            <p className='py-8 text-center text-sm text-gray-600' role='status'>
+              Ya viste todos los pines de esta categoría.
+            </p>
+          )}
         </section>
       )}
     </>
