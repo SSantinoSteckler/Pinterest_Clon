@@ -30,7 +30,7 @@ const AboutUs = () => {
           {t?.['about-us'].description[0] || 'Somos un equipo de'}{' '}
           <strong>
             {t?.['about-us'].description[1] ||
-              'desarrolladores trainee en formación de 18 y 20 años'}
+              'desarrolladores'}
           </strong>
           {t?.['about-us'].description[2] ||
             ', apasionados por la tecnología y comprometidos con ofrecer'}
