@@ -17,6 +17,7 @@ const AvatarUser = ({
         <div className={`${classProps}`}>
           <img
             src={data.avatar}
+            draggable={false}
             className={`bg-gray-500  h-full w-full object-cover rounded-full ${
               !isClickable ? 'hover:cursor-default' : 'hover:cursor-pointer'
             }`}

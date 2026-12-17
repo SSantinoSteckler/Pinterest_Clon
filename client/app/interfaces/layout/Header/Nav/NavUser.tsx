@@ -34,31 +34,34 @@ const NavUser = ({ loginAuth }: NavUserProps) => {
             {isMobileView ? (
               <>
                 <LinkNavigate
-                  classProps={`p-2 rounded-full transition-colors ${
+                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
                     pathname === '/' ? 'active-mobile' : 'hover:bg-slate-200'
                   } `}
                   href={'/'}
+                  ariaLabel='Inicio'
                 >
                   <FaHome size={24} />
                 </LinkNavigate>
                 <LinkNavigate
-                  classProps={`p-2 rounded-full transition-colors ${
+                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
                     pathname === '/explore' ||
                     pathname.startsWith('/searchcategory')
                       ? 'active-mobile'
                       : 'hover:bg-slate-200'
                   }`}
                   href={'/explore'}
+                  ariaLabel='Explorar'
                 >
                   <FaSearch size={24} />
                 </LinkNavigate>
                 <LinkNavigate
-                  classProps={`p-2 rounded-full transition-colors ${
+                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
                     pathname === '/create-pin'
                       ? 'active-mobile'
                       : 'hover:bg-slate-200'
                   }`}
                   href={'/create-pin'}
+                  ariaLabel='Crear pin'
                 >
                   <FaPlus size={24} />
                 </LinkNavigate>
@@ -96,21 +99,23 @@ const NavUser = ({ loginAuth }: NavUserProps) => {
             {isMobileView ? (
               <>
                 <LinkNavigate
-                  classProps={`p-2 rounded-full transition-colors ${
+                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
                     pathname === '/' ? 'active-mobile' : 'hover:bg-slate-200'
                   }`}
                   href={'/'}
+                  ariaLabel='Inicio'
                 >
                   <FaHome size={24} />
                 </LinkNavigate>
                 <LinkNavigate
-                  classProps={`p-2 rounded-full transition-colors ${
+                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
                     pathname === '/explore' ||
                     pathname.startsWith('/searchcategory')
                       ? 'active-mobile'
                       : 'hover:bg-slate-200'
                   }`}
                   href={'/explore'}
+                  ariaLabel='Explorar'
                 >
                   <FaSearch size={24} />
                 </LinkNavigate>

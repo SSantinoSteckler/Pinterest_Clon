@@ -206,7 +206,8 @@ export const Header = () => {
           {isAuth && (
             <LinkNavigate
               href={`/${userPublicData?.username}`}
-              classProps='hover:bg-slate-200 p-1 rounded-full cursor-pointer '
+              linkClassProps='flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-200 touch-manipulation select-none'
+              ariaLabel='Mi perfil'
             >
               <AvatarUser
                 data={userPublicData}
