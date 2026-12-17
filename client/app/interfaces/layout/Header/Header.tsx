@@ -7,6 +7,7 @@ import { UserLoggedIn } from './LogIn/UserLoggedIn';
 import { useAppsStore } from '../../../infrastructure/stores/useAppStore';
 import AvatarUser from './Avatar/AvatarUser';
 import LinkNavigate from './Nav/LinkNavigate';
+import MobileNavLink from './Nav/MobileNavLink';
 import { FaBars, FaBarsStaggered, FaXmark, FaInfo } from 'react-icons/fa6';
 import { usePathname, useRouter } from 'next/navigation';
 import CardCategorySlider from '../../../search/CardCategorySlider';
@@ -204,10 +205,10 @@ export const Header = () => {
           <NavUser loginAuth={isAuth} />
           {!isAuth && hasCheckedAuth && <HeaderAuth />}
           {isAuth && (
-            <LinkNavigate
+            <MobileNavLink
               href={`/${userPublicData?.username}`}
-              linkClassProps='flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-200 touch-manipulation select-none'
-              ariaLabel='Mi perfil'
+              className='active:bg-slate-200'
+              label='Mi perfil'
             >
               <AvatarUser
                 data={userPublicData}
@@ -218,7 +219,7 @@ export const Header = () => {
                 } hover:bg-bg-slate-200 `}
                 textSize='text-[12px]'
               />
-            </LinkNavigate>
+            </MobileNavLink>
           )}
         </aside>
       )}

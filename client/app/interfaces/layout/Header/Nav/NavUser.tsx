@@ -1,5 +1,6 @@
 import { useAppsStore } from '../../../../infrastructure/stores/useAppStore';
 import LinkNavigate from './LinkNavigate';
+import MobileNavLink from './MobileNavLink';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { FaHome, FaSearch, FaPlus } from 'react-icons/fa';
@@ -33,38 +34,38 @@ const NavUser = ({ loginAuth }: NavUserProps) => {
           <>
             {isMobileView ? (
               <>
-                <LinkNavigate
-                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
-                    pathname === '/' ? 'active-mobile' : 'hover:bg-slate-200'
+                <MobileNavLink
+                  className={`${
+                    pathname === '/' ? 'active-mobile' : 'active:bg-slate-200'
                   } `}
                   href={'/'}
-                  ariaLabel='Inicio'
+                  label='Inicio'
                 >
                   <FaHome size={24} />
-                </LinkNavigate>
-                <LinkNavigate
-                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
+                </MobileNavLink>
+                <MobileNavLink
+                  className={`${
                     pathname === '/explore' ||
                     pathname.startsWith('/searchcategory')
                       ? 'active-mobile'
-                      : 'hover:bg-slate-200'
+                      : 'active:bg-slate-200'
                   }`}
                   href={'/explore'}
-                  ariaLabel='Explorar'
+                  label='Explorar'
                 >
                   <FaSearch size={24} />
-                </LinkNavigate>
-                <LinkNavigate
-                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
+                </MobileNavLink>
+                <MobileNavLink
+                  className={`${
                     pathname === '/create-pin'
                       ? 'active-mobile'
-                      : 'hover:bg-slate-200'
+                      : 'active:bg-slate-200'
                   }`}
                   href={'/create-pin'}
-                  ariaLabel='Crear pin'
+                  label='Crear pin'
                 >
                   <FaPlus size={24} />
-                </LinkNavigate>
+                </MobileNavLink>
               </>
             ) : (
               <>
@@ -98,27 +99,27 @@ const NavUser = ({ loginAuth }: NavUserProps) => {
           <>
             {isMobileView ? (
               <>
-                <LinkNavigate
-                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
-                    pathname === '/' ? 'active-mobile' : 'hover:bg-slate-200'
+                <MobileNavLink
+                  className={`${
+                    pathname === '/' ? 'active-mobile' : 'active:bg-slate-200'
                   }`}
                   href={'/'}
-                  ariaLabel='Inicio'
+                  label='Inicio'
                 >
                   <FaHome size={24} />
-                </LinkNavigate>
-                <LinkNavigate
-                  linkClassProps={`flex h-11 w-11 items-center justify-center rounded-full transition-colors touch-manipulation select-none ${
+                </MobileNavLink>
+                <MobileNavLink
+                  className={`${
                     pathname === '/explore' ||
                     pathname.startsWith('/searchcategory')
                       ? 'active-mobile'
-                      : 'hover:bg-slate-200'
+                      : 'active:bg-slate-200'
                   }`}
                   href={'/explore'}
-                  ariaLabel='Explorar'
+                  label='Explorar'
                 >
                   <FaSearch size={24} />
-                </LinkNavigate>
+                </MobileNavLink>
               </>
             ) : (
               <>
