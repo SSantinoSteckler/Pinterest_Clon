@@ -28,7 +28,7 @@ const NavUser = ({ loginAuth }: NavUserProps) => {
 
   return (
     <nav>
-      <ul className='text-black dark:text-white font-medium flex items-center gap-2 sm:gap-4 md:gap-6 text-[13.5px] mr-2'>
+      <ul className='text-black dark:text-white font-medium flex items-center gap-10 md:gap-6 text-[13.5px] mr-2'>
         {userPublicData?.username ? (
           <>
             {isMobileView ? (

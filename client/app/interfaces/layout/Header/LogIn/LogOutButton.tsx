@@ -3,7 +3,7 @@ import { useAppsStore } from '../../../../infrastructure/stores/useAppStore';
 import { useRouter } from 'next/navigation';
 import { FaRightFromBracket } from 'react-icons/fa6';
 
-const LogOutButton = ({ compact = false }: { compact?: boolean }) => {
+const LogOutButton = ({ profile = false }: { profile?: boolean }) => {
   const router = useRouter();
   const { postDataLogOut, t } = useAppsStore();
 
@@ -22,13 +22,13 @@ const LogOutButton = ({ compact = false }: { compact?: boolean }) => {
   return (
     <button
       type='button'
-      aria-label={compact ? t?.header.modal.logout || 'Salir' : undefined}
-      className={compact
-        ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-black hover:bg-gray-200 dark:text-white dark:hover:bg-gray-800'
+      className={profile
+        ? 'flex min-h-11 items-center justify-center gap-2 rounded-full bg-buttonGreyBg px-5 font-semibold text-black hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600'
         : 'flex p-1 px-2 hover:bg-gray-200 dark:hover:bg-gray-900 rounded-lg mb-2 font-semibold'}
       onClick={handleLogOut}
     >
-      {compact ? <FaRightFromBracket size={20} /> : <span>{t?.header.modal.logout || 'Salir'}</span>}
+      {profile && <FaRightFromBracket size={17} aria-hidden='true' />}
+      <span>{t?.header.modal.logout || 'Salir'}</span>
     </button>
   );
 };
