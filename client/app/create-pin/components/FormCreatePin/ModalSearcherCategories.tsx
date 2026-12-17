@@ -1,15 +1,13 @@
-import { CategoriesPin, PinCreate } from '../../../domain/types/pins-structure';
+import { CategoriesPin } from '../../../domain/types/pins-structure';
 import { useAppsStore } from '../../../infrastructure/stores/useAppStore';
 
 interface ModalSearcherCategoriesInterface {
-  imagePreview: string | null;
   isFocused: boolean;
   handleClick: (e: React.MouseEvent<HTMLButtonElement>) => Promise<void>;
   filterCategories: CategoriesPin[];
 }
 
 const ModalSearcherCategories = ({
-  imagePreview,
   isFocused,
   handleClick,
   filterCategories,
@@ -18,8 +16,8 @@ const ModalSearcherCategories = ({
 
   return (
     <>
-      {isFocused && imagePreview && (
-        <div className='absolute rounded-xl shadow-3xl overflow-scroll list-none h-[170px] w-[86%] bg-white z-[100] top-[80px] left-[40px] py-3'>
+      {isFocused && (
+        <div className='absolute rounded-xl shadow-3xl overflow-y-auto list-none max-h-[170px] w-full bg-white z-[100] top-[70px] left-0 py-3'>
           <span className='text-[10px] text-gray-500 px-3 '>
             {t?.['create-pin'].form.categories.results ||
               'Etiquetas coincidentes'}{' '}

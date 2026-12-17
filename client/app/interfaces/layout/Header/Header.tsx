@@ -4,6 +4,7 @@ import SearchInput from './Search/SearchInput';
 import NavUser from './Nav/NavUser';
 import HeaderAuth from './SignOut/HeaderAuth';
 import { UserLoggedIn } from './LogIn/UserLoggedIn';
+import LogOutButton from './LogIn/LogOutButton';
 import { useAppsStore } from '../../../infrastructure/stores/useAppStore';
 import AvatarUser from './Avatar/AvatarUser';
 import LinkNavigate from './Nav/LinkNavigate';
@@ -59,7 +60,7 @@ export const Header = () => {
   ];
   const [shadow, setShadow] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
   const router = useRouter();
   const hide = useHideElementWithPathname({
     pathnames: [
@@ -200,7 +201,7 @@ export const Header = () => {
       </header>
 
       {isMobileView && (
-        <aside className='w-full h-16 bg-white dark:bg-gray-900 p-2  fixed bottom-0 z-[60] flex gap-6 justify-center items-center border-t-2  shadow-3xl'>
+        <aside className='w-full h-16 bg-white dark:bg-gray-900 p-2 fixed bottom-0 z-[60] flex gap-2 sm:gap-4 justify-center items-center border-t-2 shadow-3xl'>
           <NavUser loginAuth={isAuth} />
           {!isAuth && hasCheckedAuth && <HeaderAuth />}
           {isAuth && (
@@ -219,6 +220,7 @@ export const Header = () => {
               />
             </LinkNavigate>
           )}
+          {isAuth && <LogOutButton compact />}
         </aside>
       )}
     </>

@@ -44,11 +44,11 @@ const FormCreatePin = ({
   reset,
   onClick,
 }: FormCreatePinInterface) => {
-  const { handleClickEdit, onSubmit, isValuesEqual, savePin, imagePreview } =
+  const { handleClickEdit, onSubmit, isValuesEqual, savePin } =
     useFormCreatePin({ watch, isValid, reset, clearErrors });
 
   return (
-    <form className='w-full h-full'>
+    <form className='w-full min-w-0'>
       <ButtonsRender
         handleClickEdit={handleClickEdit}
         handleSubmit={handleSubmit}
@@ -58,10 +58,10 @@ const FormCreatePin = ({
         savePin={savePin}
         handleClickAside={onClick}
       />
-      <div className='flex w-full justify-center p-4 min-w-[350px] h-full'>
-        <div className='flex flex-wrap max-h-[500px] justify-center w-full p-1 gap-8 h-full'>
+      <div className='flex w-full min-w-0 justify-center px-3 pt-4 pb-28 md:p-6'>
+        <div className='flex w-full max-w-[900px] min-w-0 flex-col items-center gap-6 xl:flex-row xl:items-start xl:justify-center xl:gap-8'>
           <ImagePin register={register} clearErrors={clearErrors} />
-          <div className='w-full p-2  flex gap-3 flex-col max-w-[480px]'>
+          <div className='flex w-full min-w-0 max-w-[480px] flex-col gap-3 px-1'>
             <AltTextPin
               getValues={getValues}
               register={register}
@@ -84,7 +84,7 @@ const FormCreatePin = ({
               getValues={getValues}
               setValue={setValue}
             />
-            <PlusOptions imagePreview={imagePreview} register={register} />
+            <PlusOptions register={register} />
           </div>
         </div>
       </div>

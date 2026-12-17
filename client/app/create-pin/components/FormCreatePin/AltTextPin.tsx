@@ -25,9 +25,8 @@ const AltTextPin = ({
   getValues,
   setValue,
 }: AltTextPinInterface) => {
-  const { dataCreatePin, updateStateCreatePin, imagePreview, t } =
+  const { dataCreatePin, updateStateCreatePin, t } =
     useAppsStore();
-  const isReadOnly = !imagePreview;
 
   const altTextRef = watch('alt_text');
 
@@ -52,14 +51,9 @@ const AltTextPin = ({
       placeHolder={
         t?.['create-pin'].form['alt-text'].placeholder || 'Agregar un texto alt'
       }
-      readOnly={isReadOnly}
       register={register}
       errors={errors.alt_text}
-      className={` w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm ${
-        isReadOnly
-          ? 'opacity-75 bg-transparent  outline-none outline-transparent cursor-default '
-          : ''
-      }`}
+      className='w-full rounded-[13px] py-2 px-3 border-gray-300 border text-base md:text-sm'
     />
   );
 };

@@ -64,7 +64,7 @@ const CreatePin = () => {
   }
 
   return (
-    <section className='w-full border-t-gray-300 border-t-[1px] flex flex-row min-h-[150vh] md:min-h-[135vh] lg:min-h-[100vh] relative top-[5px]  overflow-hidden '>
+    <section className='w-full min-w-0 border-t border-gray-300 flex min-h-[calc(100dvh-64px)] flex-row'>
       {isOpen ? (
         <AsideCreateClose
           handleClick={handleClick}

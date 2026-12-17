@@ -19,9 +19,8 @@ const DescriptionPin = ({
   errors,
   watch,
 }: DescriptionPinInterface) => {
-  const { updateStateCreatePin, dataCreatePin, imagePreview, t } =
+  const { updateStateCreatePin, dataCreatePin, t } =
     useAppsStore();
-  const isReadOnly = !imagePreview;
   const descriptionRef = watch('description');
 
   useEffect(() => {
@@ -37,20 +36,13 @@ const DescriptionPin = ({
     <div>
       <label
         htmlFor='description'
-        className={` text-[12px] px-1 dark:text-white ${
-          !imagePreview && 'text-gray-300'
-        }`}
+        className='text-[12px] px-1 dark:text-white'
       >
         {t?.['create-pin'].form.description.label || 'Descripción'}
       </label>
       <textarea
         value={dataCreatePin.description}
-        readOnly={isReadOnly}
-        className={` w-full rounded-[13px] py-2 px-3 h-[130px] border-gray-300 border-[1px] text-sm outline-outline-search resize-none ${
-          isReadOnly
-            ? 'opacity-75 bg-transparent border-gray-300  outline-none outline-transparent cursor-default'
-            : ''
-        }`}
+        className='w-full rounded-[13px] py-2 px-3 h-[130px] border-gray-300 border text-base md:text-sm outline-outline-search resize-none'
         placeholder={
           t?.['create-pin'].form.description.placeholder ||
           'Agregar una descripción detallada'

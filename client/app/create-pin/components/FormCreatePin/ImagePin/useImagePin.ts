@@ -16,6 +16,7 @@ const useImagePin = ({ clearErrors }: UseImagePinInterface) => {
     if (dataCreatePin.body instanceof File) {
       const fileUrl = URL.createObjectURL(dataCreatePin.body);
       setImagePreview(fileUrl);
+      return () => URL.revokeObjectURL(fileUrl);
     } else if (typeof dataCreatePin.body === 'string') {
       setImagePreview(dataCreatePin.body);
     }
@@ -34,32 +35,16 @@ const useImagePin = ({ clearErrors }: UseImagePinInterface) => {
   ) => {
     e.preventDefault();
     e.stopPropagation();
-
+    if (fileInputRef.current) fileInputRef.current.value = '';
     setImagePreview(null);
-
-    clearErrors();
-  };
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    setImagePreview(null);
-
     clearErrors();
   };
 
   const handleFileChangeWrapper = (e: React.ChangeEvent<HTMLInputElement>) => {
-    handleFileChange(e);
     const file = e.target.files?.[0];
     if (file) {
       updateStateCreatePin('body', file);
+      clearErrors();
     }
   };
 

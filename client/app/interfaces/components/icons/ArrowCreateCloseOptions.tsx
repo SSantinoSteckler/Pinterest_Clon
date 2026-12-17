@@ -1,16 +1,8 @@
-interface ArrowCreateCloseOptionsInterface {
-  imagePreview: string | null;
-}
-
-const ArrowCreateCloseOptions = ({
-  imagePreview,
-}: ArrowCreateCloseOptionsInterface) => {
+const ArrowCreateCloseOptions = () => {
   return (
     <svg
       aria-label='Ícono de flecha más opciones'
-      className={`Uvi gUZ U9O kVc fill-current text-black dark:text-white ${
-        !imagePreview && 'text-gray-200'
-      }`}
+      className='Uvi gUZ U9O kVc fill-current text-black dark:text-white'
       height='12'
       role='img'
       viewBox='0 0 24 24'

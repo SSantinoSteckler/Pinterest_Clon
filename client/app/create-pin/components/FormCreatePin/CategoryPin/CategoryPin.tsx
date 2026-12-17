@@ -34,7 +34,6 @@ const CategoryPin = ({
     filterCategories,
     isFocused,
     modalRef,
-    imagePreview,
     categoriesSelect,
   } = useCategoryPin({ watch, getValues, setValue });
 
@@ -52,23 +51,16 @@ const CategoryPin = ({
         }
         type='text'
         onFocus={handleFocus}
-        readOnly={!imagePreview}
-        className={`w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm  ${
-          !imagePreview &&
-          'opacity-75 bg-transparent  outline-none outline-transparent cursor-default '
-        }`}
+        className='w-full rounded-[13px] py-2 px-3 border-gray-300 border text-base md:text-sm'
       />
       <span
-        className={`text-[10px] text-gray-600 px-2 dark:text-white ${
-          !imagePreview && 'hidden'
-        }`}
+        className='text-[10px] text-gray-600 px-2 dark:text-white'
       >
         {t?.['create-pin'].form.categories.message ||
           'No te preocupes. Los demás usuarios no verán tus etiquetas.'}
       </span>
       <ModalSearcherCategories
         handleClick={handleClick}
-        imagePreview={imagePreview}
         isFocused={isFocused}
         filterCategories={filterCategories}
       />

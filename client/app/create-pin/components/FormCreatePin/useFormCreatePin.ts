@@ -51,7 +51,6 @@ const useFormCreatePin = ({
   const {
     postDataCreatePin,
     dataCreatePin,
-    imagePreview,
     setImagePreview,
     updateStateCreatePin,
     putPinEditId,
@@ -138,7 +137,6 @@ const useFormCreatePin = ({
     onSubmit,
     isValuesEqual,
     savePin,
-    imagePreview,
   };
 };
 
