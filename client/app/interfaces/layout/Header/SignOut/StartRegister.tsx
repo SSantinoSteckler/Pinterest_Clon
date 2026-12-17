@@ -1,17 +1,9 @@
 import ButtonStyled from '../../../components/Basic/ButtonStyled';
-import RegisterModal from './ModalRegister/RegisterModal';
 import { useAppsStore } from '../../../../infrastructure/stores/useAppStore';
-import GenderModal from './ModalGender/GenderModal';
-import NationalityModal from './ModalNationality/NationalityModal';
-import AvatarModal from './ModalAvatar/AvatarModal';
 
 const StartRegister = () => {
   const {
     openRegisterModal,
-    isRegisterModalOpen,
-    isGenderModalOpen,
-    isNationalityModalOpen,
-    isAvatarModalOpen,
     t,
   } = useAppsStore();
 
@@ -25,10 +17,6 @@ const StartRegister = () => {
       >
         {t?.header.buttons.register || 'Registrate'}
       </ButtonStyled>
-      {isRegisterModalOpen && <RegisterModal />}
-      {isGenderModalOpen && <GenderModal />}
-      {isNationalityModalOpen && <NationalityModal />}
-      {isAvatarModalOpen && <AvatarModal />}
     </div>
   );
 };

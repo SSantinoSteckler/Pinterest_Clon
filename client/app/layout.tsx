@@ -3,6 +3,7 @@
 import { Suspense, useEffect } from 'react';
 import { Roboto, Poppins, Inter } from 'next/font/google';
 import { Header } from './interfaces/layout/Header/Header';
+import AuthModals from './interfaces/layout/Header/SignOut/AuthModals';
 import './globals.css';
 import DataDevs from './interfaces/layout/DataDevs';
 import { usePathname } from 'next/navigation';
@@ -72,7 +73,7 @@ export default function RootLayout({
   }), shallow);
   const { width } = useGetScreenSize();
 
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
   const routesWithoutHeader = ['/recover-password', '/auth/complete-profile'];
   const routesWithoutAside = [
     '/edit-user',
@@ -108,6 +109,7 @@ export default function RootLayout({
         style={{ padding: '0' }}
       >
         {!routesWithoutHeader.includes(pathname) && <Header />}
+        <AuthModals />
         <DataDevs />
 
         <main className='flex w-full min-w-0 min-h-[calc(100dvh-64px)] relative overflow-x-hidden'>

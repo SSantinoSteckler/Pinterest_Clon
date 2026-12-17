@@ -1,9 +1,8 @@
 import ButtonStyled from '../../../components/Basic/ButtonStyled';
-import LogInModal from './ModalLogin/LogInModal';
 import { useAppsStore } from '../../../../infrastructure/stores/useAppStore';
 
 const StartLog = () => {
-  const { openLoginModal, isLoginModalOpen, t } = useAppsStore();
+  const { openLoginModal, t } = useAppsStore();
 
   return (
     <>
@@ -15,7 +14,6 @@ const StartLog = () => {
       >
         {t?.header.buttons.login || 'Iniciar sesión'}
       </ButtonStyled>
-      {isLoginModalOpen && <LogInModal></LogInModal>}
     </>
   );
 };

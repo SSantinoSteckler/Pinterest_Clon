@@ -1,7 +1,6 @@
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useGetLimit } from '../../hooks/useGetLimit';
 
 interface InterfaceUseSearchCategory {
   getSearchPinForCategory: any;
@@ -10,18 +9,14 @@ interface InterfaceUseSearchCategory {
 const useSearchCategory = ({
   getSearchPinForCategory,
 }: InterfaceUseSearchCategory) => {
-  const pinsLimit = useGetLimit({
-    parentPadding: 16,
-    elementMaxWidth: 236,
-    elementMinHeight: 239,
-  });
+  const pinsLimit = 25;
 
   const { page, updateDataSearch, categorySelect, resetPage } = useAppsStore();
   const router = useRouter();
   const [idCategory, setIdCategory] = useState<string | null>('');
   const [queryValue, setQueryValue] = useState<string | null>('');
 
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
 
   useEffect(() => {
     const idCategoryStorage = localStorage.getItem('idCategory');

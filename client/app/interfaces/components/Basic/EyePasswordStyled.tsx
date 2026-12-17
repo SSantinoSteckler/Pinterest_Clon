@@ -16,15 +16,14 @@ const EyePasswordStyled = ({
   classname,
 }: EyePaswwordStyledInterface) => {
   return (
-    <div className={`absolute ${classname}`}>
-      <button
-        type='button'
-        onClick={togglePasswordVisibility}
-        className='absolute right-3  bottom-2 transform -translate-y-1/2'
-      >
-        {showPassword ? <EyeIcon /> : <EyesCloseIcon />}
-      </button>
-    </div>
+    <button
+      type='button'
+      onClick={togglePasswordVisibility}
+      aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      className={`absolute flex h-9 w-9 items-center justify-center rounded-full ${classname}`}
+    >
+      {showPassword ? <EyeIcon /> : <EyesCloseIcon />}
+    </button>
   );
 };
 

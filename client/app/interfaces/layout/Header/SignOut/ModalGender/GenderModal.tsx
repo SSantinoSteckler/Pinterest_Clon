@@ -1,4 +1,4 @@
-import ModalStyled from '../../../../components/Basic/ModalStyled';
+import AuthModalFrame from '../AuthModalFrame';
 
 import FormGender from './FormGender';
 import { useAppsStore } from '../../../../../infrastructure/stores/useAppStore';
@@ -7,9 +7,7 @@ const GenderModal = () => {
   const { t } = useAppsStore();
 
   return (
-    <div className='fixed inset-0 z-40 flex items-center justify-center '>
-      <div className='absolute inset-0 bg-black opacity-50'></div>
-      <ModalStyled classProps='relative z-50 max-w-[425px] px-7  bg-white py-6 bottom-5 shadow-lg rounded-[18px] flex flex-col  gap-6 items-center '>
+    <AuthModalFrame label='Seleccionar género' className='max-w-[425px] flex flex-col gap-6 items-center'>
         <div className='text-black text-center max-w-[300px] dark:text-white'>
           <h3 className='font-bold text-2xl'>
             {t?.auth.register['page-gender'].title || '¿Cual es tu género?'}
@@ -21,8 +19,7 @@ const GenderModal = () => {
         </div>
         <div className='flex items-start w-full '></div>
         <FormGender />
-      </ModalStyled>
-    </div>
+    </AuthModalFrame>
   );
 };
 

@@ -1,19 +1,10 @@
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useGetLimit } from '../../hooks/useGetLimit';
 
 const useSearchData = ({ autoFetch = false }: { autoFetch?: boolean } = {}) => {
-  const pinsLimit = useGetLimit({
-    parentPadding: 16,
-    elementMaxWidth: 236,
-    elementMinHeight: 239,
-  });
-  const boardsLimit = useGetLimit({
-    parentPadding: 16,
-    elementMaxWidth: 248,
-    elementMinHeight: 212,
-  });
+  const pinsLimit = 25;
+  const boardsLimit = 25;
 
   const router = useRouter();
   const {
@@ -37,7 +28,7 @@ const useSearchData = ({ autoFetch = false }: { autoFetch?: boolean } = {}) => {
   };
 
   const searchParams = useSearchParams();
-  const query = searchParams.get('query') ?? '';
+  const query = searchParams?.get('query') ?? '';
   const [isSearching, setIsSearching] = useState(autoFetch && Boolean(query));
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import ModalStyled from '../../../../components/Basic/ModalStyled';
+import AuthModalFrame from '../AuthModalFrame';
 import SelectCountry from './SelectCountry';
 import SelectLanguage from './SelectLanguage';
 import ButtonStyled from '../../../../components/Basic/ButtonStyled';
@@ -13,9 +13,7 @@ const NationalityModal = () => {
   };
 
   return (
-    <div className='fixed inset-0 z-40 flex items-center justify-center'>
-      <div className='absolute inset-0 bg-black opacity-50'></div>
-      <ModalStyled classProps='relative z-50 max-w-[425px] px-6 bg-white py-7 bottom-5 shadow-lg rounded-[30px] flex flex-col items-center'>
+    <AuthModalFrame label='Seleccionar país e idioma' className='max-w-[425px] flex flex-col items-center'>
         <div className='text-black text-center max-w-[380px] dark:text-white flex flex-col'>
           <ButtonReverse />
           <h3 className='font-bold text-2xl'>
@@ -26,7 +24,7 @@ const NationalityModal = () => {
             {t?.auth.register['page-lang'].subtitle ||
               'Esto nos ayuda a encontrar contenido mas relevante para ti. No mostraremos esto en tu perfil.'}
           </p>
-          <div className='mt-5 mb-[120px]'>
+          <div className='mt-5 mb-6'>
             <SelectCountry />
             <SelectLanguage />
           </div>
@@ -38,8 +36,7 @@ const NationalityModal = () => {
             {t?.auth.register['page-lang'].button || 'Siguiente'}
           </ButtonStyled>
         </div>
-      </ModalStyled>
-    </div>
+    </AuthModalFrame>
   );
 };
 

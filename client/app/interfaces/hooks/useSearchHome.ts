@@ -1,20 +1,13 @@
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
 import { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import { useGetLimit } from '../../hooks/useGetLimit';
-import useInfiniteScroll from './useInfiniteScroll';
+import { usePathname } from 'next/navigation';
 
 interface InterfaceUseSearch {
   getHomePins?: any;
 }
 
 const useSearchHome = ({ getHomePins }: InterfaceUseSearch) => {
-  // const limit = 25;
-  const limit = useGetLimit({
-    parentPadding: 16,
-    elementMaxWidth: 236,
-    elementMinHeight: 239,
-  });
+  const limit = 25;
 
   const pathname = usePathname();
   const { page, resetPage } = useAppsStore();

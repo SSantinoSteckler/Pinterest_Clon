@@ -18,7 +18,7 @@ const FormRegister = () => {
   const { t } = useAppsStore();
 
   return (
-    <form className='w-full max-w-[220px] flex flex-col items-center'>
+    <form className='w-full max-w-[280px] flex flex-col items-center' onSubmit={handleClick}>
       <div className='flex flex-col gap-2 '>
         <InputLabelStyled
           register={register}
@@ -33,7 +33,7 @@ const FormRegister = () => {
             'Correo electrónico'
           }
           infoName='email'
-          className='w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm '
+          className='w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-base sm:text-sm'
         />
         {serverError && <ErrorStyled>{serverError}</ErrorStyled>}
         <div className='w-full mt-2 relative'>
@@ -49,11 +49,11 @@ const FormRegister = () => {
               t?.auth.register['page-session'].password.label || 'Contraseña'
             }
             infoName='password'
-            className=' w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm '
+            className='w-full rounded-[13px] py-2 pl-3 pr-11 border-gray-300 border-[1px] text-base sm:text-sm'
           />
 
           <EyePasswordStyled
-            classname='left-[216px]  top-[54px]'
+            classname='right-2 bottom-1'
             showPassword={showPassword}
             togglePasswordVisibility={togglePasswordVisibility}
           />
@@ -68,13 +68,13 @@ const FormRegister = () => {
             t?.auth.register['page-session'].birthdate || 'Fecha de nacimiento'
           }
           infoName='date'
-          className='w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm '
+          className='w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-base sm:text-sm'
         />
       </div>
 
       <ButtonStyled
-        handleClick={handleClick}
-        className='bg-redPinterestBg w-full text-sm mt-2 hover:bg-red-800 text-white'
+        type='submit'
+        className='bg-redPinterestBg w-full min-h-11 text-sm mt-2 hover:bg-red-800 text-white'
         disabled={false}
       >
         {t?.auth.register['page-session'].button || 'Continuar'}

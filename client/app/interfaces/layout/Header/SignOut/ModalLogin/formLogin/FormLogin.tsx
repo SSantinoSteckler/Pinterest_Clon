@@ -21,7 +21,7 @@ const FormLogin = () => {
 
   return (
     <form
-      className='w-full max-w-[220px] flex flex-col  items-center'
+      className='w-full max-w-[280px] flex flex-col items-center'
       onSubmit={handleClick}
     >
       {serverError && <ErrorStyled>{serverError}</ErrorStyled>}
@@ -33,7 +33,7 @@ const FormLogin = () => {
           textLabel={t?.auth.login.email_address.label || 'Correo electrónico'}
           infoName='email'
           placeHolder={t?.auth.login.email_address.placeholder || 'Email'}
-          className='w-full  rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm  '
+          className='w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-base sm:text-sm'
         />
       </div>
 
@@ -45,10 +45,10 @@ const FormLogin = () => {
           textLabel={t?.auth.login.password.label || 'Contraseña'}
           infoName='password'
           placeHolder={t?.auth.login.password.label || 'Contraseña'}
-          className='w-full rounded-[13px] py-2 px-3 border-gray-300 border-[1px] text-sm '
+          className='w-full rounded-[13px] py-2 pl-3 pr-11 border-gray-300 border-[1px] text-base sm:text-sm'
         />
         <EyePasswordStyled
-          classname='left-[216px] top-[54px]'
+          classname='right-2 bottom-1'
           showPassword={showPassword}
           togglePasswordVisibility={togglePasswordVisibility}
         />
@@ -57,9 +57,8 @@ const FormLogin = () => {
       <PasswordLose />
 
       <ButtonStyled
-        handleClick={handleClick}
         disabled={false}
-        className='bg-redPinterestBg text-white w-full py-1 text-[11px] mt-2 rounded-[23px] hover:bg-red-700'
+        className='bg-redPinterestBg text-white w-full min-h-11 mt-2 rounded-[23px] hover:bg-red-700'
         type='submit'
       >
         {t?.auth.login.button || 'Iniciar Sesión'}
