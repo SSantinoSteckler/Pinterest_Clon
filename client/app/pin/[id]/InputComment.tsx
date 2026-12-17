@@ -78,7 +78,7 @@ const InputComment = ({ handleCommentsCount }: Props) => {
     const newComment = {
       id: tempId,
       content: comment,
-      created_at: new Date().toLocaleString(),
+      created_at: new Date().toISOString(),
       likes_count: 0,
       already_liked: false,
       username: dataOwnerProfile.username,

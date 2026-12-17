@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
 
 interface Props {
@@ -13,7 +14,12 @@ const RelativeTime = ({ props }: RelativeTimeProps) => {
   const { date, className } = props;
   const { userLang } = useAppsStore();
 
-  const now = new Date();
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(Date.now()), 30000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const targetDate = typeof date === 'string' ? new Date(date) : date;
 
@@ -21,13 +27,7 @@ const RelativeTime = ({ props }: RelativeTimeProps) => {
     return <span className={className}>Invalid date</span>;
   }
 
-  const targetDateLocal = new Date(
-    targetDate.getTime() - targetDate.getTimezoneOffset() * 60000
-  );
-
-  const diffInSeconds = Math.round(
-    (now.getTime() - targetDateLocal.getTime()) / 1000
-  );
+  const diffInSeconds = Math.max(0, Math.floor((now - targetDate.getTime()) / 1000));
 
   let value: number;
   let unit: 'y' | 'mo' | 'w' | 'd' | 'h' | 'm' | 's';

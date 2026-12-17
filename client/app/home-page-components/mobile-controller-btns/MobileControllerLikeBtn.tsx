@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { FaHeart, FaRegHeart } from 'react-icons/fa';
 import { MobileControllerBtn } from '../MobileControllerBtn';
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
 
 export const MobileControllerLikeBtn = () => {
-  const [shareColor, setShareColor] = useState('#000000');
-  const [isHovered, setIsHovered] = useState(false);
   const likingRef = useRef(false);
   const {
     mobilePinControllerRotation,
@@ -48,29 +46,22 @@ export const MobileControllerLikeBtn = () => {
     <MobileControllerBtn
       rotation={mobilePinControllerRotation}
       className=' absolute top-2 -left-3'
-      setIconColor={setShareColor}
       id='controller-like-btn'
-      hoverColor='#e60023'
+      hoverColor='#f1f1f1'
+      active={alreadyLiked}
       onHoverTranslateX={like.x}
       onHoverTranslateY={like.y}
-      setIsHovered={setIsHovered}
       handleClick={handleBtnPress}
     >
-      {alreadyLiked || isHovered ? (
+      {alreadyLiked ? (
         <FaHeart
           size={14}
-          className='group-hover:fill-white pointer-events-none transition-transform duration-300'
-          style={{
-            fill: isHovered ? shareColor : '#e60023',
-          }}
+          className='pointer-events-none fill-white'
         />
       ) : (
         <FaRegHeart
           size={14}
-          className='group-hover:fill-white pointer-events-none transition-transform duration-300'
-          style={{
-            fill: shareColor,
-          }}
+          className='pointer-events-none fill-black'
         />
       )}
     </MobileControllerBtn>

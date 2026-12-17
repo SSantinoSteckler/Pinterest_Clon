@@ -16,6 +16,7 @@ interface Props {
   onHoverTranslateY?: number;
   setIsHovered?: (isHovered: boolean) => void;
   setAlreadyHovered?: (alreadyHovered: boolean) => void;
+  active?: boolean;
 }
 
 export const MobileControllerBtn = ({
@@ -31,6 +32,7 @@ export const MobileControllerBtn = ({
   onHoverTranslateY,
   setIsHovered: setIsBtnHovered,
   setAlreadyHovered,
+  active = false,
 }: Props) => {
   const { mobileControllerUserIsHolding } = useAppsStore();
   const { isHovered, setIsHovered } = useMobileHover(id);
@@ -85,7 +87,7 @@ export const MobileControllerBtn = ({
       className={`${className} p-2 flex justify-center items-center rounded-full group h-[40px] w-[40px] min-h-[40px] min-w-[40px]`}
       style={{
         rotate: `${-Math.abs(rotation)}deg`,
-        backgroundColor: bgColor,
+        backgroundColor: active ? '#e60023' : bgColor,
         scale: btnScale,
         transition: `300ms background-color ease, 300ms scale ease, 300ms transform ease`,
         transform: `${isHovered ? transformClass : ''}`,

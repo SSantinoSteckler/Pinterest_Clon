@@ -8,6 +8,8 @@ import DownloadShare from '../account-search/DownloadShare';
 import ThreePointsBlok from '../account-search/ThreePointsBlok';
 import Follow from '../account-search/Follow';
 import ButtonsGroup from '../user-profile/ButtonsGroup';
+import ModalShareAccount from '../user-profile/ModalShareAccount';
+import useCloseModal from '../hooks/useCloseModal';
 import CreatesOrSavesLink from '../user-profile/CreatesOrSavesLink';
 import Masonry from '../interfaces/components/Basic/Masonry';
 import { Pin } from '../home-page-components/Pin';
@@ -38,10 +40,17 @@ export default function UserProfile({ params }: Props) {
     t,
     editBoardModalIsOpen,
     isCreateBoardModalOpen,
+    isDownloadAccountOpen,
+    openDownloadAccountModal,
   } = useAppsStore();
 
   const { username }: { username: string } = params;
   const previousFollowing = useRef(isFollowing);
+  const shareButtonRef = useRef<HTMLButtonElement>(null);
+  const { modalRef: shareModalRef } = useCloseModal({
+    setModal: openDownloadAccountModal,
+    buttonRef: shareButtonRef,
+  });
 
   useEffect(() => {
     if (previousFollowing.current === isFollowing) return;
@@ -118,21 +127,32 @@ export default function UserProfile({ params }: Props) {
           {dataSearchUserProfile.its_you ? (
             <ButtonsGroup username={dataSearchUserProfile.username} />
           ) : (
-            <div className='flex flex-row justify-between items-center gap-3.5 mt-4'>
-              <DownloadShare
-                classProps='p-3'
-                dataShare={dataSearchUserProfile.username}
-              />
-              <div className='flex flex-row gap-2'>
-                {/* <Message /> */}
-                <Follow
-                  classPropsFalseIsFollowing='bg-redPinterestBg rounded-full hover:bg-red-800 text-white'
-                  classPropsTrueIsFollowing='bg-[#111111] hover:bg-[#222222] rounded-full text-white'
-                  following={dataSearchUserProfile.following}
-                  id={dataSearchUserProfile.id}
+            <div className='mt-4 flex w-full flex-col items-center gap-3'>
+              <div className='flex flex-row justify-between items-center gap-3.5'>
+                <DownloadShare
+                  classProps='p-3'
+                  dataShare={dataSearchUserProfile.username}
+                  hideModal
+                  buttonRef={shareButtonRef}
                 />
+                <div className='flex flex-row gap-2'>
+                  {/* <Message /> */}
+                  <Follow
+                    classPropsFalseIsFollowing='bg-redPinterestBg rounded-full hover:bg-red-800 text-white'
+                    classPropsTrueIsFollowing='bg-[#111111] hover:bg-[#222222] rounded-full text-white'
+                    following={dataSearchUserProfile.following}
+                    id={dataSearchUserProfile.id}
+                  />
+                </div>
+                <ThreePointsBlok />
               </div>
-              <ThreePointsBlok />
+              {isDownloadAccountOpen && (
+                <ModalShareAccount
+                  inFlow
+                  modalRef={shareModalRef}
+                  dataShare={dataSearchUserProfile.username}
+                />
+              )}
             </div>
           )}
 

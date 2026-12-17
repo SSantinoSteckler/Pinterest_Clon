@@ -3,13 +3,16 @@ import useCloseModal from '../../hooks/useCloseModal';
 import { useLockScroll } from '../../hooks/useLockScroll';
 import { useAppsStore } from '../../infrastructure/stores/useAppStore';
 import ButtonStyled from '../../interfaces/components/Basic/ButtonStyled';
-import { RefObject } from 'react';
+import { RefObject, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 interface ModalReportInterface {
   btnRefReportModal?: RefObject<HTMLButtonElement>;
 }
 
 const ModalReport = ({ btnRefReportModal }: ModalReportInterface) => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const {
     openReportModal,
     isOpenReportModal,
@@ -38,7 +41,9 @@ const ModalReport = ({ btnRefReportModal }: ModalReportInterface) => {
     closeReportModal();
   };
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <div className='fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100] p-2'>
       <Modal
         props={{
@@ -76,7 +81,8 @@ const ModalReport = ({ btnRefReportModal }: ModalReportInterface) => {
           </div>
         </div>
       </Modal>
-    </div>
+    </div>,
+    document.body
   );
 };
 

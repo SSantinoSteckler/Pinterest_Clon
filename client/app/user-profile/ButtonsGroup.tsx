@@ -23,7 +23,7 @@ const ButtonsGroup = ({ username }: ButtonGroupInterface) => {
   });
 
   return (
-    <div className='mt-4 flex flex-col items-center gap-3'>
+    <div className='mt-4 flex w-full flex-col items-center gap-3'>
       <div className='flex flex-row gap-2'>
         <ButtonStyled
           type='button'
@@ -36,13 +36,6 @@ const ButtonsGroup = ({ username }: ButtonGroupInterface) => {
           btnRef={buttonRef}
         >
           {t?.user.buttons.share || 'Compartir'}
-          {isDownloadAccountOpen && (
-            <ModalShareAccount
-              classProps='bottom-[90px] max-w-[390px] w-full absolute top-14 -left-16 min-w-[325px] share-account-modal'
-              modalRef={modalRef}
-              dataShare={username}
-            />
-          )}
         </ButtonStyled>
 
         <Link href='/edit-user'>
@@ -54,6 +47,13 @@ const ButtonsGroup = ({ username }: ButtonGroupInterface) => {
           </ButtonStyled>
         </Link>
       </div>
+      {isDownloadAccountOpen && (
+        <ModalShareAccount
+          inFlow
+          modalRef={modalRef}
+          dataShare={username}
+        />
+      )}
       <div className='md:hidden'>
         <LogOutButton profile />
       </div>

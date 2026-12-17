@@ -24,7 +24,7 @@ const Comment = ({
     router.push(`/${elem.username}`);
   };
 
-  const createdAt = elem.created_at || new Date().toLocaleDateString();
+  const createdAt = elem.created_at || new Date().toISOString();
 
   return (
     <div className='flex flex-row gap-2 mt-1 h-fit'>

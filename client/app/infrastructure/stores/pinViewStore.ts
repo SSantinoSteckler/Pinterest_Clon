@@ -135,18 +135,49 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
   },
 
   postLikeOrUnlike: async (id: string) => {
-    const response = await postLikeOrUnlikePinAdapter(id);
-    if (typeof response?.already_liked !== 'boolean') return;
+    const previousLiked = get().pinLikeStatusById[id] ??
+      (get().pinData.id === id ? Boolean(get().pinData.already_liked) : false);
+    const nextLiked = !previousLiked;
     set((state) => ({
-      pinLikeStatusById: { ...state.pinLikeStatusById, [id]: response.already_liked },
+      pinLikeStatusById: { ...state.pinLikeStatusById, [id]: nextLiked },
       pinData: state.pinData.id === id
         ? {
             ...state.pinData,
-            already_liked: response.already_liked,
-            likes: String(Math.max(0, Number(state.pinData.likes) + (response.already_liked ? 1 : -1))),
+            already_liked: nextLiked,
+            likes: String(Math.max(0, Number(state.pinData.likes) + (nextLiked ? 1 : -1))),
           }
         : state.pinData,
     }));
+
+    try {
+      const response = await postLikeOrUnlikePinAdapter(id);
+      if (!response) throw new Error('No se pudo actualizar el me gusta del pin');
+      if (typeof response?.already_liked === 'boolean' && response.already_liked !== nextLiked) {
+        const serverLiked = response.already_liked;
+        set((state) => ({
+          pinLikeStatusById: { ...state.pinLikeStatusById, [id]: serverLiked },
+          pinData: state.pinData.id === id
+            ? {
+                ...state.pinData,
+                already_liked: serverLiked,
+                likes: String(Math.max(0, Number(state.pinData.likes) + (serverLiked ? 1 : -1))),
+              }
+            : state.pinData,
+        }));
+      }
+    } catch (error) {
+      set((state) => ({
+        pinLikeStatusById: { ...state.pinLikeStatusById, [id]: previousLiked },
+        pinData: state.pinData.id === id
+          ? {
+              ...state.pinData,
+              already_liked: previousLiked,
+              likes: String(Math.max(0, Number(state.pinData.likes) + (previousLiked ? 1 : -1))),
+            }
+          : state.pinData,
+      }));
+      throw error;
+    }
   },
 
   postCreateComment: async (data: PostCommentInterface, uuid: string) => {
