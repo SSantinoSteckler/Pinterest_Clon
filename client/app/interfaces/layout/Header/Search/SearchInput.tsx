@@ -122,7 +122,7 @@ const SearchInput = () => {
           onChange={(e) => handleChange(e)}
           value={value}
           type='text'
-          className={`w-full p-2 py-[10px] hover:bg-gray-200 ${
+          className={`relative z-50 w-full p-2 py-[10px] hover:bg-gray-200 ${
             isFocused ? 'pl-4 pr-12' : 'px-8'
           } text-base md:text-sm rounded-3xl bg-searchBg focus:outline-search focus:ring-[3px] focus:outline-none font-sans`}
           placeholder={t?.header['search-input'].placeholder}
@@ -132,7 +132,7 @@ const SearchInput = () => {
           onKeyDown={handleKeyDown}
         />
         {!isFocused && (
-          <div className='absolute top-1/2 left-3 transform -translate-y-1/2 text-gray-500'>
+          <div className='absolute z-50 top-1/2 left-3 transform -translate-y-1/2 text-gray-500'>
             <SearchIcon classname={'gray'} width={13} height={13} />
           </div>
         )}
@@ -140,7 +140,7 @@ const SearchInput = () => {
         {isModalSearchHeaderOpen && (
           <button
             type='button'
-            className='absolute top-1/2 right-0 transform -translate-y-1/2 cursor-pointer hover:bg-gray-300 px-3 py-[12.1px] rounded-full'
+            className='absolute z-50 top-1/2 right-0 transform -translate-y-1/2 cursor-pointer hover:bg-gray-300 px-3 py-[12.1px] rounded-full'
             onClick={handleClick}
           >
             <CloseSearchIcon />

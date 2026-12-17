@@ -41,7 +41,7 @@ export const ShareComponent = ({
     });
   };
 
-  const urlToShare = `https://pinterestClon.com${endpoint || ''}/${data}`;
+  const urlToShare = `${typeof window === 'undefined' ? 'https://pinterest-clon-ten-omega.vercel.app' : window.location.origin}${endpoint || ''}/${data}`;
 
   const socialMediaLinks = [
     {

@@ -9,11 +9,12 @@ export const MobileControllerShareBtn = () => {
     mobilePinControllerButtonsTranslate,
     closeMobilePinController,
     setMobileControllerSharePinModal,
+    mobileControllerPinID,
   } = useAppsStore();
   const { share } = mobilePinControllerButtonsTranslate;
 
   const handleBtnPress = () => {
-    setMobileControllerSharePinModal();
+    setMobileControllerSharePinModal(mobileControllerPinID);
     closeMobilePinController();
   };
 

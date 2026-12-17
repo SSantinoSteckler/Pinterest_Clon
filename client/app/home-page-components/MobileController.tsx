@@ -8,7 +8,6 @@ import { useGetButtonsTranslateAxis } from '../hooks/useGetButtonsTranslateAxis'
 import { MobileControllerCenterCircle } from './mobile-controller-btns/MobileControllerCenterCircle';
 import { useLockScroll } from '../hooks/useLockScroll';
 import { MobileControllerFilter } from './MobileControllerFilter';
-import { useMobileHover } from '../hooks/useMobileHover';
 import { executeVibration } from '../libs/executeVibration';
 
 export const MobileController = () => {
@@ -16,13 +15,9 @@ export const MobileController = () => {
     mobilePinControllerRotation,
     setPinControllerButtonsTranslate,
     mobileSavePinControllerPosition,
-    mobileControllerUserIsHolding,
     mobileSavePinControllerIsActive,
     closeMobilePinController,
   } = useAppsStore();
-  const { isHovered, setIsHovered } = useMobileHover(
-    'mobile-controller-article'
-  );
 
   useLockScroll();
   useGetButtonsTranslateAxis({
@@ -34,30 +29,19 @@ export const MobileController = () => {
     executeVibration();
   }, []);
 
-  useEffect(() => {
-    if (isHovered && !mobileControllerUserIsHolding) closeMobilePinController();
-  }, [mobileControllerUserIsHolding]);
-
   return (
     <>
       {mobileSavePinControllerIsActive && <MobileControllerFilter />}
 
-      <div
-        className='absolute z-[90]'
-        style={{
-          transform: 'translate(-65px,-130px)',
-        }}
-      >
+      <div className='fixed inset-0 z-[90] pointer-events-none'>
         <article
           id='mobile-controller-article'
-          className='p-2 w-[130px] h-[130px] rounded-full flex justify-center items-center relative'
+          className='p-2 w-[130px] h-[130px] rounded-full flex justify-center items-center absolute pointer-events-auto'
           style={{
             rotate: `${mobilePinControllerRotation}deg`,
-            top: `${mobileSavePinControllerPosition.y}px`,
-            left: `${mobileSavePinControllerPosition.x}px`,
+            top: `${mobileSavePinControllerPosition.y - 130}px`,
+            left: `${mobileSavePinControllerPosition.x - 65}px`,
           }}
-          onMouseOver={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
           onClick={closeMobilePinController}
         >
           <MobileControllerCenterCircle />

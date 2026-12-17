@@ -156,7 +156,8 @@ export interface ModalStateInterface {
   setMobileControllerUserIsHolding: (isHolding: boolean) => void;
 
   mobileControllerSharePinModal: boolean;
-  setMobileControllerSharePinModal: () => void;
+  mobileControllerSharePinID: string;
+  setMobileControllerSharePinModal: (pinID?: string) => void;
 
   mobileControllerBoardsListModalIsOpen: boolean;
   mobileControllerBoardsListModalPinID: string;
@@ -255,6 +256,7 @@ export const createModalStore: StateCreator<ModalStateInterface> = (
   mobileControllerUserIsHolding: false,
 
   mobileControllerSharePinModal: false,
+  mobileControllerSharePinID: '',
   mobileControllerBoardsListModalIsOpen: false,
   mobileControllerBoardsListModalPinID: '',
 
@@ -572,9 +574,10 @@ export const createModalStore: StateCreator<ModalStateInterface> = (
     });
   },
 
-  setMobileControllerSharePinModal: () => {
+  setMobileControllerSharePinModal: (pinID?: string) => {
     set((state) => ({
       mobileControllerSharePinModal: !state.mobileControllerSharePinModal,
+      mobileControllerSharePinID: pinID ?? '',
     }));
   },
 

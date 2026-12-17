@@ -28,6 +28,26 @@ const ModalSearch = ({
   const [suggestions, setSuggestions] = useState(pinsSuggestions);
 
   const [isMobile, setIsMobile] = useState(false);
+  const [headerBottom, setHeaderBottom] = useState(64);
+
+  useEffect(() => {
+    const header = modalRef.current?.closest('header');
+    if (!header) return;
+
+    const updateHeaderBottom = () => {
+      setHeaderBottom(header.getBoundingClientRect().bottom);
+    };
+    updateHeaderBottom();
+
+    const observer = new ResizeObserver(updateHeaderBottom);
+    observer.observe(header);
+    window.addEventListener('resize', updateHeaderBottom);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateHeaderBottom);
+    };
+  }, [modalRef]);
 
   useEffect(() => {
     const uniqueSuggestions = Array.from(
@@ -60,7 +80,10 @@ const ModalSearch = ({
 
   return (
     <>
-      <div className='fixed inset-0 bg-black opacity-50 z-40 top-[62px] pointer-events-none'></div>
+      <div
+        className='fixed inset-x-0 bottom-0 bg-black opacity-50 z-40 pointer-events-none'
+        style={{ top: headerBottom }}
+      ></div>
       <div
         ref={modalRef}
         className={` bg-white dark:bg-gray-900 w-[100%]  h-auto min-h-[108px] max-h-[670px] overflow-y-auto rounded-b-xl z-[40] py-2  ${

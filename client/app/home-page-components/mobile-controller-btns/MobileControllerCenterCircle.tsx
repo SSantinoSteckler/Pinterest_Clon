@@ -9,7 +9,6 @@ export const MobileControllerCenterCircle = () => {
   const {
     closeMobilePinController,
     setMobileControllerBtnCenterIsHovered,
-    mobileControllerUserIsHolding,
   } = useAppsStore();
 
   const handleClick = () => {
@@ -20,10 +19,6 @@ export const MobileControllerCenterCircle = () => {
   useEffect(() => {
     setMobileControllerBtnCenterIsHovered(isHovered);
   }, [isHovered]);
-
-  useEffect(() => {
-    if (isHovered && !mobileControllerUserIsHolding) closeMobilePinController();
-  }, [mobileControllerUserIsHolding]);
 
   return (
     <div

@@ -62,7 +62,7 @@ export const HoldableLink = ({
     clearHoldTimer();
     setIsHolding?.(false);
     if (holdTriggeredRef.current) {
-      setTimeout(() => { holdTriggeredRef.current = false; }, 50);
+      return;
     }
     onCancelHold?.();
   };
@@ -98,7 +98,10 @@ export const HoldableLink = ({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
           onPointerLeave={clearHoldTimer}
+          onContextMenu={(e) => e.preventDefault()}
+          draggable={false}
           className={className}
+          style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', userSelect: 'none' }}
         >
           {children}
         </Link>

@@ -27,6 +27,7 @@ export const PinBody = ({ elem }: Props) => {
       >
         <img
           src={elem.body}
+          draggable={false}
           className={`card-body transition-all w-full h-60 object-cover ${
             elem.adult_content ? 'invisible' : ''
           } ${

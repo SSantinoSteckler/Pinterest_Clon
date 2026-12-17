@@ -12,10 +12,9 @@ export const MobileControllerShareWhatsappBtn = () => {
     mobileControllerPinID,
   } = useAppsStore();
   const { shareWsp } = mobilePinControllerButtonsTranslate;
-  const url = `https://pinterestClon.com/pin/${mobileControllerPinID}`;
-  const wspURL = `https://wa.me/?text=${encodeURIComponent(url)}`;
-
   const handleBtnPress = () => {
+    const url = `${window.location.origin}/pin/${mobileControllerPinID}`;
+    const wspURL = `https://wa.me/?text=${encodeURIComponent(url)}`;
     window.open(wspURL, '_blank');
     closeMobilePinController();
   };

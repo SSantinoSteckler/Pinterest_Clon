@@ -7,7 +7,7 @@ import { useLockScroll } from '../hooks/useLockScroll';
 
 export const MobileControllerSharePinModal = () => {
   const {
-    mobileControllerPinID,
+    mobileControllerSharePinID,
     mobileControllerSharePinModal,
     setMobileControllerSharePinModal,
     closeMobilePinController,
@@ -39,7 +39,7 @@ export const MobileControllerSharePinModal = () => {
         }}
       >
         <ShareComponent
-          data={mobileControllerPinID}
+          data={mobileControllerSharePinID}
           endpoint='/pin'
           iconsContainerClassName='gap-2'
         />
