@@ -1,8 +1,8 @@
-// Run from server/: node ../supabase/seed-demo.mjs [--dry-run] [--reset-all]
+// Run from client/: node --env-file=.env.local ../supabase/seed-demo.mjs [--dry-run] [--reset-all]
 // --reset-all removes every existing account and its related content.
 import { createHash, randomBytes } from 'node:crypto';
-import { pool } from '../server/dbpool.js';
-import { Crypt } from '../server/libs/crypt.js';
+import { pool } from '../client/backend/dbpool.js';
+import { Crypt } from '../client/backend/libs/crypt.js';
 
 const resetAll = process.argv.includes('--reset-all');
 const dryRun = process.argv.includes('--dry-run');

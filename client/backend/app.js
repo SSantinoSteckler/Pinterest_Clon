@@ -2,7 +2,7 @@ import express, { json } from 'express';
 import { mkdirSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { BASE_URL, PORT } from './config.js';
+import { BASE_URL, FRONTEND_ORIGIN } from './config.js';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import fileUpload from 'express-fileupload';
@@ -36,7 +36,7 @@ app.use(cookieParser());
 app.disable('x-powered-by');
 app.use(
   cors({
-    origin: 'http://localhost:3000',
+    origin: FRONTEND_ORIGIN || 'http://localhost:3000',
     credentials: true,
   })
 );
@@ -71,7 +71,5 @@ app.use(`${BASE_URL}/categories`, CategoriesRoutes);
 app.use(`${BASE_URL}/users`, UsersRoutes);
 app.use(`${BASE_URL}/boards`, BoardsRoutes);
 app.use(`${BASE_URL}/comments`, CommentsRoutes);
-
-app.listen(PORT);
 
 export default app;

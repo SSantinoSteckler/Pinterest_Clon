@@ -1,4 +1,4 @@
--- Reconstructed from the SQL queries in server/models. The API uses its own
+-- Reconstructed from the SQL queries in client/backend/models. The API uses its own
 -- authentication and connects directly to Postgres; Supabase Auth is not used.
 create extension if not exists pg_trgm with schema public;
 

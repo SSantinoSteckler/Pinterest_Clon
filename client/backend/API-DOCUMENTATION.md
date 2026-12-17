@@ -4,7 +4,7 @@
 
 ### Register
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/auth/register`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/auth/register`
 
 [Body:]
 
@@ -32,7 +32,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/auth/register`
 
 ### LogIn
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/auth/login`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/auth/login`
 
 [Body:]
 
@@ -49,7 +49,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/auth/login`
 
 ### LogOut (SE REQUIERE AUTENTIFICACIÓN PREVIA)
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/auth/logout`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/auth/logout`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -57,7 +57,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/auth/logout`
 
 ### Recover account
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/auth/recover-account`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/auth/recover-account`
 
 [Body:]
 
@@ -73,7 +73,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/auth/recover-account`
 
 ### Reset password
 
-_*PATCH*_ `http://localhost:1234/pinterest-clon-api/auth/reset-password/:username`
+_*PATCH*_ `http://localhost:3000/pinterest-clon-api/auth/reset-password/:username`
 
 [Body:]
 
@@ -91,7 +91,7 @@ _*PATCH*_ `http://localhost:1234/pinterest-clon-api/auth/reset-password/:usernam
 
 ### Get countries
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/countries`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/countries`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -99,7 +99,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/countries`
 
 ### Get countries by ID (SE REQUIERE AUTENTIFICACIÓN PREVIA)
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/countries/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/countries/:id`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -109,7 +109,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/countries/:id`
 
 ### Get genders
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/genders`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/genders`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -117,7 +117,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/genders`
 
 ### Get genders by ID (SE REQUIERE AUTENTIFICACIÓN PREVIA)
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/genders/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/genders/:id`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -127,7 +127,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/genders/:id`
 
 ### Get languages
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/languages`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/languages`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -135,7 +135,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/languages`
 
 ### Get languages by ID (SE REQUIERE AUTENTIFICACIÓN PREVIA)
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/languages/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/languages/:id`
 
 [Response:] Mensaje de éxito y status 200 (OK)
 
@@ -147,7 +147,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/languages/:id`
 
 #### Get user public data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/settings/edit-profile`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/settings/edit-profile`
 
 [RESPONSE]
 
@@ -166,7 +166,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/settings/edit-profile`
 
 #### Edit user data
 
-_*PUT*_ `http://localhost:1234/pinterest-clon-api/settings/edit-profile`
+_*PUT*_ `http://localhost:3000/pinterest-clon-api/settings/edit-profile`
 
 [BODY]
 
@@ -184,7 +184,7 @@ Todos son valores opcionales:
 
 #### Get user data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/settings/edit-profile`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/settings/edit-profile`
 
 [RESPONSE]
 
@@ -205,7 +205,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/settings/edit-profile`
 
 #### Get data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/settings/profile-visibility`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/settings/profile-visibility`
 
 [RESPONSE]
 
@@ -220,7 +220,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/settings/profile-visibility`
 
 #### Convert account
 
-_*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/profile-visibility/convert-account`
+_*PATCH*_ `http://localhost:3000/pinterest-clon-api/settings/profile-visibility/convert-account`
 
 [RESPONSE]
 
@@ -232,7 +232,7 @@ _*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/profile-visibility/
 
 #### Private account
 
-_*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/profile-visibility/private-account`
+_*PATCH*_ `http://localhost:3000/pinterest-clon-api/settings/profile-visibility/private-account`
 
 [RESPONSE]
 
@@ -246,7 +246,7 @@ _*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/profile-visibility/
 
 #### Get data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/settings/account-security`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/settings/account-security`
 
 [RESPONSE]
 
@@ -260,7 +260,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/settings/account-security`
 
 #### Toggle 2fa
 
-_*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/account-security/2fa`
+_*PATCH*_ `http://localhost:3000/pinterest-clon-api/settings/account-security/2fa`
 
 [RESPONSE]
 
@@ -274,7 +274,7 @@ _*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/account-security/2f
 
 #### Delete account
 
-_*DELETE*_ `http://localhost:1234/pinterest-clon-api/settings/account-management/delete-account`
+_*DELETE*_ `http://localhost:3000/pinterest-clon-api/settings/account-management/delete-account`
 
 [RESPONSE]
 
@@ -286,7 +286,7 @@ _*DELETE*_ `http://localhost:1234/pinterest-clon-api/settings/account-management
 
 #### Get user data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/settings/account-management/`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/settings/account-management/`
 
 [RESPONSE]
 
@@ -305,7 +305,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/settings/account-management/`
 
 #### Edit personal info
 
-_*PUT*_ `http://localhost:1234/pinterest-clon-api/settings/account-management/personal-info`
+_*PUT*_ `http://localhost:3000/pinterest-clon-api/settings/account-management/personal-info`
 
 [BODY]
 
@@ -323,7 +323,7 @@ Todos son valores opcionales:
 
 #### Change password
 
-_*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/account-management/change-password`
+_*PATCH*_ `http://localhost:3000/pinterest-clon-api/settings/account-management/change-password`
 
 [BODY]
 
@@ -338,7 +338,7 @@ _*PATCH*_ `http://localhost:1234/pinterest-clon-api/settings/account-management/
 
 ### Delete avatar
 
-_*DELETE*_ `http://localhost:1234/pinterest-clon-api/avatar`
+_*DELETE*_ `http://localhost:3000/pinterest-clon-api/avatar`
 
 [RESPONSE]
 
@@ -350,7 +350,7 @@ _*DELETE*_ `http://localhost:1234/pinterest-clon-api/avatar`
 
 ### New avatar
 
-_*DELETE*_ `http://localhost:1234/pinterest-clon-api/avatar`
+_*DELETE*_ `http://localhost:3000/pinterest-clon-api/avatar`
 
 [Body]
 
@@ -366,7 +366,7 @@ _*DELETE*_ `http://localhost:1234/pinterest-clon-api/avatar`
 
 ### Home pins
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins?page=1&limit=10`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins?page=1&limit=10`
 
 _limit_: Máximo de pins a mostrar por carga ejecutada.
 
@@ -428,7 +428,7 @@ _page_: Página actual en la cual se encuentra el usuario (min 1)
 
 ### Create pin
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/pins/create`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/pins/create`
 
 [Body] (formData)
 
@@ -446,7 +446,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/pins/create`
 
 ### Like/Unlike pin
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/pins/like/:id`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/pins/like/:id`
 
 [RESPONSE]
 
@@ -458,7 +458,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/pins/like/:id`
 
 ### Get pin
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/:id`
 
 _:id_ => UUID Pin
 
@@ -563,7 +563,7 @@ NOTA: Los que aparecen como String(Number), son números pero que el JSON los tr
 
 ### Get similar pins
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/similar-pins/:id?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/similar-pins/:id?page=Number&limit=Number`
 
 ```json
 {
@@ -598,7 +598,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/pins/similar-pins/:id?page=Num
 
 ### Delete pin
 
-_*DELETE*_ `http://localhost:1234/pinterest-clon-api/pins/:id`
+_*DELETE*_ `http://localhost:3000/pinterest-clon-api/pins/:id`
 
 _:id_ => UUID Pin
 
@@ -612,7 +612,7 @@ _:id_ => UUID Pin
 
 ### Edit pin
 
-_*PUT*_ `http://localhost:1234/pinterest-clon-api/pins/:id`
+_*PUT*_ `http://localhost:3000/pinterest-clon-api/pins/:id`
 
 _:id_ => UUID Pin
 
@@ -632,7 +632,7 @@ _:id_ => UUID Pin
 
 ### Search
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/search?value=h&page=1&limit=10`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/search?value=h&page=1&limit=10`
 
 _value_: Search input value
 
@@ -676,7 +676,7 @@ el title y el alt_text
 
 ### Search by Category
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/search-by-category?category=d972c8f8-1cf3-431b-b3c5-4c4d1d77110d&page=1&limit=10`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/search-by-category?category=d972c8f8-1cf3-431b-b3c5-4c4d1d77110d&page=1&limit=10`
 
 _category_: UUID de la categoría.
 
@@ -717,7 +717,7 @@ _page_: Página actual en la cual se encuentra el usuario (min 1)
 
 ### Autocomplete suggestions
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/search/suggestions`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/search/suggestions`
 
 [RESPONSE]
 
@@ -744,7 +744,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/pins/search/suggestions`
 
 ### Get previous pins
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/previous-pins`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/previous-pins`
 
 [RESPONSE]
 
@@ -766,7 +766,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/pins/previous-pins`
 
 ### Get previous pins full data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/previous-pins/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/previous-pins/:id`
 
 _id_: UUID
 
@@ -789,7 +789,7 @@ _id_: UUID
 
 ### Get created pins
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/created/:username?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/created/:username?page=Number&limit=Number`
 
 _username_: User username
 
@@ -820,7 +820,7 @@ _username_: User username
 
 ### Get saved pins
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/pins/saved/:username?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/pins/saved/:username?page=Number&limit=Number`
 
 _username_: User username
 
@@ -860,7 +860,7 @@ _username_: User username
 
 ### Search all
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/categories/`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/categories/`
 
 [Response]
 
@@ -883,7 +883,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/categories/`
 
 ### Search by name
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/categories/search?value=an`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/categories/search?value=an`
 
 _value_: Search input value
 
@@ -909,9 +909,9 @@ _value_: Search input value
 
 ### Search by ID
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/categories/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/categories/:id`
 
-_EJEMPLO:_ `http://localhost:1234/pinterest-clon-api/categories/d972c8f8-1cf3-431b-b3c5-4c4d1d77110d`
+_EJEMPLO:_ `http://localhost:3000/pinterest-clon-api/categories/d972c8f8-1cf3-431b-b3c5-4c4d1d77110d`
 
 _:id_: UUID
 
@@ -931,7 +931,7 @@ _:id_: UUID
 
 ### Search users
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/users/search/value:String?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/users/search/value:String?page=Number&limit=Number`
 
 [RESPONSE]
 
@@ -959,7 +959,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/users/search/value:String?page
 
 ### Follow/Unfollow user
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/users/follow/:id`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/users/follow/:id`
 
 [RESPONSE]
 
@@ -971,7 +971,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/users/follow/:id`
 
 ### Get user profile
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/users/profile/:username`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/users/profile/:username`
 
 [RESPONSE (logged)]
 
@@ -1023,7 +1023,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/users/profile/:username`
 
 ### Get user owner profile
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/users/profile`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/users/profile`
 
 [RESPONSE]
 
@@ -1049,7 +1049,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/users/profile`
 
 ### Follow/Unfollow user
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/users/follow/:id`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/users/follow/:id`
 
 [RESPONSE]
 
@@ -1061,7 +1061,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/users/follow/:id`
 
 ### Followers list
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/users/followers-list/:username`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/users/followers-list/:username`
 
 [RESPONSE (logged)]
 
@@ -1109,7 +1109,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/users/followers-list/:username
 
 ### Following account list
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/users/following-list/:username`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/users/following-list/:username`
 
 [RESPONSE (logged)]
 
@@ -1157,7 +1157,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/users/following-list/:username
 
 ### Save pin to profile
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/users/save-pin`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/users/save-pin`
 
 [BODY]
 
@@ -1169,7 +1169,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/users/save-pin`
 
 ### Remove pin from profile
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/users/remove-pin`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/users/remove-pin`
 
 [BODY]
 
@@ -1183,7 +1183,7 @@ _*POST*_ `http://localhost:1234/pinterest-clon-api/users/remove-pin`
 
 ### Search boards
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/boards/search?value=String&page=Number&limit=Number`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/boards/search?value=String&page=Number&limit=Number`
 
 [RESPONSE]
 
@@ -1208,7 +1208,7 @@ _*Description*_: Permite buscar boards
 
 ### Home boards
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards?page=Number&limit=Number`
 
 [RESPONSE]
 
@@ -1243,7 +1243,7 @@ _*Description*_: Trae todos los boards disponibles
 
 ### Get possible covers
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards/covers/:id?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards/covers/:id?page=Number&limit=Number`
 
 _id_: ID del tablero
 
@@ -1265,7 +1265,7 @@ _*Description*_: Trae los pins que tiene guardado cierto board para poder usar s
 
 ### Get last board name
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards/last-board`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards/last-board`
 
 [RESPONSE]
 
@@ -1282,7 +1282,7 @@ _*Description*_: Trae el nombre del último board usado por el usuario, es decir
 
 ### Get single board
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards/:id?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards/:id?page=Number&limit=Number`
 
 _id_: ID del tablero
 
@@ -1330,7 +1330,7 @@ _*Description*_: Trae los datos de un board en específico junto con los pins qu
 
 ### Get user boards
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards/user/:username?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards/user/:username?page=Number&limit=Number`
 
 _username_: Username del usuario
 
@@ -1354,7 +1354,7 @@ _*Description*_: Trae los datos para hacer una preview de los boards que tiene c
 
 ### Boards list
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards/boards-list`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards/boards-list`
 
 [RESPONSE]
 
@@ -1375,7 +1375,7 @@ _*Description*_: Carga la lista de boards creados por el usuario dueño de la cu
 
 ### Create board
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/boards/create`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/boards/create`
 
 [BODY]
 
@@ -1391,7 +1391,7 @@ _*Description*_: Permite crear un board.
 
 ### Edit board
 
-_*PUT*_ `http://localhost:1234/pinterest-clon-api/boards/edit`
+_*PUT*_ `http://localhost:3000/pinterest-clon-api/boards/edit`
 
 [BODY]
 
@@ -1408,7 +1408,7 @@ _*Description*_: Permite editar un board.
 
 ### Get previous edit board data
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/boards/edit/prev-data/:id`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/boards/edit/prev-data/:id`
 
 [BODY]
 
@@ -1423,7 +1423,7 @@ _*GET*_ `http://localhost:1234/pinterest-clon-api/boards/edit/prev-data/:id`
 
 ### Delete board
 
-_*DELETE*_ `http://localhost:1234/pinterest-clon-api/boards/:id`
+_*DELETE*_ `http://localhost:3000/pinterest-clon-api/boards/:id`
 
 [RESPONSE]
 
@@ -1437,7 +1437,7 @@ _*Description*_: Permite eliminar un board.
 
 ### Add pin to board
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/boards/add-pin`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/boards/add-pin`
 
 [BODY]
 
@@ -1452,7 +1452,7 @@ _*Description*_: Permite agregar un pin a un board deseado.
 
 ### Remove pin to board
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/boards/remove-pin`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/boards/remove-pin`
 
 [BODY]
 
@@ -1469,7 +1469,7 @@ _*Description*_: Elimina un pin de un board en especifico.
 
 ### Create comment
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/comments/create`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/comments/create`
 
 [BODY]
 
@@ -1508,7 +1508,7 @@ _*Description*_: Crea un comentario en cierto pin especificado.
 
 ### Delete comment
 
-_*DELETE*_ `http://localhost:1234/pinterest-clon-api/comments/:id`
+_*DELETE*_ `http://localhost:3000/pinterest-clon-api/comments/:id`
 
 [RESPONSE]
 
@@ -1522,7 +1522,7 @@ _*Description*_: Elimina un comentario.
 
 ### Toggle like comment
 
-_*POST*_ `http://localhost:1234/pinterest-clon-api/comments/toggle-like`
+_*POST*_ `http://localhost:3000/pinterest-clon-api/comments/toggle-like`
 
 [BODY]
 
@@ -1536,7 +1536,7 @@ _*Description*_: Permite darle like a un comentario ya también sacarlo.
 
 ### Get pin comments
 
-_*GET*_ `http://localhost:1234/pinterest-clon-api/comments/pin-comments/:id?page=Number&limit=Number`
+_*GET*_ `http://localhost:3000/pinterest-clon-api/comments/pin-comments/:id?page=Number&limit=Number`
 
 _id_: Pin ID
 
