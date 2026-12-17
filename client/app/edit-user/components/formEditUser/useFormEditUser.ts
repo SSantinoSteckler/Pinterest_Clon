@@ -42,9 +42,6 @@ const useFormEditUser = () => {
     const hasNoErrors = Object.keys(errors).length === 0;
 
     if (!hasValue || !hasValidFields || !hasNoErrors) {
-      console.log(
-        'El formulario tiene errores o no tiene valores válidos para enviar.'
-      );
       return;
     }
 
@@ -54,7 +51,7 @@ const useFormEditUser = () => {
           avatar: currentValues.avatar[0],
         });
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
     }
 
@@ -76,7 +73,7 @@ const useFormEditUser = () => {
         website: userSettingsEditProfile?.website,
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
   return {

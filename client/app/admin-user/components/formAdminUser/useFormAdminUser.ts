@@ -61,7 +61,7 @@ const useFormAdminUser = () => {
         birthdate: currentValues.date,
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 

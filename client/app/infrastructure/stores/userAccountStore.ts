@@ -166,7 +166,6 @@ export const createUserAccountStore: StateCreator<UserAccountInterface> = (
 
   getUserSettingsEditProfile: async () => {
     const response = await fetchUserSettingsEditProfileAdapter();
-    console.log(response);
     if (response) {
       set({
         userSettingsEditProfile: response,

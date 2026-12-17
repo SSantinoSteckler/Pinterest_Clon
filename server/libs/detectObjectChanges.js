@@ -10,8 +10,6 @@ export const detectObjectChanges = (prevObject, newObject) => {
     ...Object.keys(newObject),
   ]);
 
-  console.log({ prevObject });
-  console.log({ newObject });
 
   for (let key of allKeys) {
     const prevValue = prevObject[key];
@@ -50,8 +48,6 @@ export const detectObjectChanges = (prevObject, newObject) => {
 //     ...Object.keys(newObject),
 //   ]);
 
-//   console.log({ prevObject });
-//   console.log({ newObject });
 
 //   for (let key of allKeys) {
 //     const prevValue = prevObject[key];
@@ -158,9 +154,6 @@ const areValuesDifferent = (val1, val2) => {
 
 // Detecta cambios entre dos objetos
 export const detectObjectChanges = (prevObject, newObject) => {
-  console.log({ prevObject });
-  console.log({ newObject });
-
   // Convertir ambos objetos a camelCase
   const prevObjectCamelCase = objectToCamelCase(prevObject);
   const newObjectCamelCase = objectToCamelCase(newObject);

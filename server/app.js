@@ -72,8 +72,6 @@ app.use(`${BASE_URL}/users`, UsersRoutes);
 app.use(`${BASE_URL}/boards`, BoardsRoutes);
 app.use(`${BASE_URL}/comments`, CommentsRoutes);
 
-app.listen(PORT, () => {
-  console.log(`server running on url: http://localhost:${PORT}`);
-});
+app.listen(PORT);
 
 export default app;

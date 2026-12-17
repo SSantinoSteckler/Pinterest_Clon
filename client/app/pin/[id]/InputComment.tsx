@@ -99,7 +99,6 @@ const InputComment = ({ handleCommentsCount }: Props) => {
         newComment.id
       );
 
-      console.log(newComment.id);
 
       setValue('comment', '');
     } catch (error) {

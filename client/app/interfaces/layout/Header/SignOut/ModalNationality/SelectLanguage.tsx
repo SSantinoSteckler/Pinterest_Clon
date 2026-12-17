@@ -20,7 +20,6 @@ const SelectLanguage = () => {
   }, [getDataLanguages, languages.length, updateStateRegister, languages]);
 
   const handleChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
-    console.log(event.target.value);
     updateStateRegister('lang', event.target.value);
   };
 

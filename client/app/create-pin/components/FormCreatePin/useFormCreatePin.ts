@@ -98,7 +98,7 @@ const useFormCreatePin = ({
         setShouldReload();
         reset();
       } catch (error) {
-        console.log(error);
+        console.error(error);
       } finally {
         setSavePin(false);
         setImagePreview(null);
@@ -124,7 +124,7 @@ const useFormCreatePin = ({
       try {
         await putPinEditId(dataCreatePin.id, data);
       } catch (error) {
-        console.log(error);
+        console.error(error);
       } finally {
         setTimeout(() => {
           setSavePin(false);

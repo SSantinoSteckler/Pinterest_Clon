@@ -59,12 +59,14 @@ The Google callback goes through the frontend domain and Next.js API rewrite. Ke
 
 ## Deploy on Vercel
 
-Create **two Vercel projects** from this repository, with Root Directory `server` and `client` respectively. Vercel supports Express apps from `app.js` and separate projects in a monorepo.
+All current deployment work must reach the branch Vercel uses for Production (normally `main`). Merge the project PR before publishing the production URL, or select its branch for a temporary Preview deployment.
 
-- Server environment: `DATABASE_URL`, `SECRETKEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `EMAIL_ADDRESS`, `FRONTEND_ORIGIN` (the full public URL of the client), `GOOGLE_CLIENT_ID`, and `GOOGLE_CLIENT_SECRET`.
-- Client environment: `API_ORIGIN` (the full public URL of the server, without the API path).
+1. Import this GitHub repository into Vercel as an **Express** project with Root Directory `server`. Add `DATABASE_URL`, `SECRETKEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `GOOGLE_CLIENT_ID`, and `GOOGLE_CLIENT_SECRET` in Project Settings > Environment Variables. Set `RESEND_API_KEY` and `EMAIL_ADDRESS` for password recovery. Use the Supabase transaction pooler connection string for `DATABASE_URL`. Deploy, then check `https://YOUR_API_DOMAIN/pinterest-clon-api/hello-world`.
+2. Import the same repository again as a **Next.js** project with Root Directory `client`. Set `API_ORIGIN=https://YOUR_API_DOMAIN` without a trailing API path. Deploy the client.
+3. Set `FRONTEND_ORIGIN=https://YOUR_CLIENT_DOMAIN` on the server project and redeploy it. Add `https://YOUR_CLIENT_DOMAIN` as an authorized JavaScript origin and `https://YOUR_CLIENT_DOMAIN/api/auth/callback/google` as an authorized redirect URI in the Google OAuth client. Google requires an exact redirect URI match.
+4. Check the feed, sign-up/sign-in, Google sign-in, pin uploads, boards, and search on the client URL. When adding or changing an environment variable in Vercel, redeploy the affected project. Use the stable production client domain for the portfolio link.
 
-Apply the migrations and optional seed before deploying. Deploy the server first, set `API_ORIGIN` on the client, then deploy the client. Update `FRONTEND_ORIGIN` on the server once the client URL is known.
+The client only needs `API_ORIGIN`. Keep database, Supabase secret, Google client secret, and email credentials on the server project. The existing Supabase migrations and portfolio seed were already applied to the connected database; a new Supabase project would need them applied again.
 
 The migrations create all tables used by the current API, enable the `pg_trgm` extension used by search, and add the pin deletion function. Row level security is enabled without public policies because the browser accesses data through Express; the database connection must use the server-side Postgres credentials. Never expose `DATABASE_URL` to the client.
 

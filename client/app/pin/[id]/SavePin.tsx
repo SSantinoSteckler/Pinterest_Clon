@@ -5,7 +5,6 @@ const SavePin = () => {
   const { postSavePin, pinData } = useAppsStore();
 
   const handleClick = () => {
-    console.log(pinData.id);
     postSavePin(pinData.id);
   };
 

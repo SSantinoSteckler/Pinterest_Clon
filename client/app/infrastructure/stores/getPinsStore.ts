@@ -89,7 +89,6 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
     const existingPins = page === 1 ? [] : homePins;
 
     if (homePins.length > 0 && page > 1 && get().noMoreHomePins) {
-      // console.log('No hay más pins para cargar.');
       return;
     }
 
@@ -128,7 +127,6 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
     }
 
     if (noMoreSearchPins && page > 1) {
-      // console.log('No hay más resultados para esta búsqueda.');
       return;
     }
 
@@ -149,14 +147,11 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
           });
         } else {
           set({ noMoreSearchPins: true });
-          // console.log('No hay más resultados para esta búsqueda.');
         }
       } else {
         set({ searchPins: existingPins, noMoreSearchPins: true });
-        // console.log('No hay más resultados disponibles.');
       }
     } catch (error) {
-      // console.error('Error en la búsqueda de pines:', error);
       if (value === latestSearchTerm) set({ noMoreSearchPins: true });
     }
   },
@@ -174,7 +169,6 @@ export const homePinsStore: StateCreator<homePinsStoreInterface> = (
       get().noMoreCategoryPins &&
       prevCategory === category
     ) {
-      // console.log('No hay más resultados para esta categoría.');
       return;
     }
 

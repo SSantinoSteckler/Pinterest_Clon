@@ -25,7 +25,7 @@ const TypeAcountAdmin = () => {
         account_type: newAccountType,
       });
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 

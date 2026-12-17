@@ -199,7 +199,7 @@ export default class AuthController {
           .json({ message: 'User successfully created!' });
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return res.status(401).json({ message: 'User already exists!' });
     }
   }
@@ -280,7 +280,7 @@ export default class AuthController {
         const { data, error } = await resend.emails.send(resetPasswordEmail);
 
         if (error) {
-          console.log(error);
+          console.error(error);
           return res.status(400).json({ message: 'Cannot send email!' });
         }
 

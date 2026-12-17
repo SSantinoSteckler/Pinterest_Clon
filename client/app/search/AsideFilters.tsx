@@ -61,7 +61,6 @@ const AsideFilters = () => {
     resetPage();
     localStorage.setItem('valueFilter', selectedFilter);
     setIsExecute(true);
-    console.log('hola 2');
     setFiltersState(selectedFilter);
   };
 

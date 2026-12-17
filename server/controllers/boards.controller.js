@@ -128,7 +128,7 @@ export default class BoardsController {
         return res.status(200).json({ board: filteredBoard });
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return res.status(404).json({ message: 'Board not found' });
     }
   }
@@ -167,7 +167,7 @@ export default class BoardsController {
         return res.status(200).json({ boards: filteredData });
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return res.status(400).json({ message: 'Cannot get user’s board' });
     }
   }

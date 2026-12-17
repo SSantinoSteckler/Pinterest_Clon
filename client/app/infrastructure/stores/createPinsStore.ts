@@ -136,7 +136,6 @@ export const createPinsStore: StateCreator<CreatePinsStoreInterface> = (
     });
   },
   deletePreviousPin: async (id: string) => {
-    console.log(id);
     await deletePreviousPinAdapter(id);
   },
   getPinEditId: async (id: string) => {

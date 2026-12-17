@@ -149,7 +149,6 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
     const { homeBoards, noMoreHomeBoards } = get();
 
     if (noMoreHomeBoards && page > 1) {
-      // console.log('No hay más tableros en la sección de inicio.');
       return;
     }
 
@@ -173,13 +172,9 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
           });
         } else {
           set({ noMoreHomeBoards: true });
-          // console.log('No hay más tableros en la sección de inicio.');
         }
       } else {
         set({ noMoreHomeBoards: true });
-        // console.log(
-        //   'No hay más tableros en la sección de inicio o la respuesta fue inválida.'
-        // );
       }
     } catch (error: unknown | any) {
       set({ noMoreHomeBoards: true });
@@ -192,7 +187,6 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
     const { searchedBoards, noMoreSearchedBoards } = get();
 
     if (noMoreSearchedBoards && page > 1) {
-      // console.log('No hay más resultados para esta búsqueda.');
       return;
     }
 
@@ -216,13 +210,9 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
           });
         } else {
           set({ noMoreSearchedBoards: true });
-          // console.log('No hay más resultados para esta búsqueda.');
         }
       } else {
         set({ noMoreSearchedBoards: true });
-        // console.log(
-        //   'No hay más resultados para esta búsqueda o la respuesta fue inválida.'
-        // );
       }
     } catch (error: unknown | any) {
       set({ noMoreSearchedBoards: true });
@@ -246,11 +236,9 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
         });
       } else {
         set({ noMoreBoardPins: true });
-        // console.log('No hay más pines en este tablero.');
       }
     } else {
       set({ noMoreBoardPins: true });
-      // console.log('No hay más pines en este tablero.');
     }
   },
 
@@ -259,8 +247,6 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
     if (response) {
       if (response.pins.length > 0) {
         set({ possibleCovers: response.pins });
-      } else {
-        // console.log('No hay más posibles portadas para este tablero.');
       }
     }
   },
@@ -292,11 +278,9 @@ export const boardsStore: StateCreator<IBoardsStore> = (set, get) => ({
         set({ userBoards: [...prevUserBoards, ...uniqueUserBoards] });
       } else {
         set({ noMoreUserBoards: true });
-        // console.log('No hay más tableros de este usuario.');
       }
     } else {
       set({ noMoreUserBoards: true });
-      // console.log('No hay más tableros de este usuario.');
     }
   },
 

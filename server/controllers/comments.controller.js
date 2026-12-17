@@ -30,7 +30,6 @@ export default class CommentsController {
     try {
       const success = await CommentsModel.deleteComment({ commentID, userID });
 
-      console.log(success);
       if (success.ok) {
         return res
           .status(200)

@@ -19,7 +19,6 @@ const SelectCountry = () => {
   }, [getDataCountries, updateStateRegister, Countries]);
 
   const handleChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
-    console.log(event.target.value);
     updateStateRegister('country', event?.target.value);
   };
 

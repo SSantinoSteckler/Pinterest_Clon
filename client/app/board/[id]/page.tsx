@@ -37,7 +37,7 @@ const BoardPage = ({ params }: Props) => {
       try {
         await getBoard({ id, page: 1, limit: 100 });
       } catch (err) {
-        console.log('Error al obtener el tablero:', err);
+        console.error('Error al obtener el tablero:', err);
       }
     };
 

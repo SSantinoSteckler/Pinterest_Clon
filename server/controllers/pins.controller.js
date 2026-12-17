@@ -147,7 +147,7 @@ export default class PinsController {
         return res.status(200).json({ pins });
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return res.status(400).json({ message: 'Error fetching saved pins' });
     }
   }
@@ -394,7 +394,7 @@ export default class PinsController {
         return res.status(200).json({ pins, results });
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return res.status(400).json({ message: 'Error' });
     }
   }

@@ -42,7 +42,6 @@ const useFormRegister = () => {
       updateStateRegisterUser('avatarLetter', letter);
 
       try {
-        console.log(currentValues.email);
         await postDataEmailUser({
           emailAddress: currentValues.email,
         });

@@ -190,7 +190,7 @@ try {
   `, [json(saved)]);
 
   await client.query(dryRun ? 'ROLLBACK' : 'COMMIT');
-  console.log(`${dryRun ? 'Validated' : 'Seeded'} ${users.length} demo accounts, ${posts.length} pins, ${boards.length} boards, ${demoComments.length} comments.`);
+  process.stdout.write(`${dryRun ? 'Validated' : 'Seeded'} ${users.length} demo accounts, ${posts.length} pins, ${boards.length} boards, ${demoComments.length} comments.\n`);
 } catch (error) {
   await client.query('ROLLBACK');
   throw error;
