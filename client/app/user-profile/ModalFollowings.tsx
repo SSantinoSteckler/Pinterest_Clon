@@ -14,8 +14,7 @@ const ModalFollowings = () => {
       <div className='absolute inset-0 bg-black opacity-50 flex items-center justify-center  '></div>
       <ModalStyled
         modalRef={modalRef}
-        classProps='max-w-[440px] modal rounded-xl 
-               '
+        classProps='!w-[calc(100%-2rem)] max-w-[440px] modal rounded-xl'
       >
         <div className='p-3 '>
           <div className='flex flex-row items-center justify-between gap-5'>
@@ -32,7 +31,7 @@ const ModalFollowings = () => {
             </ButtonStyled>
           </div>
 
-          <div className='mt-3 overflow-y-scroll max-h-[590px]'>
+          <div className='mt-3 max-h-[calc(100dvh-8rem)] overflow-y-auto'>
             {followingList.following.map((elem) => (
               <UserFollowFollowingCard
                 key={elem.id}
