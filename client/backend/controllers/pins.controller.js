@@ -324,7 +324,7 @@ export default class PinsController {
       if (successfully.ok) {
         return res
           .status(200)
-          .json({ message: 'Operation successfully completed!' });
+          .json({ message: 'Operation successfully completed!', already_liked: successfully.alreadyLiked });
       }
     } catch (err) {
       return res.status(400).json({ message: 'Unexpected error!' });

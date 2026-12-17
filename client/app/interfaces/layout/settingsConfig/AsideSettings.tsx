@@ -43,12 +43,12 @@ const AsideConfig = memo(() => {
       )}
 
       <aside
-        className={`fixed bg-white dark:bg-gray-900 h-full max-w-[80%] z-50 transform transition-transform duration-300 ${
+        className={`fixed bg-white dark:bg-gray-900 h-full max-w-[80%] z-50 transform transition-transform duration-300 px-6 py-8 ${
           isMobile
             ? isOpenMenuAsideSettingsResponsive
               ? 'translate-x-0'
               : '-translate-x-full'
-            : 'relative max-w-none px-6 py-8'
+            : 'relative max-w-none'
         }`}
       >
         <nav>

@@ -16,7 +16,6 @@ export const MobileController = () => {
     setPinControllerButtonsTranslate,
     mobileSavePinControllerPosition,
     mobileSavePinControllerIsActive,
-    closeMobilePinController,
   } = useAppsStore();
 
   useLockScroll();
@@ -42,7 +41,6 @@ export const MobileController = () => {
             top: `${mobileSavePinControllerPosition.y - 130}px`,
             left: `${mobileSavePinControllerPosition.x - 65}px`,
           }}
-          onClick={closeMobilePinController}
         >
           <MobileControllerCenterCircle />
           <article>

@@ -391,7 +391,7 @@ LIMIT $2 OFFSET $3;
       );
     }
 
-    if (response.rowCount) return { response, ok: true };
+    if (response.rowCount) return { response, ok: true, alreadyLiked: !hasLiked };
     return { response, ok: false };
   }
 

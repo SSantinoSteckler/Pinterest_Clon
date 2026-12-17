@@ -27,6 +27,8 @@ let currentSimilarPinId = '';
 
 export interface PinViewStoreInterface {
   pinData: PinViewInterface;
+  pinLikeStatusById: Record<string, boolean>;
+  loadPinLikeStatus: (id: string) => Promise<void>;
   getPinView: (id: string) => Promise<void>;
   postLikeOrUnlike: (id: string) => Promise<void>;
   postCreateComment: (
@@ -80,6 +82,17 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
     followers: '',
     saved_in_profile: false,
   },
+  pinLikeStatusById: {},
+  loadPinLikeStatus: async (id: string) => {
+    if (get().pinLikeStatusById[id] !== undefined) return;
+    const pin = await getPinViewAdapter(id);
+    const alreadyLiked = pin?.already_liked;
+    if (alreadyLiked !== undefined && get().pinLikeStatusById[id] === undefined) {
+      set((state) => ({
+        pinLikeStatusById: { ...state.pinLikeStatusById, [id]: alreadyLiked },
+      }));
+    }
+  },
 
   commentsState: {
     comments: [
@@ -108,14 +121,32 @@ export const createPinViewStore: StateCreator<PinViewStoreInterface> = (
     if (pending) return pending;
     const request = (async () => {
       const response = await getPinViewAdapter(id);
-      if (response && currentPinId === id) set({ pinData: response });
+      if (response && currentPinId === id) {
+        set((state) => ({
+          pinData: response,
+          pinLikeStatusById: response.already_liked === undefined
+            ? state.pinLikeStatusById
+            : { ...state.pinLikeStatusById, [id]: response.already_liked },
+        }));
+      }
     })().finally(() => { pinViewRequests.delete(id); });
     pinViewRequests.set(id, request);
     return request;
   },
 
   postLikeOrUnlike: async (id: string) => {
-    await postLikeOrUnlikePinAdapter(id);
+    const response = await postLikeOrUnlikePinAdapter(id);
+    if (typeof response?.already_liked !== 'boolean') return;
+    set((state) => ({
+      pinLikeStatusById: { ...state.pinLikeStatusById, [id]: response.already_liked },
+      pinData: state.pinData.id === id
+        ? {
+            ...state.pinData,
+            already_liked: response.already_liked,
+            likes: String(Math.max(0, Number(state.pinData.likes) + (response.already_liked ? 1 : -1))),
+          }
+        : state.pinData,
+    }));
   },
 
   postCreateComment: async (data: PostCommentInterface, uuid: string) => {
